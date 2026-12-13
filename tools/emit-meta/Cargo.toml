@@ -1,0 +1,46 @@
+[package]
+name = "emit-meta"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Writes runtara_agent_<id>.meta.json beside each agent's .wasm, from each agent's agent_info()"
+
+[dependencies]
+runtara-dsl = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+runtara-agent-asana = { path = "../../agents/runtara-agent-asana" }
+runtara-agent-bedrock = { path = "../../agents/runtara-agent-bedrock" }
+runtara-agent-bigcommerce = { path = "../../agents/runtara-agent-bigcommerce" }
+runtara-agent-braintree = { path = "../../agents/runtara-agent-braintree" }
+runtara-agent-dropbox = { path = "../../agents/runtara-agent-dropbox" }
+runtara-agent-ebay = { path = "../../agents/runtara-agent-ebay" }
+runtara-agent-freshbooks = { path = "../../agents/runtara-agent-freshbooks" }
+runtara-agent-freshdesk = { path = "../../agents/runtara-agent-freshdesk" }
+runtara-agent-hubspot = { path = "../../agents/runtara-agent-hubspot" }
+runtara-agent-jira = { path = "../../agents/runtara-agent-jira" }
+runtara-agent-magento = { path = "../../agents/runtara-agent-magento" }
+runtara-agent-paypal = { path = "../../agents/runtara-agent-paypal" }
+runtara-agent-pipedrive = { path = "../../agents/runtara-agent-pipedrive" }
+runtara-agent-prestashop = { path = "../../agents/runtara-agent-prestashop" }
+runtara-agent-quickbooks = { path = "../../agents/runtara-agent-quickbooks" }
+runtara-agent-sendgrid = { path = "../../agents/runtara-agent-sendgrid" }
+runtara-agent-sharepoint = { path = "../../agents/runtara-agent-sharepoint" }
+runtara-agent-shippo = { path = "../../agents/runtara-agent-shippo" }
+runtara-agent-shopify = { path = "../../agents/runtara-agent-shopify" }
+runtara-agent-shopware = { path = "../../agents/runtara-agent-shopware" }
+runtara-agent-slack-web-api = { path = "../../agents/runtara-agent-slack-web-api" }
+runtara-agent-stripe = { path = "../../agents/runtara-agent-stripe" }
+runtara-agent-twilio = { path = "../../agents/runtara-agent-twilio" }
+runtara-agent-ups = { path = "../../agents/runtara-agent-ups" }
+runtara-agent-woocommerce = { path = "../../agents/runtara-agent-woocommerce" }
+runtara-agent-xero = { path = "../../agents/runtara-agent-xero" }
+runtara-agent-zapier = { path = "../../agents/runtara-agent-zapier" }
+runtara-agent-zendesk = { path = "../../agents/runtara-agent-zendesk" }
+runtara-agent-zoho-crm = { path = "../../agents/runtara-agent-zoho-crm" }
+
+[dev-dependencies]
+sha2 = "0.10"

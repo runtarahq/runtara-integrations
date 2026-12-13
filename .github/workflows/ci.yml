@@ -1,0 +1,61 @@
+name: CI
+# Lint, test and build the archive on every push and pull request, against
+# runtara at the commit RUNTARA_REV names, checked out beside this
+# repository (Cargo.toml's path dependencies are ../runtara).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: runtara-integrations
+      - name: Pinned runtara
+        id: runtara
+        run: echo "rev=$(tr -d '[:space:]' < runtara-integrations/RUNTARA_REV)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: runtarahq/runtara
+          ref: ${{ steps.runtara.outputs.rev }}
+          path: runtara
+      - name: Toolchain
+        working-directory: runtara-integrations
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: runtara-integrations
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Format
+        working-directory: runtara-integrations
+        run: cargo fmt --all -- --check
+      - name: Clippy (host)
+        working-directory: runtara-integrations
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      # Agents generated from an OpenAPI spec (agents/*/connector.yaml) are
+      # what runtara's scripts/connector_gen makes of them.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check generated agents
+        working-directory: runtara-integrations
+        run: |
+          pip install -r ../runtara/scripts/connector_gen/requirements.txt
+          python ../runtara/scripts/connector_gen/connector_gen.py check $(dirname agents/*/connector.yaml)
+      # Every connection type does what it was proven to do
+      # (connections/<id>/conformance.json), and every hook's own tests.
+      - name: Test
+        working-directory: runtara-integrations
+        run: cargo test --workspace --locked
+      - name: Build the archive
+        working-directory: runtara-integrations
+        run: scripts/build.sh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtara-integrations
+          path: runtara-integrations/dist/
+          retention-days: 7
