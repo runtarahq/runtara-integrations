@@ -1015,6 +1015,7 @@ dependencies = [
  "runtara-agent-twilio",
  "runtara-agent-ups",
  "runtara-agent-woocommerce",
+ "runtara-agent-workday",
  "runtara-agent-xero",
  "runtara-agent-xlsx",
  "runtara-agent-xml",
@@ -3811,6 +3812,19 @@ dependencies = [
 
 [[package]]
 name = "runtara-agent-woocommerce"
+version = "0.0.0"
+dependencies = [
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
+name = "runtara-agent-workday"
 version = "0.0.0"
 dependencies = [
  "runtara-agent-kit",
