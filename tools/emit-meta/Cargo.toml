@@ -13,6 +13,7 @@ runtara-dsl = { workspace = true }
 serde_json = { workspace = true }
 anyhow = { workspace = true }
 runtara-agent-asana = { path = "../../agents/runtara-agent-asana" }
+runtara-agent-azure-blob-storage = { path = "../../agents/runtara-agent-azure-blob-storage" }
 runtara-agent-bedrock = { path = "../../agents/runtara-agent-bedrock" }
 runtara-agent-bigcommerce = { path = "../../agents/runtara-agent-bigcommerce" }
 runtara-agent-braintree = { path = "../../agents/runtara-agent-braintree" }

@@ -62,8 +62,9 @@ into its bundle and image.
 ## Connection types
 
 A connection type here is a **declaration**: its fields, where each secret
-may go and how it is attached (runtara derives the secret's seal policy from
-that), its base URL and headers, its token request or OAuth flow, its named
+may go and how it is attached, or that seal signs each request with it, as
+with an Azure storage account key (runtara derives the secret's seal policy
+from that), its base URL and headers, its token request or OAuth flow, its named
 endpoints, its request allow-list, its rate limit and its webhook check.
 Everything in it is data that runtara's own code evaluates; nothing in it can
 name a destination a connection's parameters could move. The vocabulary is
