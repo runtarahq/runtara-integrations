@@ -50,6 +50,7 @@ fn agents() -> Vec<(&'static str, AgentInfo)> {
         ("twilio", runtara_agent_twilio::agent_info()),
         ("ups", runtara_agent_ups::agent_info()),
         ("woocommerce", runtara_agent_woocommerce::agent_info()),
+        ("workday", runtara_agent_workday::agent_info()),
         ("xero", runtara_agent_xero::agent_info()),
         ("xlsx", runtara_agent_xlsx::agent_info()),
         ("xml", runtara_agent_xml::agent_info()),
