@@ -51,7 +51,8 @@ runtara-dev call stripe list-customers --connection <id> --input '{"limit": 3}'
 # A capability that needs no connection:
 runtara-dev call utils country-name-to-iso-code --input '{"country_name": "Germany"}'
 
-# A stand-in for a type's API (a mock on this machine), instead of the vendor:
+# A stand-in for a type's provider (a mock on this machine: its API, token
+# endpoint and authorization page), instead of the vendor:
 runtara-dev --stand-in stripe_api_key=http://127.0.0.1:8080 call stripe list-customers --connection <id>
 ```
 
@@ -96,7 +97,10 @@ stand-ins; then `connect` and `call`. `tests/stand_in.rs` runs the Stripe
 agent against a stand-in for Stripe's API and checks the key seal attached;
 `tests/oauth.rs` authorizes a connection against a mock OAuth provider (the
 browser's redirect followed to the callback, the code exchanged through
-seal) and calls its API with the access token seal attaches:
+seal) and calls its API with the access token seal attaches;
+`tests/vendors.rs` authorizes each OAuth type here (Xero, QuickBooks,
+Zoho CRM, Dropbox, eBay) against a mock of its provider, a stand-in for all
+its hosts, the type's hooks included:
 
 ```sh
 cargo test -p runtara-dev -- --ignored
@@ -104,6 +108,4 @@ cargo test -p runtara-dev -- --ignored
 
 ## Not yet
 
-- A test of a type's hooks against a mock: a vendor type's token endpoint
-  is fixed, and a stand-in replaces its API only.
 - A workflow in Runtara Lisp, rather than one capability.

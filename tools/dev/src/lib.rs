@@ -287,13 +287,14 @@ impl Harness {
         redirect_uri: &str,
     ) -> Result<Authorization> {
         let connection_id = self.connect(integration_id, title, parameters).await?;
-        let stored = self.stored(&connection_id).await?;
+        let stored = self.parameters(&connection_id).await?;
         let request = authorization_request(integration_id, &stored, redirect_uri, None)
             .map_err(|error| anyhow!("the authorization URL: {error}"))?;
         Ok(Authorization {
             connection_id,
             integration_id: integration_id.to_owned(),
-            url: request.url,
+            // The provider's, or its stand-in's.
+            url: self.sealed.stood_in(integration_id, &request.url),
             state: request.state,
             code_verifier: request.code_verifier,
             provider_redirect_uri: request.provider_redirect_uri,
@@ -312,7 +313,7 @@ impl Harness {
         let code = callback::code(callback, &authorization.state)?;
         let id = authorization.connection_id.as_str();
         let integration_id = authorization.integration_id.as_str();
-        let stored = self.stored(id).await?;
+        let stored = self.parameters(id).await?;
         let authorized = authorize(
             &self.sealed,
             &self.hooks,
@@ -360,7 +361,7 @@ impl Harness {
     }
 
     /// A connection's parameters as stored: its secrets sealed.
-    async fn stored(&self, connection_id: &str) -> Result<Value> {
+    pub async fn parameters(&self, connection_id: &str) -> Result<Value> {
         ConnectionRepository::new(self.pool.clone())
             .get_with_parameters(connection_id, TENANT)
             .await?
