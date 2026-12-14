@@ -28,6 +28,7 @@ runtara-agent-hubspot = { path = "../../agents/runtara-agent-hubspot" }
 runtara-agent-jira = { path = "../../agents/runtara-agent-jira" }
 runtara-agent-magento = { path = "../../agents/runtara-agent-magento" }
 runtara-agent-mailgun = { path = "../../agents/runtara-agent-mailgun" }
+runtara-agent-odoo = { path = "../../agents/runtara-agent-odoo" }
 runtara-agent-openai = { path = "../../agents/runtara-agent-openai" }
 runtara-agent-paypal = { path = "../../agents/runtara-agent-paypal" }
 runtara-agent-pipedrive = { path = "../../agents/runtara-agent-pipedrive" }

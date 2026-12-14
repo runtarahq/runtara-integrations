@@ -995,6 +995,7 @@ dependencies = [
  "runtara-agent-jira",
  "runtara-agent-magento",
  "runtara-agent-mailgun",
+ "runtara-agent-odoo",
  "runtara-agent-openai",
  "runtara-agent-paypal",
  "runtara-agent-pipedrive",
@@ -3542,6 +3543,19 @@ name = "runtara-agent-mailgun"
 version = "0.0.0"
 dependencies = [
  "base64 0.22.1",
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
+name = "runtara-agent-odoo"
+version = "0.0.0"
+dependencies = [
  "runtara-agent-kit",
  "runtara-agent-macro",
  "runtara-dsl",
