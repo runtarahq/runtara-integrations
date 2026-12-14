@@ -10,6 +10,7 @@ resolver = "3"
 members = [
     "agents/*",
     "tools/conformance",
+    "tools/dev",
     "tools/emit-meta",
     "connections/*/hook",
     "sdk/runtara-connection-hook",
@@ -36,6 +37,9 @@ runtara-http = { path = "../runtara/crates/runtara-http", default-features = fal
 runtara-workflow-sdk = { path = "../runtara/crates/runtara-workflow-sdk" }
 runtara-workflow-api = { path = "../runtara/crates/runtara-workflow-api" }
 runtara-connections = { path = "../runtara/crates/runtara-connections" }
+runtara-component-host = { path = "../runtara/crates/runtara-component-host" }
+runtara-environment = { path = "../runtara/crates/runtara-environment" }
+runtara-test-runner = { path = "../runtara/crates/runtara-test-runner" }
 runtara-connection-hook = { path = "sdk/runtara-connection-hook" }
 wit-bindgen = "0.58"
 serde = { version = "1.0", features = ["derive"] }

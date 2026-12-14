@@ -23,8 +23,10 @@ connections/<id>/          one connection type each; the directory name is its i
 sdk/runtara-connection-hook/  writing a connection type's hooks
 tools/emit-meta/           writes runtara_agent_<id>.meta.json from each agent's agent_info()
 tools/conformance/         holds every declaration to its conformance.json
+tools/dev/                 runtara-dev: a type and its agent against the vendor, no server
 scripts/build.sh           builds everything and packs the archive
 scripts/package.py         writes manifest.json and the reproducible tarball
+scripts/dev-components.sh  stages runtara's components and these for runtara-dev
 ```
 
 ## Build
@@ -114,6 +116,9 @@ Each agent is a crate `runtara-agent-<id>` under `agents/<id>`, exporting
 refuses an agent without metadata). Agents generated from a vendor's OpenAPI
 spec are made with runtara's `scripts/connector_gen` from the crate's
 `connector.yaml`; CI checks they are what it makes of them.
+
+To try an agent against its vendor, with a connection sealed as runtara
+seals it and no server, use `runtara-dev` (`tools/dev/README.md`).
 
 ## Bumping runtara
 
