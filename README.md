@@ -1,7 +1,9 @@
 # Runtara Integrations
 
 Runtara's integrations, built apart from runtara itself: the agents that call
-vendors' APIs, and the connection types they connect with. Everything here
+vendors' APIs, the connection types they connect with, and the agents of data
+functions the workflow language does not have (JSON, regex, encodings, CSV,
+XML, spreadsheets, archives, hashing). Everything here
 builds into one archive of WebAssembly components and declarations, which a
 runtara build carries in its components directory. Nothing here is compiled
 into runtara.

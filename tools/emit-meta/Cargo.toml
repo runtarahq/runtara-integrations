@@ -16,6 +16,9 @@ runtara-agent-asana = { path = "../../agents/runtara-agent-asana" }
 runtara-agent-bedrock = { path = "../../agents/runtara-agent-bedrock" }
 runtara-agent-bigcommerce = { path = "../../agents/runtara-agent-bigcommerce" }
 runtara-agent-braintree = { path = "../../agents/runtara-agent-braintree" }
+runtara-agent-compression = { path = "../../agents/runtara-agent-compression" }
+runtara-agent-crypto = { path = "../../agents/runtara-agent-crypto" }
+runtara-agent-csv = { path = "../../agents/runtara-agent-csv" }
 runtara-agent-dropbox = { path = "../../agents/runtara-agent-dropbox" }
 runtara-agent-ebay = { path = "../../agents/runtara-agent-ebay" }
 runtara-agent-freshbooks = { path = "../../agents/runtara-agent-freshbooks" }
@@ -23,6 +26,8 @@ runtara-agent-freshdesk = { path = "../../agents/runtara-agent-freshdesk" }
 runtara-agent-hubspot = { path = "../../agents/runtara-agent-hubspot" }
 runtara-agent-jira = { path = "../../agents/runtara-agent-jira" }
 runtara-agent-magento = { path = "../../agents/runtara-agent-magento" }
+runtara-agent-mailgun = { path = "../../agents/runtara-agent-mailgun" }
+runtara-agent-openai = { path = "../../agents/runtara-agent-openai" }
 runtara-agent-paypal = { path = "../../agents/runtara-agent-paypal" }
 runtara-agent-pipedrive = { path = "../../agents/runtara-agent-pipedrive" }
 runtara-agent-prestashop = { path = "../../agents/runtara-agent-prestashop" }
@@ -32,12 +37,18 @@ runtara-agent-sharepoint = { path = "../../agents/runtara-agent-sharepoint" }
 runtara-agent-shippo = { path = "../../agents/runtara-agent-shippo" }
 runtara-agent-shopify = { path = "../../agents/runtara-agent-shopify" }
 runtara-agent-shopware = { path = "../../agents/runtara-agent-shopware" }
+runtara-agent-slack = { path = "../../agents/runtara-agent-slack" }
 runtara-agent-slack-web-api = { path = "../../agents/runtara-agent-slack-web-api" }
+runtara-agent-sqs = { path = "../../agents/runtara-agent-sqs" }
 runtara-agent-stripe = { path = "../../agents/runtara-agent-stripe" }
+runtara-agent-text = { path = "../../agents/runtara-agent-text" }
+runtara-agent-transform = { path = "../../agents/runtara-agent-transform" }
 runtara-agent-twilio = { path = "../../agents/runtara-agent-twilio" }
 runtara-agent-ups = { path = "../../agents/runtara-agent-ups" }
 runtara-agent-woocommerce = { path = "../../agents/runtara-agent-woocommerce" }
 runtara-agent-xero = { path = "../../agents/runtara-agent-xero" }
+runtara-agent-xlsx = { path = "../../agents/runtara-agent-xlsx" }
+runtara-agent-xml = { path = "../../agents/runtara-agent-xml" }
 runtara-agent-zapier = { path = "../../agents/runtara-agent-zapier" }
 runtara-agent-zendesk = { path = "../../agents/runtara-agent-zendesk" }
 runtara-agent-zoho-crm = { path = "../../agents/runtara-agent-zoho-crm" }
