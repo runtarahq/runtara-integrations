@@ -40,6 +40,7 @@ fn agents() -> Vec<(&'static str, AgentInfo)> {
         ("magento", runtara_agent_magento::agent_info()),
         ("mailgun", runtara_agent_mailgun::agent_info()),
         ("mattermost", runtara_agent_mattermost::agent_info()),
+        ("medusa", runtara_agent_medusa::agent_info()),
         ("odoo", runtara_agent_odoo::agent_info()),
         ("openai", runtara_agent_openai::agent_info()),
         ("paypal", runtara_agent_paypal::agent_info()),

@@ -1,0 +1,102 @@
+# Input to scripts/connector_gen/connector_gen.py; see its README.md.
+agent:
+  id: medusa
+  name: Medusa
+  description: >-
+    Medusa commerce through the Admin API — orders (fulfil, ship, cancel),
+    products, inventory levels, customers and payments (capture, refund).
+  integration_id: medusa_secret_key
+  error_prefix: MEDUSA
+  rate_limited: true
+# Pinned to the v2.23.2 release's Admin API spec (MIT).
+spec:
+  url: https://raw.githubusercontent.com/medusajs/medusa/v2.23.2/www/apps/api-reference/specs/admin/openapi.full.yaml
+  sha256: 1967acf383b324c20ed636a9844d50f0350b71572f0a673d6f8aead2ae4ba1ca
+# The operationIds are the paths' (GetOrdersId).
+operation_names:
+  GetOrders: listOrders
+  GetOrdersId: getOrder
+  PostOrdersIdCancel: cancelOrder
+  PostOrdersIdFulfillments: createOrderFulfillment
+  PostOrdersIdFulfillmentsFulfillment_idShipments: createShipment
+  GetProducts: listProducts
+  GetProductsId: getProduct
+  GetInventoryItems: listInventoryItems
+  GetInventoryItemsIdLocationLevels: listInventoryLevels
+  PostInventoryItemsIdLocationLevelsLocation_id: updateInventoryLevel
+  GetStockLocations: listStockLocations
+  GetCustomers: listCustomers
+  GetCustomersId: getCustomer
+  PostCustomers: createCustomer
+  PostCustomersId: updateCustomer
+  PostPaymentsIdCapture: capturePayment
+  PostPaymentsIdRefund: refundPayment
+# The spec requires fields the API does not.
+optional_fields:
+  PostCustomers: [company_name, first_name, last_name, phone, metadata]
+  PostCustomersId: [email, company_name, first_name, last_name, phone, metadata]
+  PostOrdersIdFulfillments: [metadata]
+  PostOrdersIdFulfillmentsFulfillment_idShipments: [metadata]
+# Medusa's list filters are a value, a list or an object of operators
+# ($gt, $in, …), which a generated input cannot take; a list is searched with
+# `q` and ordered with `order` (`-updated_at` puts the latest changes first,
+# which is how a workflow polls, Medusa sending no webhooks of its own).
+omit_parameters:
+  - "groups"
+  - "id"
+  - "email"
+  - "company_name"
+  - "first_name"
+  - "last_name"
+  - "created_by"
+  - "created_at"
+  - "updated_at"
+  - "deleted_at"
+  - "$and"
+  - "$or"
+  - "region_id"
+  - "customer_id"
+  - "sku"
+  - "origin_country"
+  - "mid_code"
+  - "hs_code"
+  - "material"
+  - "location_id"
+  - "status"
+  - "price_list_id"
+  - "sales_channel_id"
+  - "title"
+  - "handle"
+  - "type_id"
+  - "category_id"
+  - "collection_id"
+  - "variants"
+  - "external_id"
+  - "tag_id"
+  - "option_id"
+  - "option_value_id"
+  - "name"
+  - "address_id"
+  - "weight"
+  - "length"
+  - "height"
+  - "width"
+  - "location_levels"
+operations:
+  - GetOrders
+  - GetOrdersId
+  - PostOrdersIdCancel
+  - PostOrdersIdFulfillments
+  - PostOrdersIdFulfillmentsFulfillment_idShipments
+  - GetProducts
+  - GetProductsId
+  - GetInventoryItems
+  - GetInventoryItemsIdLocationLevels
+  - PostInventoryItemsIdLocationLevelsLocation_id
+  - GetStockLocations
+  - GetCustomers
+  - GetCustomersId
+  - PostCustomers
+  - PostCustomersId
+  - PostPaymentsIdCapture
+  - PostPaymentsIdRefund
