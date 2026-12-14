@@ -17,6 +17,7 @@ runtara-agent-azure-blob-storage = { path = "../../agents/runtara-agent-azure-bl
 runtara-agent-bedrock = { path = "../../agents/runtara-agent-bedrock" }
 runtara-agent-bigcommerce = { path = "../../agents/runtara-agent-bigcommerce" }
 runtara-agent-braintree = { path = "../../agents/runtara-agent-braintree" }
+runtara-agent-chatwoot = { path = "../../agents/runtara-agent-chatwoot" }
 runtara-agent-compression = { path = "../../agents/runtara-agent-compression" }
 runtara-agent-crypto = { path = "../../agents/runtara-agent-crypto" }
 runtara-agent-csv = { path = "../../agents/runtara-agent-csv" }

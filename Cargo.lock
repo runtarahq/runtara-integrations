@@ -984,6 +984,7 @@ dependencies = [
  "runtara-agent-bedrock",
  "runtara-agent-bigcommerce",
  "runtara-agent-braintree",
+ "runtara-agent-chatwoot",
  "runtara-agent-compression",
  "runtara-agent-crypto",
  "runtara-agent-csv",
@@ -3361,6 +3362,19 @@ dependencies = [
 
 [[package]]
 name = "runtara-agent-braintree"
+version = "0.0.0"
+dependencies = [
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
+name = "runtara-agent-chatwoot"
 version = "0.0.0"
 dependencies = [
  "runtara-agent-kit",

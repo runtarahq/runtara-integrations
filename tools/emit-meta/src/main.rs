@@ -24,6 +24,7 @@ fn agents() -> Vec<(&'static str, AgentInfo)> {
         ("bedrock", runtara_agent_bedrock::agent_info()),
         ("bigcommerce", runtara_agent_bigcommerce::agent_info()),
         ("braintree", runtara_agent_braintree::agent_info()),
+        ("chatwoot", runtara_agent_chatwoot::agent_info()),
         ("compression", runtara_agent_compression::agent_info()),
         ("crypto", runtara_agent_crypto::agent_info()),
         ("csv", runtara_agent_csv::agent_info()),
