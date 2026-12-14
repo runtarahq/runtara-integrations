@@ -31,6 +31,7 @@ runtara-agent-invoiceninja = { path = "../../agents/runtara-agent-invoiceninja" 
 runtara-agent-jira = { path = "../../agents/runtara-agent-jira" }
 runtara-agent-magento = { path = "../../agents/runtara-agent-magento" }
 runtara-agent-mailgun = { path = "../../agents/runtara-agent-mailgun" }
+runtara-agent-mattermost = { path = "../../agents/runtara-agent-mattermost" }
 runtara-agent-odoo = { path = "../../agents/runtara-agent-odoo" }
 runtara-agent-openai = { path = "../../agents/runtara-agent-openai" }
 runtara-agent-paypal = { path = "../../agents/runtara-agent-paypal" }
