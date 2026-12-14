@@ -984,17 +984,23 @@ dependencies = [
  "runtara-agent-bedrock",
  "runtara-agent-bigcommerce",
  "runtara-agent-braintree",
+ "runtara-agent-chatwoot",
  "runtara-agent-compression",
  "runtara-agent-crypto",
  "runtara-agent-csv",
  "runtara-agent-dropbox",
  "runtara-agent-ebay",
+ "runtara-agent-erpnext",
+ "runtara-agent-espocrm",
  "runtara-agent-freshbooks",
  "runtara-agent-freshdesk",
  "runtara-agent-hubspot",
+ "runtara-agent-invoiceninja",
  "runtara-agent-jira",
  "runtara-agent-magento",
  "runtara-agent-mailgun",
+ "runtara-agent-mattermost",
+ "runtara-agent-medusa",
  "runtara-agent-odoo",
  "runtara-agent-openai",
  "runtara-agent-paypal",
@@ -1012,6 +1018,7 @@ dependencies = [
  "runtara-agent-stripe",
  "runtara-agent-text",
  "runtara-agent-transform",
+ "runtara-agent-twenty",
  "runtara-agent-twilio",
  "runtara-agent-ups",
  "runtara-agent-woocommerce",
@@ -3372,6 +3379,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "runtara-agent-chatwoot"
+version = "0.0.0"
+dependencies = [
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
 name = "runtara-agent-compression"
 version = "0.0.0"
 dependencies = [
@@ -3455,6 +3475,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "runtara-agent-erpnext"
+version = "0.0.0"
+dependencies = [
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
+name = "runtara-agent-espocrm"
+version = "0.0.0"
+dependencies = [
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
 name = "runtara-agent-freshbooks"
 version = "0.0.0"
 dependencies = [
@@ -3482,6 +3528,19 @@ dependencies = [
 
 [[package]]
 name = "runtara-agent-hubspot"
+version = "0.0.0"
+dependencies = [
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
+name = "runtara-agent-invoiceninja"
 version = "0.0.0"
 dependencies = [
  "runtara-agent-kit",
@@ -3544,6 +3603,32 @@ name = "runtara-agent-mailgun"
 version = "0.0.0"
 dependencies = [
  "base64 0.22.1",
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
+name = "runtara-agent-mattermost"
+version = "0.0.0"
+dependencies = [
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
+name = "runtara-agent-medusa"
+version = "0.0.0"
+dependencies = [
  "runtara-agent-kit",
  "runtara-agent-macro",
  "runtara-dsl",
@@ -3779,6 +3864,19 @@ dependencies = [
  "runtara-agent-kit",
  "runtara-agent-macro",
  "runtara-dsl",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
+name = "runtara-agent-twenty"
+version = "0.0.0"
+dependencies = [
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
  "serde",
  "serde_json",
  "wit-bindgen 0.58.0",
