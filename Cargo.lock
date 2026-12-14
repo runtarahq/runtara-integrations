@@ -989,6 +989,7 @@ dependencies = [
  "runtara-agent-csv",
  "runtara-agent-dropbox",
  "runtara-agent-ebay",
+ "runtara-agent-erpnext",
  "runtara-agent-freshbooks",
  "runtara-agent-freshdesk",
  "runtara-agent-hubspot",
@@ -3452,6 +3453,19 @@ dependencies = [
  "encoding_rs",
  "runtara-dsl",
  "serde",
+]
+
+[[package]]
+name = "runtara-agent-erpnext"
+version = "0.0.0"
+dependencies = [
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
 ]
 
 [[package]]
