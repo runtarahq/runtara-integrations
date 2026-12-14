@@ -33,85 +33,36 @@ pub struct AdminCapturePayment {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminCollection")]
-pub struct AdminCollection {
+#[capability_output(display_name = "AdminCreateProductOption")]
+pub struct AdminCreateProductOption {
     #[field(
-        display_name = r##"Created At"##,
-        description = r##"The collection's creation date."##
+        display_name = r##"Is Exclusive"##,
+        description = r##"Whether the option is exclusive to the product."##
     )]
     #[serde(
-        rename = "created_at",
+        rename = "is_exclusive",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub created_at: Option<String>,
+    pub is_exclusive: Option<bool>,
     #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The collection's deletion date."##
+        display_name = r##"Ranks"##,
+        description = r##"The ranking of the option's values. The keys are the value names and the values are their respective ranks."##
     )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"External ID"##,
-        description = r##"The collection's external ID, which can be used to link the collection to an external system or database."##
-    )]
-    #[serde(
-        rename = "external_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub external_id: Option<String>,
-    #[field(
-        display_name = r##"Handle"##,
-        description = r##"The collection's handle."##
-    )]
-    #[serde(rename = "handle", default, skip_serializing_if = "Option::is_none")]
-    pub handle: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The collection's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The collection's metadata, used to store custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Products"##,
-        description = r##"The collection's products."##
-    )]
-    #[serde(rename = "products", default, skip_serializing_if = "Option::is_none")]
-    pub products: Option<Vec<BaseProduct>>,
+    #[serde(rename = "ranks", default, skip_serializing_if = "Option::is_none")]
+    pub ranks: Option<Value>,
     #[field(
         display_name = r##"Title"##,
-        description = r##"The collection's title."##
+        description = r##"The product option's title."##
     )]
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[field(
-        display_name = r##"Translations"##,
-        description = r##"The collection's translations."##
+        display_name = r##"Values"##,
+        description = r##"The product option's values."##
     )]
-    #[serde(
-        rename = "translations",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub translations: Option<Vec<AdminTranslation>>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The collection's update date."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
+    #[serde(rename = "values", default, skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<String>>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -119,137 +70,133 @@ pub struct AdminCollection {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminCustomer")]
-pub struct AdminCustomer {
+#[capability_output(display_name = "AdminCreateProductVariant")]
+pub struct AdminCreateProductVariant {
     #[field(
-        display_name = r##"Addresses"##,
-        description = r##"The customer's addresses."##
-    )]
-    #[serde(rename = "addresses", default, skip_serializing_if = "Option::is_none")]
-    pub addresses: Option<Vec<AdminCustomerAddress>>,
-    #[field(
-        display_name = r##"Company Name"##,
-        description = r##"The customer's company name."##
+        display_name = r##"Allow Backorder"##,
+        description = r##"Whether it's allowed to order this variant when it's out of stock."##
     )]
     #[serde(
-        rename = "company_name",
+        rename = "allow_backorder",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub company_name: Option<String>,
+    pub allow_backorder: Option<bool>,
     #[field(
-        display_name = r##"Created At"##,
-        description = r##"The customer's creation date."##
+        display_name = r##"Barcode"##,
+        description = r##"The variant's barcode."##
+    )]
+    #[serde(rename = "barcode", default, skip_serializing_if = "Option::is_none")]
+    pub barcode: Option<String>,
+    #[field(display_name = r##"EAN"##, description = r##"The variant's EAN."##)]
+    #[serde(rename = "ean", default, skip_serializing_if = "Option::is_none")]
+    pub ean: Option<String>,
+    #[field(
+        display_name = r##"Height"##,
+        description = r##"The variant's height."##
+    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    #[field(
+        display_name = r##"Hs Code"##,
+        description = r##"The variant's HS code."##
+    )]
+    #[serde(rename = "hs_code", default, skip_serializing_if = "Option::is_none")]
+    pub hs_code: Option<String>,
+    #[field(
+        display_name = r##"Inventory Items"##,
+        description = r##"The variant's inventory items to create."##
     )]
     #[serde(
-        rename = "created_at",
+        rename = "inventory_items",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub created_at: Option<String>,
+    pub inventory_items: Option<Vec<AdminCreateProductVariantInventoryKit>>,
     #[field(
-        display_name = r##"Created By"##,
-        description = r##"The ID of the user that created this customer, if available."##
+        display_name = r##"Length"##,
+        description = r##"The variant's length."##
+    )]
+    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    #[field(
+        display_name = r##"Manage Inventory"##,
+        description = r##"Whether Medusa manages the variant's inventory quantity. If disabled, the product variant is always considered in stock."##
     )]
     #[serde(
-        rename = "created_by",
+        rename = "manage_inventory",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub created_by: Option<String>,
+    pub manage_inventory: Option<bool>,
     #[field(
-        display_name = r##"Default Billing Address ID"##,
-        description = r##"The ID of the address used as the default billing address."##
+        display_name = r##"Material"##,
+        description = r##"The variant's material."##
     )]
-    #[serde(
-        rename = "default_billing_address_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub default_billing_address_id: Option<String>,
-    #[field(
-        display_name = r##"Default Shipping Address ID"##,
-        description = r##"The ID of the address used as the default shipping address."##
-    )]
-    #[serde(
-        rename = "default_shipping_address_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub default_shipping_address_id: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The customer's deletion date."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"Email"##,
-        description = r##"The customer's email."##
-    )]
-    #[serde(rename = "email", default, skip_serializing_if = "Option::is_none")]
-    pub email: Option<String>,
-    #[field(
-        display_name = r##"First Name"##,
-        description = r##"The customer's first name."##
-    )]
-    #[serde(
-        rename = "first_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub first_name: Option<String>,
-    #[field(
-        display_name = r##"Groups"##,
-        description = r##"The customer's groups."##
-    )]
-    #[serde(rename = "groups", default, skip_serializing_if = "Option::is_none")]
-    pub groups: Option<Vec<AdminCustomerGroup>>,
-    #[field(
-        display_name = r##"Has Account"##,
-        description = r##"Whether the customer is registered."##
-    )]
-    #[serde(
-        rename = "has_account",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub has_account: Option<bool>,
-    #[field(display_name = r##"ID"##, description = r##"The customer's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Last Name"##,
-        description = r##"The customer's last name."##
-    )]
-    #[serde(rename = "last_name", default, skip_serializing_if = "Option::is_none")]
-    pub last_name: Option<String>,
+    #[serde(rename = "material", default, skip_serializing_if = "Option::is_none")]
+    pub material: Option<String>,
     #[field(
         display_name = r##"Metadata"##,
-        description = r##"The customer's metadata, used to store custom key-value pairs."##
+        description = r##"The variant's metadata, used to store custom key-value pairs."##
     )]
     #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Value>,
     #[field(
-        display_name = r##"Phone"##,
-        description = r##"The customer's phone."##
+        display_name = r##"Mid Code"##,
+        description = r##"The variant's MID code."##
     )]
-    #[serde(rename = "phone", default, skip_serializing_if = "Option::is_none")]
-    pub phone: Option<String>,
+    #[serde(rename = "mid_code", default, skip_serializing_if = "Option::is_none")]
+    pub mid_code: Option<String>,
     #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The customer's update date."##
+        display_name = r##"Options"##,
+        description = r##"The variant's options, where the key is an option's name, and the value is the option's value."##
+    )]
+    #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<Value>,
+    #[field(
+        display_name = r##"Origin Country"##,
+        description = r##"The variant's origin country."##
     )]
     #[serde(
-        rename = "updated_at",
+        rename = "origin_country",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub updated_at: Option<String>,
+    pub origin_country: Option<String>,
+    #[field(
+        display_name = r##"Prices"##,
+        description = r##"The variant's prices."##
+    )]
+    #[serde(rename = "prices", default, skip_serializing_if = "Option::is_none")]
+    pub prices: Option<Vec<AdminCreateProductVariantPrice>>,
+    #[field(display_name = r##"SKU"##, description = r##"The variant's SKU."##)]
+    #[serde(rename = "sku", default, skip_serializing_if = "Option::is_none")]
+    pub sku: Option<String>,
+    #[field(display_name = r##"Title"##, description = r##"The variant's title."##)]
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[field(display_name = r##"UPC"##, description = r##"The variant's UPC."##)]
+    #[serde(rename = "upc", default, skip_serializing_if = "Option::is_none")]
+    pub upc: Option<String>,
+    #[field(
+        display_name = r##"Variant Rank"##,
+        description = r##"The sorting order of the variant among other variants in the product."##
+    )]
+    #[serde(
+        rename = "variant_rank",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub variant_rank: Option<f64>,
+    #[field(
+        display_name = r##"Weight"##,
+        description = r##"The variant's weight."##
+    )]
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<f64>,
+    #[field(display_name = r##"Width"##, description = r##"The variant's width."##)]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -257,145 +204,28 @@ pub struct AdminCustomer {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminCustomerAddress")]
-pub struct AdminCustomerAddress {
+#[capability_output(display_name = "AdminCreateProductVariantInventoryKit")]
+pub struct AdminCreateProductVariantInventoryKit {
     #[field(
-        display_name = r##"Address 1"##,
-        description = r##"The address's first line."##
-    )]
-    #[serde(rename = "address_1", default, skip_serializing_if = "Option::is_none")]
-    pub address_1: Option<String>,
-    #[field(
-        display_name = r##"Address 2"##,
-        description = r##"The address's second line."##
-    )]
-    #[serde(rename = "address_2", default, skip_serializing_if = "Option::is_none")]
-    pub address_2: Option<String>,
-    #[field(
-        display_name = r##"Address Name"##,
-        description = r##"The address's name."##
+        display_name = r##"Inventory Item ID"##,
+        description = r##"The inventory item's ID."##
     )]
     #[serde(
-        rename = "address_name",
+        rename = "inventory_item_id",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub address_name: Option<String>,
-    #[field(display_name = r##"City"##, description = r##"The address's city."##)]
-    #[serde(rename = "city", default, skip_serializing_if = "Option::is_none")]
-    pub city: Option<String>,
+    pub inventory_item_id: Option<String>,
     #[field(
-        display_name = r##"Company"##,
-        description = r##"The customer's company."##
-    )]
-    #[serde(rename = "company", default, skip_serializing_if = "Option::is_none")]
-    pub company: Option<String>,
-    #[field(
-        display_name = r##"Country Code"##,
-        description = r##"The address's country code."##,
-        example = r##"us"##
+        display_name = r##"Required Quantity"##,
+        description = r##"The number of units a single quantity is equivalent to. For example, if a customer orders one quantity of the variant, Medusa checks the availability of the quantity multiplied by the value set for `required_quantity`. When the customer orders the quantity, Medusa reserves the ordered quantity multiplied by the value set for `required_quantity`."##
     )]
     #[serde(
-        rename = "country_code",
+        rename = "required_quantity",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub country_code: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The address's creation date."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Customer ID"##,
-        description = r##"The ID of the customer that this address belongs to."##
-    )]
-    #[serde(
-        rename = "customer_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub customer_id: Option<String>,
-    #[field(
-        display_name = r##"First Name"##,
-        description = r##"The customer's first name."##
-    )]
-    #[serde(
-        rename = "first_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub first_name: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The address's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Is Default Billing"##,
-        description = r##"Whether the address is the default billing address."##
-    )]
-    #[serde(
-        rename = "is_default_billing",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_default_billing: Option<bool>,
-    #[field(
-        display_name = r##"Is Default Shipping"##,
-        description = r##"Whether the address is the default shipping address."##
-    )]
-    #[serde(
-        rename = "is_default_shipping",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_default_shipping: Option<bool>,
-    #[field(
-        display_name = r##"Last Name"##,
-        description = r##"The customer's last name."##
-    )]
-    #[serde(rename = "last_name", default, skip_serializing_if = "Option::is_none")]
-    pub last_name: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The address's metadata, used to store custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(display_name = r##"Phone"##, description = r##"The address's phone."##)]
-    #[serde(rename = "phone", default, skip_serializing_if = "Option::is_none")]
-    pub phone: Option<String>,
-    #[field(
-        display_name = r##"Postal Code"##,
-        description = r##"The address's postal code."##
-    )]
-    #[serde(
-        rename = "postal_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub postal_code: Option<String>,
-    #[field(
-        display_name = r##"Province"##,
-        description = r##"The address's lower-case ISO 3166-2 province code."##,
-        example = r##"us-ca"##
-    )]
-    #[serde(rename = "province", default, skip_serializing_if = "Option::is_none")]
-    pub province: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The address's update date."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
+    pub required_quantity: Option<f64>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -403,52 +233,44 @@ pub struct AdminCustomerAddress {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminCustomerGroup")]
-pub struct AdminCustomerGroup {
+#[capability_output(display_name = "AdminCreateProductVariantPrice")]
+pub struct AdminCreateProductVariantPrice {
+    #[field(display_name = r##"Amount"##, description = r##"The price's amount."##)]
+    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
+    pub amount: Option<f64>,
     #[field(
-        display_name = r##"Created At"##,
-        description = r##"The customer group's creation date."##
+        display_name = r##"Currency Code"##,
+        description = r##"The price's currency code."##
     )]
     #[serde(
-        rename = "created_at",
+        rename = "currency_code",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub created_at: Option<String>,
+    pub currency_code: Option<String>,
     #[field(
-        display_name = r##"Customers"##,
-        description = r##"The customer group's customers."##
-    )]
-    #[serde(rename = "customers", default, skip_serializing_if = "Option::is_none")]
-    pub customers: Option<Vec<Value>>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The customer group's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The customer group's metadata, used to store custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Name"##,
-        description = r##"The customer group's name."##
-    )]
-    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The customer group's update date."##
+        display_name = r##"Max Quantity"##,
+        description = r##"The maximum quantity that must not be surpassed in the cart for this price to apply."##
     )]
     #[serde(
-        rename = "updated_at",
+        rename = "max_quantity",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub updated_at: Option<String>,
+    pub max_quantity: Option<f64>,
+    #[field(
+        display_name = r##"Min Quantity"##,
+        description = r##"The minimum quantity that must be available in the cart for this price to apply."##
+    )]
+    #[serde(
+        rename = "min_quantity",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_quantity: Option<f64>,
+    #[field(display_name = r##"Rules"##, description = r##"The price's rules."##)]
+    #[serde(rename = "rules", default, skip_serializing_if = "Option::is_none")]
+    pub rules: Option<Value>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -459,8 +281,45 @@ pub struct AdminCustomerGroup {
 #[capability_output(display_name = "AdminCustomerResponse")]
 pub struct AdminCustomerResponse {
     #[field(display_name = r##"Customer"##)]
-    #[serde(rename = "customer", default, skip_serializing_if = "Option::is_none")]
-    pub customer: Option<AdminCustomer>,
+    #[serde(
+        rename = "customer",
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "kit::nullable"
+    )]
+    pub customer: Option<Option<Value>>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "AdminDraftOrderParams")]
+pub struct AdminDraftOrderParams {
+    #[field(
+        display_name = r##"Fields"##,
+        description = r##"Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields."##
+    )]
+    #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
+    pub fields: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "AdminDraftOrderResponse")]
+pub struct AdminDraftOrderResponse {
+    #[field(display_name = r##"Draft Order"##)]
+    #[serde(
+        rename = "draft_order",
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "kit::nullable"
+    )]
+    pub draft_order: Option<Option<Value>>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -556,189 +415,16 @@ pub struct AdminFulfillmentDeliveryAddress {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminFulfillmentProvider")]
-pub struct AdminFulfillmentProvider {
-    #[field(display_name = r##"ID"##, description = r##"The provider's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Is Enabled"##,
-        description = r##"The provider's is enabled."##
-    )]
-    #[serde(
-        rename = "is_enabled",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_enabled: Option<bool>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminInventoryItem")]
-pub struct AdminInventoryItem {
-    #[field(
-        display_name = r##"Description"##,
-        description = r##"The inventory item's description."##
-    )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(
-        display_name = r##"Height"##,
-        description = r##"The inventory item's height."##
-    )]
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
-    pub height: Option<f64>,
-    #[field(
-        display_name = r##"Hs Code"##,
-        description = r##"The inventory item's HS code."##
-    )]
-    #[serde(rename = "hs_code", default, skip_serializing_if = "Option::is_none")]
-    pub hs_code: Option<String>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The inventory item's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Length"##,
-        description = r##"The inventory item's length."##
-    )]
-    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
-    pub length: Option<f64>,
-    #[field(
-        display_name = r##"Location Levels"##,
-        description = r##"The inventory item's location levels."##
-    )]
-    #[serde(
-        rename = "location_levels",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub location_levels: Option<Vec<AdminInventoryLevel>>,
-    #[field(
-        display_name = r##"Material"##,
-        description = r##"The inventory item's material."##
-    )]
-    #[serde(rename = "material", default, skip_serializing_if = "Option::is_none")]
-    pub material: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"Custom key-value pairs, used to store additional information about the inventory item."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Mid Code"##,
-        description = r##"The inventory item's MID code."##
-    )]
-    #[serde(rename = "mid_code", default, skip_serializing_if = "Option::is_none")]
-    pub mid_code: Option<String>,
-    #[field(
-        display_name = r##"Origin Country"##,
-        description = r##"The inventory item's origin country."##
-    )]
-    #[serde(
-        rename = "origin_country",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub origin_country: Option<String>,
-    #[field(
-        display_name = r##"Requires Shipping"##,
-        description = r##"Whether the inventory item requires shipping."##
-    )]
-    #[serde(
-        rename = "requires_shipping",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub requires_shipping: Option<bool>,
-    #[field(
-        display_name = r##"Reserved Quantity"##,
-        description = r##"The inventory item's reserved quantity."##
-    )]
-    #[serde(
-        rename = "reserved_quantity",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub reserved_quantity: Option<f64>,
-    #[field(
-        display_name = r##"SKU"##,
-        description = r##"The inventory item's sku."##
-    )]
-    #[serde(rename = "sku", default, skip_serializing_if = "Option::is_none")]
-    pub sku: Option<String>,
-    #[field(
-        display_name = r##"Stocked Quantity"##,
-        description = r##"The inventory item's stocked quantity."##
-    )]
-    #[serde(
-        rename = "stocked_quantity",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub stocked_quantity: Option<f64>,
-    #[field(
-        display_name = r##"Thumbnail"##,
-        description = r##"The thumbnail URL of the inventory item."##
-    )]
-    #[serde(rename = "thumbnail", default, skip_serializing_if = "Option::is_none")]
-    pub thumbnail: Option<String>,
-    #[field(
-        display_name = r##"Title"##,
-        description = r##"The inventory item's title."##
-    )]
-    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
-    pub title: Option<String>,
-    #[field(
-        display_name = r##"Unit Of Measure"##,
-        description = r##"The inventory's unit of measure."##,
-        example = r##"kg"##
-    )]
-    #[serde(
-        rename = "unit_of_measure",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub unit_of_measure: Option<String>,
-    #[field(
-        display_name = r##"Weight"##,
-        description = r##"The inventory item's weight."##
-    )]
-    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
-    pub weight: Option<f64>,
-    #[field(
-        display_name = r##"Width"##,
-        description = r##"The inventory item's width."##
-    )]
-    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
-    pub width: Option<f64>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
 #[capability_output(display_name = "AdminInventoryItemResponse")]
 pub struct AdminInventoryItemResponse {
     #[field(display_name = r##"Inventory Item"##)]
     #[serde(
         rename = "inventory_item",
         default,
-        skip_serializing_if = "Option::is_none"
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "kit::nullable"
     )]
-    pub inventory_item: Option<AdminInventoryItem>,
+    pub inventory_item: Option<Option<Value>>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -746,1208 +432,18 @@ pub struct AdminInventoryItemResponse {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminInventoryLevel")]
-pub struct AdminInventoryLevel {
+#[capability_output(display_name = "AdminMarkOrderFulfillmentAsDelivered")]
+pub struct AdminMarkOrderFulfillmentAsDelivered {
     #[field(
-        display_name = r##"Available Quantity"##,
-        description = r##"The location level's available quantity."##
+        display_name = r##"No Notification"##,
+        description = r##"Whether to send a notification to the customer about the fulfillment being marked as delivered."##
     )]
     #[serde(
-        rename = "available_quantity",
+        rename = "no_notification",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub available_quantity: Option<f64>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The location level's created at."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The location level's deleted at."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The location level's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Incoming Quantity"##,
-        description = r##"The location level's incoming quantity."##
-    )]
-    #[serde(
-        rename = "incoming_quantity",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub incoming_quantity: Option<f64>,
-    #[field(display_name = r##"Inventory Item"##)]
-    #[serde(
-        rename = "inventory_item",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub inventory_item: Option<Value>,
-    #[field(
-        display_name = r##"Inventory Item ID"##,
-        description = r##"The location level's inventory item id."##
-    )]
-    #[serde(
-        rename = "inventory_item_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub inventory_item_id: Option<String>,
-    #[field(
-        display_name = r##"Location ID"##,
-        description = r##"The location level's location id."##
-    )]
-    #[serde(
-        rename = "location_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub location_id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The location level's metadata."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Reserved Quantity"##,
-        description = r##"The location level's reserved quantity."##
-    )]
-    #[serde(
-        rename = "reserved_quantity",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub reserved_quantity: Option<f64>,
-    #[field(
-        display_name = r##"Stocked Quantity"##,
-        description = r##"The location level's stocked quantity."##
-    )]
-    #[serde(
-        rename = "stocked_quantity",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub stocked_quantity: Option<f64>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The location level's updated at."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminOrder")]
-pub struct AdminOrder {
-    #[field(display_name = r##"Billing Address"##)]
-    #[serde(
-        rename = "billing_address",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub billing_address: Option<AdminOrderAddress>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the order was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Credit Line Total"##,
-        description = r##"The order's credit line total."##
-    )]
-    #[serde(
-        rename = "credit_line_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub credit_line_total: Option<f64>,
-    #[field(
-        display_name = r##"Credit Lines"##,
-        description = r##"The order's credit lines."##
-    )]
-    #[serde(
-        rename = "credit_lines",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub credit_lines: Option<Vec<OrderCreditLine>>,
-    #[field(
-        display_name = r##"Currency Code"##,
-        description = r##"The order's currency code."##
-    )]
-    #[serde(
-        rename = "currency_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub currency_code: Option<String>,
-    #[field(
-        display_name = r##"Custom Display ID"##,
-        description = r##"The custom display ID of the order."##
-    )]
-    #[serde(
-        rename = "custom_display_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub custom_display_id: Option<String>,
-    #[field(display_name = r##"Customer"##)]
-    #[serde(rename = "customer", default, skip_serializing_if = "Option::is_none")]
-    pub customer: Option<AdminCustomer>,
-    #[field(
-        display_name = r##"Customer ID"##,
-        description = r##"The ID of the customer that placed the order."##
-    )]
-    #[serde(
-        rename = "customer_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub customer_id: Option<String>,
-    #[field(
-        display_name = r##"Discount Tax Total"##,
-        description = r##"The tax total of order's discount or promotion."##
-    )]
-    #[serde(
-        rename = "discount_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub discount_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Discount Total"##,
-        description = r##"The order's discount or promotions total."##
-    )]
-    #[serde(
-        rename = "discount_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub discount_total: Option<f64>,
-    #[field(
-        display_name = r##"Display ID"##,
-        description = r##"The order's display ID."##
-    )]
-    #[serde(
-        rename = "display_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub display_id: Option<f64>,
-    #[field(
-        display_name = r##"Email"##,
-        description = r##"The email of the customer that placed the order."##
-    )]
-    #[serde(rename = "email", default, skip_serializing_if = "Option::is_none")]
-    pub email: Option<String>,
-    #[field(
-        display_name = r##"Fulfillment Status"##,
-        description = r##"The order's fulfillment status. One of: canceled, not_fulfilled, partially_fulfilled, fulfilled, partially_shipped, shipped, partially_delivered, delivered."##
-    )]
-    #[serde(
-        rename = "fulfillment_status",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub fulfillment_status: Option<String>,
-    #[field(
-        display_name = r##"Fulfillments"##,
-        description = r##"The order's fulfillments."##
-    )]
-    #[serde(
-        rename = "fulfillments",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub fulfillments: Option<Vec<AdminOrderFulfillment>>,
-    #[field(
-        display_name = r##"Gift Card Tax Total"##,
-        description = r##"The tax total of the order's gift card."##
-    )]
-    #[serde(
-        rename = "gift_card_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub gift_card_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Gift Card Total"##,
-        description = r##"The order's gift card total."##
-    )]
-    #[serde(
-        rename = "gift_card_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub gift_card_total: Option<f64>,
-    #[field(display_name = r##"ID"##, description = r##"The order's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Item Discount Total"##,
-        description = r##"The total discount amount applied on the order's items."##
-    )]
-    #[serde(
-        rename = "item_discount_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub item_discount_total: Option<f64>,
-    #[field(
-        display_name = r##"Item Subtotal"##,
-        description = r##"The total of the order's items excluding taxes, including promotions."##
-    )]
-    #[serde(
-        rename = "item_subtotal",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub item_subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Item Tax Total"##,
-        description = r##"The tax total of the order's items including promotions."##
-    )]
-    #[serde(
-        rename = "item_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub item_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Item Total"##,
-        description = r##"The total of the order's items including taxes and promotions."##
-    )]
-    #[serde(
-        rename = "item_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub item_total: Option<f64>,
-    #[field(display_name = r##"Items"##, description = r##"The order's items."##)]
-    #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
-    pub items: Option<Vec<AdminOrderLineItem>>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The order's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Original Item Subtotal"##,
-        description = r##"The total of the order's items excluding taxes, including promotions."##
-    )]
-    #[serde(
-        rename = "original_item_subtotal",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_item_subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Original Item Tax Total"##,
-        description = r##"The tax total of the order's items excluding promotions."##
-    )]
-    #[serde(
-        rename = "original_item_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_item_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Original Item Total"##,
-        description = r##"The total of the order's items including taxes, excluding promotions."##
-    )]
-    #[serde(
-        rename = "original_item_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_item_total: Option<f64>,
-    #[field(
-        display_name = r##"Original Shipping Subtotal"##,
-        description = r##"The order's shipping total excluding taxes, including promotions."##
-    )]
-    #[serde(
-        rename = "original_shipping_subtotal",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_shipping_subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Original Shipping Tax Total"##,
-        description = r##"The tax total of the order's shipping excluding promotions."##
-    )]
-    #[serde(
-        rename = "original_shipping_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_shipping_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Original Shipping Total"##,
-        description = r##"The order's shipping total including taxes, excluding promotions."##
-    )]
-    #[serde(
-        rename = "original_shipping_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_shipping_total: Option<f64>,
-    #[field(
-        display_name = r##"Original Subtotal"##,
-        description = r##"The order's total excluding taxes, including promotions."##
-    )]
-    #[serde(
-        rename = "original_subtotal",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Original Tax Total"##,
-        description = r##"The order's tax total, excluding promotions."##
-    )]
-    #[serde(
-        rename = "original_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Original Total"##,
-        description = r##"The order's total excluding promotions, including taxes."##
-    )]
-    #[serde(
-        rename = "original_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_total: Option<f64>,
-    #[field(
-        display_name = r##"Payment Collections"##,
-        description = r##"The order's payment collections."##
-    )]
-    #[serde(
-        rename = "payment_collections",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub payment_collections: Option<Vec<AdminPaymentCollection>>,
-    #[field(
-        display_name = r##"Payment Status"##,
-        description = r##"The order's payment status. One of: canceled, not_paid, awaiting, authorized, partially_authorized, captured, partially_captured, partially_refunded, refunded, requires_action."##
-    )]
-    #[serde(
-        rename = "payment_status",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub payment_status: Option<String>,
-    #[field(display_name = r##"Region"##)]
-    #[serde(rename = "region", default, skip_serializing_if = "Option::is_none")]
-    pub region: Option<AdminRegion>,
-    #[field(
-        display_name = r##"Region ID"##,
-        description = r##"The ID of the region associated with the order."##
-    )]
-    #[serde(rename = "region_id", default, skip_serializing_if = "Option::is_none")]
-    pub region_id: Option<String>,
-    #[field(display_name = r##"Sales Channel"##)]
-    #[serde(
-        rename = "sales_channel",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub sales_channel: Option<AdminSalesChannel>,
-    #[field(
-        display_name = r##"Sales Channel ID"##,
-        description = r##"The ID of the sales channel the order is placed in."##
-    )]
-    #[serde(
-        rename = "sales_channel_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub sales_channel_id: Option<String>,
-    #[field(display_name = r##"Shipping Address"##)]
-    #[serde(
-        rename = "shipping_address",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_address: Option<AdminOrderAddress>,
-    #[field(
-        display_name = r##"Shipping Discount Total"##,
-        description = r##"The total discount amount applied on the order's shipping."##
-    )]
-    #[serde(
-        rename = "shipping_discount_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_discount_total: Option<f64>,
-    #[field(
-        display_name = r##"Shipping Methods"##,
-        description = r##"The order's shipping methods."##
-    )]
-    #[serde(
-        rename = "shipping_methods",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_methods: Option<Vec<AdminOrderShippingMethod>>,
-    #[field(
-        display_name = r##"Shipping Subtotal"##,
-        description = r##"The order's shipping total excluding taxes, including promotions."##
-    )]
-    #[serde(
-        rename = "shipping_subtotal",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Shipping Tax Total"##,
-        description = r##"The tax total of the order's shipping."##
-    )]
-    #[serde(
-        rename = "shipping_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Shipping Total"##,
-        description = r##"The order's shipping total including taxes and promotions."##
-    )]
-    #[serde(
-        rename = "shipping_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_total: Option<f64>,
-    #[field(display_name = r##"Status"##, description = r##"The order's status."##)]
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
-    pub status: Option<String>,
-    #[field(
-        display_name = r##"Subtotal"##,
-        description = r##"The order's total excluding taxes, including promotions."##
-    )]
-    #[serde(rename = "subtotal", default, skip_serializing_if = "Option::is_none")]
-    pub subtotal: Option<f64>,
-    #[field(display_name = r##"Summary"##)]
-    #[serde(rename = "summary", default, skip_serializing_if = "Option::is_none")]
-    pub summary: Option<BaseOrderSummary>,
-    #[field(
-        display_name = r##"Tax Total"##,
-        description = r##"The order's tax total including promotions."##
-    )]
-    #[serde(rename = "tax_total", default, skip_serializing_if = "Option::is_none")]
-    pub tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Total"##,
-        description = r##"The order's total including taxes and promotions."##
-    )]
-    #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
-    pub total: Option<f64>,
-    #[field(
-        display_name = r##"Transactions"##,
-        description = r##"The order's transactions."##
-    )]
-    #[serde(
-        rename = "transactions",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub transactions: Option<Vec<BaseOrderTransaction>>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the order was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(
-        display_name = r##"Version"##,
-        description = r##"The order's version."##
-    )]
-    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
-    pub version: Option<f64>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminOrderAddress")]
-pub struct AdminOrderAddress {
-    #[field(
-        display_name = r##"Address 1"##,
-        description = r##"The address's first line."##
-    )]
-    #[serde(rename = "address_1", default, skip_serializing_if = "Option::is_none")]
-    pub address_1: Option<String>,
-    #[field(
-        display_name = r##"Address 2"##,
-        description = r##"The address's second line."##
-    )]
-    #[serde(rename = "address_2", default, skip_serializing_if = "Option::is_none")]
-    pub address_2: Option<String>,
-    #[field(display_name = r##"City"##, description = r##"The address's city."##)]
-    #[serde(rename = "city", default, skip_serializing_if = "Option::is_none")]
-    pub city: Option<String>,
-    #[field(
-        display_name = r##"Company"##,
-        description = r##"The address's company."##
-    )]
-    #[serde(rename = "company", default, skip_serializing_if = "Option::is_none")]
-    pub company: Option<String>,
-    #[field(display_name = r##"Country"##)]
-    #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
-    pub country: Option<AdminRegionCountry>,
-    #[field(
-        display_name = r##"Country Code"##,
-        description = r##"The address's country code."##,
-        example = r##"us"##
-    )]
-    #[serde(
-        rename = "country_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub country_code: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the address was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Customer ID"##,
-        description = r##"The ID of the customer this address belongs to."##
-    )]
-    #[serde(
-        rename = "customer_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub customer_id: Option<String>,
-    #[field(
-        display_name = r##"First Name"##,
-        description = r##"The address's first name."##
-    )]
-    #[serde(
-        rename = "first_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub first_name: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The address's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Last Name"##,
-        description = r##"The address's last name."##
-    )]
-    #[serde(rename = "last_name", default, skip_serializing_if = "Option::is_none")]
-    pub last_name: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The address's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(display_name = r##"Phone"##, description = r##"The address's phone."##)]
-    #[serde(rename = "phone", default, skip_serializing_if = "Option::is_none")]
-    pub phone: Option<String>,
-    #[field(
-        display_name = r##"Postal Code"##,
-        description = r##"The address's postal code."##
-    )]
-    #[serde(
-        rename = "postal_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub postal_code: Option<String>,
-    #[field(
-        display_name = r##"Province"##,
-        description = r##"The address's lower-case ISO 3166-2 province code."##,
-        example = r##"us-ca"##
-    )]
-    #[serde(rename = "province", default, skip_serializing_if = "Option::is_none")]
-    pub province: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the address was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminOrderFulfillment")]
-pub struct AdminOrderFulfillment {
-    #[field(
-        display_name = r##"Canceled At"##,
-        description = r##"The date the items were canceled."##
-    )]
-    #[serde(
-        rename = "canceled_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub canceled_at: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the fulfillment was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Created By"##,
-        description = r##"The ID of the user that created the fulfillment."##
-    )]
-    #[serde(
-        rename = "created_by",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_by: Option<String>,
-    #[field(
-        display_name = r##"Data"##,
-        description = r##"Data useful for the fulfillment provider handling it. This is taken from the associated shipping option."##
-    )]
-    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
-    pub data: Option<Value>,
-    #[field(
-        display_name = r##"Delivered At"##,
-        description = r##"The date the items were delivered."##
-    )]
-    #[serde(
-        rename = "delivered_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub delivered_at: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The fulfillment's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Location ID"##,
-        description = r##"The ID of the location the items are fulfilled from."##
-    )]
-    #[serde(
-        rename = "location_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub location_id: Option<String>,
-    #[field(
-        display_name = r##"Marked Shipped By"##,
-        description = r##"The ID of the user that marked the fulfillment as shipped."##
-    )]
-    #[serde(
-        rename = "marked_shipped_by",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub marked_shipped_by: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The fulfillment's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Packed At"##,
-        description = r##"The date the items were packed."##
-    )]
-    #[serde(rename = "packed_at", default, skip_serializing_if = "Option::is_none")]
-    pub packed_at: Option<String>,
-    #[field(
-        display_name = r##"Provider ID"##,
-        description = r##"The ID of the fulfillment provider used to handle the fulfillment."##
-    )]
-    #[serde(
-        rename = "provider_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub provider_id: Option<String>,
-    #[field(
-        display_name = r##"Requires Shipping"##,
-        description = r##"Whether the fulfillment requires shipping."##
-    )]
-    #[serde(
-        rename = "requires_shipping",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub requires_shipping: Option<bool>,
-    #[field(
-        display_name = r##"Shipped At"##,
-        description = r##"The date the items were shipped."##
-    )]
-    #[serde(
-        rename = "shipped_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipped_at: Option<String>,
-    #[field(
-        display_name = r##"Shipping Option ID"##,
-        description = r##"The ID of the associated shipping option."##
-    )]
-    #[serde(
-        rename = "shipping_option_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_option_id: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the fulfillment was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminOrderLineItem")]
-pub struct AdminOrderLineItem {
-    #[field(
-        display_name = r##"Adjustments"##,
-        description = r##"The item's adjustments."##
-    )]
-    #[serde(
-        rename = "adjustments",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub adjustments: Option<Vec<BaseOrderLineItemAdjustment>>,
-    #[field(
-        display_name = r##"Compare At Unit Price"##,
-        description = r##"The original price of the item before a promotion or sale."##
-    )]
-    #[serde(
-        rename = "compare_at_unit_price",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub compare_at_unit_price: Option<f64>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the item was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(display_name = r##"Detail"##)]
-    #[serde(rename = "detail", default, skip_serializing_if = "Option::is_none")]
-    pub detail: Option<Value>,
-    #[field(
-        display_name = r##"Discount Tax Total"##,
-        description = r##"The total taxes applied on the discounted amount."##
-    )]
-    #[serde(
-        rename = "discount_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub discount_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Discount Total"##,
-        description = r##"The total discount amount of the item."##
-    )]
-    #[serde(
-        rename = "discount_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub discount_total: Option<f64>,
-    #[field(display_name = r##"ID"##, description = r##"The item's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Is Discountable"##,
-        description = r##"Whether the item is discountable."##
-    )]
-    #[serde(
-        rename = "is_discountable",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_discountable: Option<bool>,
-    #[field(
-        display_name = r##"Is Tax Inclusive"##,
-        description = r##"Whether the item is tax inclusive."##
-    )]
-    #[serde(
-        rename = "is_tax_inclusive",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_tax_inclusive: Option<bool>,
-    #[field(
-        display_name = r##"Item Subtotal"##,
-        description = r##"The item's total excluding taxes, including promotions."##
-    )]
-    #[serde(
-        rename = "item_subtotal",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub item_subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Item Tax Total"##,
-        description = r##"The total taxes of the item, including promotions."##
-    )]
-    #[serde(
-        rename = "item_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub item_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Item Total"##,
-        description = r##"The total taxes of the item, including promotions."##
-    )]
-    #[serde(
-        rename = "item_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub item_total: Option<f64>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The item's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Original Subtotal"##,
-        description = r##"The item's total excluding taxes, including promotions."##
-    )]
-    #[serde(
-        rename = "original_subtotal",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Original Tax Total"##,
-        description = r##"The total taxes of the item, excluding promotions."##
-    )]
-    #[serde(
-        rename = "original_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Original Total"##,
-        description = r##"The item's total including taxes, excluding promotions."##
-    )]
-    #[serde(
-        rename = "original_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_total: Option<f64>,
-    #[field(display_name = r##"Product"##)]
-    #[serde(rename = "product", default, skip_serializing_if = "Option::is_none")]
-    pub product: Option<AdminProduct>,
-    #[field(
-        display_name = r##"Product Collection"##,
-        description = r##"The ID of the collection the item's product belongs to."##
-    )]
-    #[serde(
-        rename = "product_collection",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub product_collection: Option<String>,
-    #[field(
-        display_name = r##"Product Description"##,
-        description = r##"The item's product description."##
-    )]
-    #[serde(
-        rename = "product_description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub product_description: Option<String>,
-    #[field(
-        display_name = r##"Product Handle"##,
-        description = r##"The item's product handle."##
-    )]
-    #[serde(
-        rename = "product_handle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub product_handle: Option<String>,
-    #[field(
-        display_name = r##"Product ID"##,
-        description = r##"The ID of the associated product."##
-    )]
-    #[serde(
-        rename = "product_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub product_id: Option<String>,
-    #[field(
-        display_name = r##"Product Subtitle"##,
-        description = r##"The item's product subtitle."##
-    )]
-    #[serde(
-        rename = "product_subtitle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub product_subtitle: Option<String>,
-    #[field(
-        display_name = r##"Product Title"##,
-        description = r##"The item's product title."##
-    )]
-    #[serde(
-        rename = "product_title",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub product_title: Option<String>,
-    #[field(
-        display_name = r##"Product Type"##,
-        description = r##"The item's product type."##
-    )]
-    #[serde(
-        rename = "product_type",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub product_type: Option<String>,
-    #[field(
-        display_name = r##"Product Type ID"##,
-        description = r##"The ID of the associated product's type."##
-    )]
-    #[serde(
-        rename = "product_type_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub product_type_id: Option<String>,
-    #[field(
-        display_name = r##"Quantity"##,
-        description = r##"The item's quantity."##
-    )]
-    #[serde(rename = "quantity", default, skip_serializing_if = "Option::is_none")]
-    pub quantity: Option<f64>,
-    #[field(
-        display_name = r##"Refundable Total"##,
-        description = r##"The total refundable amount of the item's total."##
-    )]
-    #[serde(
-        rename = "refundable_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub refundable_total: Option<f64>,
-    #[field(
-        display_name = r##"Refundable Total Per Unit"##,
-        description = r##"The total refundable amount of the item's total for a single quantity."##
-    )]
-    #[serde(
-        rename = "refundable_total_per_unit",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub refundable_total_per_unit: Option<f64>,
-    #[field(
-        display_name = r##"Requires Shipping"##,
-        description = r##"Whether the item requires shipping."##
-    )]
-    #[serde(
-        rename = "requires_shipping",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub requires_shipping: Option<bool>,
-    #[field(
-        display_name = r##"Subtitle"##,
-        description = r##"The item's subtitle."##
-    )]
-    #[serde(rename = "subtitle", default, skip_serializing_if = "Option::is_none")]
-    pub subtitle: Option<String>,
-    #[field(
-        display_name = r##"Subtotal"##,
-        description = r##"The item's subtotal excluding taxes, including promotions."##
-    )]
-    #[serde(rename = "subtotal", default, skip_serializing_if = "Option::is_none")]
-    pub subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Tax Lines"##,
-        description = r##"The item's tax lines."##
-    )]
-    #[serde(rename = "tax_lines", default, skip_serializing_if = "Option::is_none")]
-    pub tax_lines: Option<Vec<BaseOrderLineItemTaxLine>>,
-    #[field(
-        display_name = r##"Tax Total"##,
-        description = r##"The tax total of the item including promotions."##
-    )]
-    #[serde(rename = "tax_total", default, skip_serializing_if = "Option::is_none")]
-    pub tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Thumbnail"##,
-        description = r##"The URL of the item's thumbnail."##
-    )]
-    #[serde(rename = "thumbnail", default, skip_serializing_if = "Option::is_none")]
-    pub thumbnail: Option<String>,
-    #[field(display_name = r##"Title"##, description = r##"The item's title."##)]
-    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
-    pub title: Option<String>,
-    #[field(
-        display_name = r##"Total"##,
-        description = r##"The item's total, including taxes and promotions."##
-    )]
-    #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
-    pub total: Option<f64>,
-    #[field(
-        display_name = r##"Unit Price"##,
-        description = r##"The item's unit price."##
-    )]
-    #[serde(
-        rename = "unit_price",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub unit_price: Option<f64>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the item was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(display_name = r##"Variant"##)]
-    #[serde(rename = "variant", default, skip_serializing_if = "Option::is_none")]
-    pub variant: Option<AdminProductVariant>,
-    #[field(
-        display_name = r##"Variant Barcode"##,
-        description = r##"The item's variant barcode."##
-    )]
-    #[serde(
-        rename = "variant_barcode",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub variant_barcode: Option<String>,
-    #[field(
-        display_name = r##"Variant ID"##,
-        description = r##"The ID of the associated variant."##
-    )]
-    #[serde(
-        rename = "variant_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub variant_id: Option<String>,
-    #[field(
-        display_name = r##"Variant Option Values"##,
-        description = r##"The values of the item variant's options."##
-    )]
-    #[serde(
-        rename = "variant_option_values",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub variant_option_values: Option<Value>,
-    #[field(
-        display_name = r##"Variant SKU"##,
-        description = r##"The item's variant SKU."##
-    )]
-    #[serde(
-        rename = "variant_sku",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub variant_sku: Option<String>,
-    #[field(
-        display_name = r##"Variant Title"##,
-        description = r##"The item's variant title."##
-    )]
-    #[serde(
-        rename = "variant_title",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub variant_title: Option<String>,
+    pub no_notification: Option<bool>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -1958,484 +454,13 @@ pub struct AdminOrderLineItem {
 #[capability_output(display_name = "AdminOrderResponse")]
 pub struct AdminOrderResponse {
     #[field(display_name = r##"Order"##)]
-    #[serde(rename = "order", default, skip_serializing_if = "Option::is_none")]
-    pub order: Option<AdminOrder>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminOrderShippingMethod")]
-pub struct AdminOrderShippingMethod {
-    #[field(
-        display_name = r##"Adjustments"##,
-        description = r##"The shipping method's adjustments."##
-    )]
     #[serde(
-        rename = "adjustments",
+        rename = "order",
         default,
-        skip_serializing_if = "Option::is_none"
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "kit::nullable"
     )]
-    pub adjustments: Option<Vec<BaseOrderShippingMethodAdjustment>>,
-    #[field(
-        display_name = r##"Amount"##,
-        description = r##"The shipping method's amount."##
-    )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the shipping method was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Data"##,
-        description = r##"The shipping method's data, useful for fulfillment provider handling its fulfillment."##
-    )]
-    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
-    pub data: Option<Value>,
-    #[field(
-        display_name = r##"Description"##,
-        description = r##"The shipping method's description."##
-    )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(display_name = r##"Detail"##)]
-    #[serde(rename = "detail", default, skip_serializing_if = "Option::is_none")]
-    pub detail: Option<BaseOrderShippingDetail>,
-    #[field(
-        display_name = r##"Discount Tax Total"##,
-        description = r##"The taxes applied on the discount amount."##
-    )]
-    #[serde(
-        rename = "discount_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub discount_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Discount Total"##,
-        description = r##"The total discounts applied on the shipping method."##
-    )]
-    #[serde(
-        rename = "discount_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub discount_total: Option<f64>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The shipping method's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Is Tax Inclusive"##,
-        description = r##"Whether the shipping method's amount includes applied taxes."##
-    )]
-    #[serde(
-        rename = "is_tax_inclusive",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_tax_inclusive: Option<bool>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The shipping method's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Name"##,
-        description = r##"The shipping method's name."##
-    )]
-    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[field(
-        display_name = r##"Order ID"##,
-        description = r##"The ID of the order the shipping method belongs to."##
-    )]
-    #[serde(rename = "order_id", default, skip_serializing_if = "Option::is_none")]
-    pub order_id: Option<String>,
-    #[field(
-        display_name = r##"Original Subtotal"##,
-        description = r##"The shipping method's total excluding taxes, including promotions."##
-    )]
-    #[serde(
-        rename = "original_subtotal",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Original Tax Total"##,
-        description = r##"The shipping method's total taxes excluding promotions."##
-    )]
-    #[serde(
-        rename = "original_tax_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Original Total"##,
-        description = r##"The shipping method's total including taxes, excluding promotions."##
-    )]
-    #[serde(
-        rename = "original_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_total: Option<f64>,
-    #[field(
-        display_name = r##"Shipping Option ID"##,
-        description = r##"The ID of the shipping option this method was created from."##
-    )]
-    #[serde(
-        rename = "shipping_option_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_option_id: Option<String>,
-    #[field(
-        display_name = r##"Subtotal"##,
-        description = r##"The shipping method's total excluding taxes, including promotions."##
-    )]
-    #[serde(rename = "subtotal", default, skip_serializing_if = "Option::is_none")]
-    pub subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Tax Lines"##,
-        description = r##"The shipping method's tax lines."##
-    )]
-    #[serde(rename = "tax_lines", default, skip_serializing_if = "Option::is_none")]
-    pub tax_lines: Option<Vec<BaseOrderShippingMethodTaxLine>>,
-    #[field(
-        display_name = r##"Tax Total"##,
-        description = r##"The shipping method's tax total including promotions."##
-    )]
-    #[serde(rename = "tax_total", default, skip_serializing_if = "Option::is_none")]
-    pub tax_total: Option<f64>,
-    #[field(
-        display_name = r##"Total"##,
-        description = r##"The shipping method's total including taxes and promotions."##
-    )]
-    #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
-    pub total: Option<f64>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the shipping method was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminPayment")]
-pub struct AdminPayment {
-    #[field(
-        display_name = r##"Amount"##,
-        description = r##"The payment's amount."##
-    )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Authorized Amount"##,
-        description = r##"The amount authorized of the payment."##
-    )]
-    #[serde(
-        rename = "authorized_amount",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub authorized_amount: Option<f64>,
-    #[field(
-        display_name = r##"Canceled At"##,
-        description = r##"The date the payment was canceled."##
-    )]
-    #[serde(
-        rename = "canceled_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub canceled_at: Option<String>,
-    #[field(
-        display_name = r##"Captured Amount"##,
-        description = r##"The captured amount of the payment."##
-    )]
-    #[serde(
-        rename = "captured_amount",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub captured_amount: Option<f64>,
-    #[field(
-        display_name = r##"Captured At"##,
-        description = r##"The date the payment was captured."##
-    )]
-    #[serde(
-        rename = "captured_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub captured_at: Option<String>,
-    #[field(
-        display_name = r##"Captures"##,
-        description = r##"The details of payment captures."##
-    )]
-    #[serde(rename = "captures", default, skip_serializing_if = "Option::is_none")]
-    pub captures: Option<Vec<BaseCapture>>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the payment was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Currency Code"##,
-        description = r##"The payment's currency code."##
-    )]
-    #[serde(
-        rename = "currency_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub currency_code: Option<String>,
-    #[field(
-        display_name = r##"Data"##,
-        description = r##"The payment's data, useful for processing by the payment provider."##
-    )]
-    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
-    pub data: Option<Value>,
-    #[field(display_name = r##"ID"##, description = r##"The payment's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(display_name = r##"Payment Collection"##)]
-    #[serde(
-        rename = "payment_collection",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub payment_collection: Option<Value>,
-    #[field(display_name = r##"Payment Session"##)]
-    #[serde(
-        rename = "payment_session",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub payment_session: Option<AdminPaymentSession>,
-    #[field(
-        display_name = r##"Provider ID"##,
-        description = r##"The ID of the payment provider used to process this payment."##
-    )]
-    #[serde(
-        rename = "provider_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub provider_id: Option<String>,
-    #[field(
-        display_name = r##"Refunded Amount"##,
-        description = r##"The refunded amount of the payment."##
-    )]
-    #[serde(
-        rename = "refunded_amount",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub refunded_amount: Option<f64>,
-    #[field(
-        display_name = r##"Refunds"##,
-        description = r##"The details of payment refunds."##
-    )]
-    #[serde(rename = "refunds", default, skip_serializing_if = "Option::is_none")]
-    pub refunds: Option<Vec<AdminRefund>>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the payment was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminPaymentCollection")]
-pub struct AdminPaymentCollection {
-    #[field(
-        display_name = r##"Amount"##,
-        description = r##"The total amount to be paid."##
-    )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Authorized Amount"##,
-        description = r##"The total authorized amount of the collection's payments."##
-    )]
-    #[serde(
-        rename = "authorized_amount",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub authorized_amount: Option<f64>,
-    #[field(
-        display_name = r##"Captured Amount"##,
-        description = r##"The total captured amount of the collection's payments."##
-    )]
-    #[serde(
-        rename = "captured_amount",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub captured_amount: Option<f64>,
-    #[field(
-        display_name = r##"Completed At"##,
-        description = r##"The date the payment collection was completed."##
-    )]
-    #[serde(
-        rename = "completed_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub completed_at: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the payment collection was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Currency Code"##,
-        description = r##"The payment collection's currency code."##
-    )]
-    #[serde(
-        rename = "currency_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub currency_code: Option<String>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The payment collection's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The payment collection's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Payment Providers"##,
-        description = r##"The payment provider used to process the collection's payments and sessions."##
-    )]
-    #[serde(
-        rename = "payment_providers",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub payment_providers: Option<Vec<AdminPaymentProvider>>,
-    #[field(
-        display_name = r##"Payment Sessions"##,
-        description = r##"The payment collection's payment sessions."##
-    )]
-    #[serde(
-        rename = "payment_sessions",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub payment_sessions: Option<Vec<AdminPaymentSession>>,
-    #[field(
-        display_name = r##"Payments"##,
-        description = r##"The payment collection's payments."##
-    )]
-    #[serde(rename = "payments", default, skip_serializing_if = "Option::is_none")]
-    pub payments: Option<Vec<AdminPayment>>,
-    #[field(
-        display_name = r##"Refunded Amount"##,
-        description = r##"The total refunded amount of the collection's payments."##
-    )]
-    #[serde(
-        rename = "refunded_amount",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub refunded_amount: Option<f64>,
-    #[field(
-        display_name = r##"Status"##,
-        description = r##"The payment collection's status. One of: canceled, not_paid, awaiting, authorized, partially_authorized."##
-    )]
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
-    pub status: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the payment collection was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminPaymentProvider")]
-pub struct AdminPaymentProvider {
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The payment provider's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Is Enabled"##,
-        description = r##"Whether the payment provider is enabled."##
-    )]
-    #[serde(
-        rename = "is_enabled",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_enabled: Option<bool>,
+    pub order: Option<Option<Value>>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -2446,768 +471,13 @@ pub struct AdminPaymentProvider {
 #[capability_output(display_name = "AdminPaymentResponse")]
 pub struct AdminPaymentResponse {
     #[field(display_name = r##"Payment"##)]
-    #[serde(rename = "payment", default, skip_serializing_if = "Option::is_none")]
-    pub payment: Option<AdminPayment>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminPaymentSession")]
-pub struct AdminPaymentSession {
-    #[field(
-        display_name = r##"Amount"##,
-        description = r##"The payment session's amount."##
-    )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Authorized At"##,
-        description = r##"The date the payment session was authorized."##
-    )]
     #[serde(
-        rename = "authorized_at",
+        rename = "payment",
         default,
-        skip_serializing_if = "Option::is_none"
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "kit::nullable"
     )]
-    pub authorized_at: Option<String>,
-    #[field(
-        display_name = r##"Context"##,
-        description = r##"The context around the payment, such as the customer's details."##
-    )]
-    #[serde(rename = "context", default, skip_serializing_if = "Option::is_none")]
-    pub context: Option<Value>,
-    #[field(
-        display_name = r##"Currency Code"##,
-        description = r##"The payment session's currency code."##,
-        example = r##"usd"##
-    )]
-    #[serde(
-        rename = "currency_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub currency_code: Option<String>,
-    #[field(
-        display_name = r##"Data"##,
-        description = r##"The payment session's data, useful for the payment provider processing the payment."##
-    )]
-    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
-    pub data: Option<Value>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The payment session's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(display_name = r##"Payment"##)]
-    #[serde(rename = "payment", default, skip_serializing_if = "Option::is_none")]
-    pub payment: Option<BasePayment>,
-    #[field(display_name = r##"Payment Collection"##)]
-    #[serde(
-        rename = "payment_collection",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub payment_collection: Option<Value>,
-    #[field(
-        display_name = r##"Provider ID"##,
-        description = r##"The ID of the payment provider processing this session."##
-    )]
-    #[serde(
-        rename = "provider_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub provider_id: Option<String>,
-    #[field(
-        display_name = r##"Status"##,
-        description = r##"The payment session's status. One of: authorized, captured, canceled, pending, requires_more, error."##
-    )]
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
-    pub status: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminPrice")]
-pub struct AdminPrice {
-    #[field(display_name = r##"Amount"##, description = r##"The price's amount."##)]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the price was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Currency Code"##,
-        description = r##"The price's currency code."##,
-        example = r##"usd"##
-    )]
-    #[serde(
-        rename = "currency_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub currency_code: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the price was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The price's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Max Quantity"##,
-        description = r##"The maximum quantity allowed to be available in the cart for the price to be applied."##
-    )]
-    #[serde(
-        rename = "max_quantity",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub max_quantity: Option<f64>,
-    #[field(
-        display_name = r##"Min Quantity"##,
-        description = r##"The minimum quantity that must be available in the cart for the price to be applied."##
-    )]
-    #[serde(
-        rename = "min_quantity",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub min_quantity: Option<f64>,
-    #[field(
-        display_name = r##"Price Set ID"##,
-        description = r##"The ID of the associated price set."##
-    )]
-    #[serde(
-        rename = "price_set_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub price_set_id: Option<String>,
-    #[field(
-        display_name = r##"Raw Amount"##,
-        description = r##"The price's raw amount."##
-    )]
-    #[serde(
-        rename = "raw_amount",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub raw_amount: Option<Value>,
-    #[field(display_name = r##"Title"##, description = r##"The price's title."##)]
-    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
-    pub title: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the price was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminProduct")]
-pub struct AdminProduct {
-    #[field(
-        display_name = r##"Categories"##,
-        description = r##"The product's categories."##
-    )]
-    #[serde(
-        rename = "categories",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub categories: Option<Vec<AdminProductCategory>>,
-    #[field(display_name = r##"Collection"##)]
-    #[serde(
-        rename = "collection",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub collection: Option<AdminCollection>,
-    #[field(
-        display_name = r##"Collection ID"##,
-        description = r##"The ID of the collection that the product belongs to."##
-    )]
-    #[serde(
-        rename = "collection_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub collection_id: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the product was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the product was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"Description"##,
-        description = r##"The product's description."##
-    )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(
-        display_name = r##"Discountable"##,
-        description = r##"Whether discounts can be applied on the product."##
-    )]
-    #[serde(
-        rename = "discountable",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub discountable: Option<bool>,
-    #[field(
-        display_name = r##"External ID"##,
-        description = r##"The ID of a product in an external system, such as an ERP or CMS."##
-    )]
-    #[serde(
-        rename = "external_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub external_id: Option<String>,
-    #[field(
-        display_name = r##"Handle"##,
-        description = r##"The product's unique handle."##
-    )]
-    #[serde(rename = "handle", default, skip_serializing_if = "Option::is_none")]
-    pub handle: Option<String>,
-    #[field(
-        display_name = r##"Height"##,
-        description = r##"The product's height."##
-    )]
-    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
-    pub height: Option<f64>,
-    #[field(
-        display_name = r##"Hs Code"##,
-        description = r##"The product's HS code."##
-    )]
-    #[serde(rename = "hs_code", default, skip_serializing_if = "Option::is_none")]
-    pub hs_code: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The product's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Images"##,
-        description = r##"The product's images."##
-    )]
-    #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
-    pub images: Option<Vec<AdminProductImage>>,
-    #[field(
-        display_name = r##"Is Giftcard"##,
-        description = r##"Whether the product is a gift card."##
-    )]
-    #[serde(
-        rename = "is_giftcard",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_giftcard: Option<bool>,
-    #[field(
-        display_name = r##"Length"##,
-        description = r##"The product's length."##
-    )]
-    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
-    pub length: Option<f64>,
-    #[field(
-        display_name = r##"Material"##,
-        description = r##"The product's material."##
-    )]
-    #[serde(rename = "material", default, skip_serializing_if = "Option::is_none")]
-    pub material: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The product's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Mid Code"##,
-        description = r##"The product's MID code."##
-    )]
-    #[serde(rename = "mid_code", default, skip_serializing_if = "Option::is_none")]
-    pub mid_code: Option<String>,
-    #[field(
-        display_name = r##"Options"##,
-        description = r##"The product's options."##
-    )]
-    #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
-    pub options: Option<Vec<AdminProductOption>>,
-    #[field(
-        display_name = r##"Origin Country"##,
-        description = r##"The product's origin country."##
-    )]
-    #[serde(
-        rename = "origin_country",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub origin_country: Option<String>,
-    #[field(
-        display_name = r##"Sales Channels"##,
-        description = r##"The sales channels that the product is available in."##
-    )]
-    #[serde(
-        rename = "sales_channels",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub sales_channels: Option<Vec<AdminSalesChannel>>,
-    #[field(display_name = r##"Shipping Profile"##)]
-    #[serde(
-        rename = "shipping_profile",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_profile: Option<AdminShippingProfile>,
-    #[field(
-        display_name = r##"Status"##,
-        description = r##"The product's status. One of: draft, proposed, published, rejected."##
-    )]
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
-    pub status: Option<String>,
-    #[field(
-        display_name = r##"Subtitle"##,
-        description = r##"The product's subtitle."##
-    )]
-    #[serde(rename = "subtitle", default, skip_serializing_if = "Option::is_none")]
-    pub subtitle: Option<String>,
-    #[field(display_name = r##"Tags"##, description = r##"The product's tags."##)]
-    #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
-    pub tags: Option<Vec<AdminProductTag>>,
-    #[field(
-        display_name = r##"Thumbnail"##,
-        description = r##"The product's thumbnail."##
-    )]
-    #[serde(rename = "thumbnail", default, skip_serializing_if = "Option::is_none")]
-    pub thumbnail: Option<String>,
-    #[field(display_name = r##"Title"##, description = r##"The product's title."##)]
-    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
-    pub title: Option<String>,
-    #[field(
-        display_name = r##"Translations"##,
-        description = r##"The product's translations."##
-    )]
-    #[serde(
-        rename = "translations",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub translations: Option<Vec<AdminTranslation>>,
-    #[field(display_name = r##"Type"##)]
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<AdminProductType>,
-    #[field(
-        display_name = r##"Type ID"##,
-        description = r##"The ID of the product's type."##
-    )]
-    #[serde(rename = "type_id", default, skip_serializing_if = "Option::is_none")]
-    pub type_id: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the product was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(
-        display_name = r##"Variants"##,
-        description = r##"The product's variants."##
-    )]
-    #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
-    pub variants: Option<Vec<AdminProductVariant>>,
-    #[field(
-        display_name = r##"Weight"##,
-        description = r##"The product's weight."##
-    )]
-    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
-    pub weight: Option<f64>,
-    #[field(display_name = r##"Width"##, description = r##"The product's width."##)]
-    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
-    pub width: Option<f64>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminProductCategory")]
-pub struct AdminProductCategory {
-    #[field(
-        display_name = r##"Category Children"##,
-        description = r##"The category's children."##
-    )]
-    #[serde(
-        rename = "category_children",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub category_children: Option<Vec<Value>>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the category was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the category was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"Description"##,
-        description = r##"The category's description."##
-    )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(
-        display_name = r##"Handle"##,
-        description = r##"The category's unique handle."##
-    )]
-    #[serde(rename = "handle", default, skip_serializing_if = "Option::is_none")]
-    pub handle: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The category's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Is Active"##,
-        description = r##"Whether the category is active. If disabled, the category isn't shown in the storefront."##
-    )]
-    #[serde(rename = "is_active", default, skip_serializing_if = "Option::is_none")]
-    pub is_active: Option<bool>,
-    #[field(
-        display_name = r##"Is Internal"##,
-        description = r##"Whether the category is internal. If enabled, the category is only seen by admin users."##
-    )]
-    #[serde(
-        rename = "is_internal",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_internal: Option<bool>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The category's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(display_name = r##"Name"##, description = r##"The category's name."##)]
-    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[field(display_name = r##"Parent Category"##)]
-    #[serde(
-        rename = "parent_category",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub parent_category: Option<Value>,
-    #[field(
-        display_name = r##"Parent Category ID"##,
-        description = r##"The ID of the category's parent."##
-    )]
-    #[serde(
-        rename = "parent_category_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub parent_category_id: Option<String>,
-    #[field(
-        display_name = r##"Products"##,
-        description = r##"The category's products."##
-    )]
-    #[serde(rename = "products", default, skip_serializing_if = "Option::is_none")]
-    pub products: Option<Vec<Value>>,
-    #[field(
-        display_name = r##"Rank"##,
-        description = r##"The category's rank among sibling categories."##
-    )]
-    #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
-    pub rank: Option<f64>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the category was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminProductImage")]
-pub struct AdminProductImage {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the image was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the image was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The image's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The image's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(display_name = r##"Product"##)]
-    #[serde(rename = "product", default, skip_serializing_if = "Option::is_none")]
-    pub product: Option<Value>,
-    #[field(
-        display_name = r##"Rank"##,
-        description = r##"The image's rank among sibling images."##
-    )]
-    #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
-    pub rank: Option<f64>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the image was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(display_name = r##"URL"##, description = r##"The image's URL."##)]
-    #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
-    pub url: Option<String>,
-    #[field(
-        display_name = r##"Variants"##,
-        description = r##"The variants associated with the image."##
-    )]
-    #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
-    pub variants: Option<Vec<Value>>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminProductOption")]
-pub struct AdminProductOption {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the product option was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the product option was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The product option's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Is Exclusive"##,
-        description = r##"Whether the option is exclusive to a product."##
-    )]
-    #[serde(
-        rename = "is_exclusive",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_exclusive: Option<bool>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The product option's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Products"##,
-        description = r##"The products that use the option."##
-    )]
-    #[serde(rename = "products", default, skip_serializing_if = "Option::is_none")]
-    pub products: Option<Vec<Value>>,
-    #[field(
-        display_name = r##"Title"##,
-        description = r##"The product option's title."##
-    )]
-    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
-    pub title: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the product option was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(
-        display_name = r##"Values"##,
-        description = r##"The product option's values."##
-    )]
-    #[serde(rename = "values", default, skip_serializing_if = "Option::is_none")]
-    pub values: Option<Vec<Value>>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminProductOptionValue")]
-pub struct AdminProductOptionValue {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the value was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the value was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The value's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The value's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(display_name = r##"Option"##)]
-    #[serde(rename = "option", default, skip_serializing_if = "Option::is_none")]
-    pub option: Option<AdminProductOption>,
-    #[field(
-        display_name = r##"Option ID"##,
-        description = r##"The ID of the option this value belongs to."##
-    )]
-    #[serde(rename = "option_id", default, skip_serializing_if = "Option::is_none")]
-    pub option_id: Option<String>,
-    #[field(
-        display_name = r##"Rank"##,
-        description = r##"The rank of the value among other option values."##
-    )]
-    #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
-    pub rank: Option<f64>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the value was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(display_name = r##"Value"##, description = r##"The value."##)]
-    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
-    pub value: Option<String>,
+    pub payment: Option<Option<Value>>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -3218,150 +488,13 @@ pub struct AdminProductOptionValue {
 #[capability_output(display_name = "AdminProductResponse")]
 pub struct AdminProductResponse {
     #[field(display_name = r##"Product"##)]
-    #[serde(rename = "product", default, skip_serializing_if = "Option::is_none")]
-    pub product: Option<AdminProduct>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminProductTag")]
-pub struct AdminProductTag {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the tag was created."##
-    )]
     #[serde(
-        rename = "created_at",
+        rename = "product",
         default,
-        skip_serializing_if = "Option::is_none"
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "kit::nullable"
     )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the tag was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"External ID"##,
-        description = r##"The tag's external ID used for integration with third-party systems."##
-    )]
-    #[serde(
-        rename = "external_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub external_id: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The tag's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The tag's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Translations"##,
-        description = r##"The tag's translations."##
-    )]
-    #[serde(
-        rename = "translations",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub translations: Option<Vec<AdminTranslation>>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the tag was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(display_name = r##"Value"##, description = r##"The tag's value."##)]
-    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
-    pub value: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminProductType")]
-pub struct AdminProductType {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the type was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the type was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"External ID"##,
-        description = r##"The type's external ID used for integration with third-party systems."##
-    )]
-    #[serde(
-        rename = "external_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub external_id: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The type's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The type's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Translations"##,
-        description = r##"The type's translations."##
-    )]
-    #[serde(
-        rename = "translations",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub translations: Option<Vec<AdminTranslation>>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the type was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(display_name = r##"Value"##, description = r##"The type's value."##)]
-    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
-    pub value: Option<String>,
+    pub product: Option<Option<Value>>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -3391,9 +524,10 @@ pub struct AdminProductVariant {
     #[serde(
         rename = "calculated_price",
         default,
-        skip_serializing_if = "Option::is_none"
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "kit::nullable"
     )]
-    pub calculated_price: Option<BaseCalculatedPriceSet>,
+    pub calculated_price: Option<Option<Value>>,
     #[field(
         display_name = r##"Created At"##,
         description = r##"The date the variant was created."##
@@ -3440,7 +574,7 @@ pub struct AdminProductVariant {
         description = r##"The variant's images."##
     )]
     #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
-    pub images: Option<Vec<BaseProductImage>>,
+    pub images: Option<Vec<Value>>,
     #[field(
         display_name = r##"Inventory Items"##,
         description = r##"The variant's inventory items."##
@@ -3450,7 +584,7 @@ pub struct AdminProductVariant {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub inventory_items: Option<Vec<AdminProductVariantInventoryItemLink>>,
+    pub inventory_items: Option<Vec<Value>>,
     #[field(
         display_name = r##"Inventory Quantity"##,
         description = r##"The variant's inventory quantity. This is only included if you pass in the `fields` query parameter a `+variants.inventory_quantity` parameter."##
@@ -3500,7 +634,7 @@ pub struct AdminProductVariant {
         description = r##"The variant's option values."##
     )]
     #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
-    pub options: Option<Vec<AdminProductOptionValue>>,
+    pub options: Option<Vec<Value>>,
     #[field(
         display_name = r##"Origin Country"##,
         description = r##"The variant's origin country."##
@@ -3516,7 +650,7 @@ pub struct AdminProductVariant {
         description = r##"The variant's prices."##
     )]
     #[serde(rename = "prices", default, skip_serializing_if = "Option::is_none")]
-    pub prices: Option<Vec<AdminPrice>>,
+    pub prices: Option<Vec<Value>>,
     #[field(display_name = r##"Product"##)]
     #[serde(rename = "product", default, skip_serializing_if = "Option::is_none")]
     pub product: Option<Value>,
@@ -3551,7 +685,7 @@ pub struct AdminProductVariant {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub translations: Option<Vec<AdminTranslation>>,
+    pub translations: Option<Vec<Value>>,
     #[field(display_name = r##"UPC"##, description = r##"The variant's UPC."##)]
     #[serde(rename = "upc", default, skip_serializing_if = "Option::is_none")]
     pub upc: Option<String>,
@@ -3584,131 +718,6 @@ pub struct AdminProductVariant {
     #[field(display_name = r##"Width"##, description = r##"The variant's width."##)]
     #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<f64>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminProductVariantInventoryItemLink")]
-pub struct AdminProductVariantInventoryItemLink {
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The ID of the association."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(display_name = r##"Inventory"##)]
-    #[serde(rename = "inventory", default, skip_serializing_if = "Option::is_none")]
-    pub inventory: Option<AdminInventoryItem>,
-    #[field(
-        display_name = r##"Inventory Item ID"##,
-        description = r##"The associated inventory item's ID."##
-    )]
-    #[serde(
-        rename = "inventory_item_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub inventory_item_id: Option<String>,
-    #[field(
-        display_name = r##"Required Quantity"##,
-        description = r##"The inventory item's required quantity."##
-    )]
-    #[serde(
-        rename = "required_quantity",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub required_quantity: Option<f64>,
-    #[field(display_name = r##"Variant"##)]
-    #[serde(rename = "variant", default, skip_serializing_if = "Option::is_none")]
-    pub variant: Option<Value>,
-    #[field(
-        display_name = r##"Variant ID"##,
-        description = r##"The associated product variant's ID."##
-    )]
-    #[serde(
-        rename = "variant_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub variant_id: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminRefund")]
-pub struct AdminRefund {
-    #[field(
-        display_name = r##"Amount"##,
-        description = r##"The refund's amount."##
-    )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the refund was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Created By"##,
-        description = r##"The ID of the user that created the refund."##
-    )]
-    #[serde(
-        rename = "created_by",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_by: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The refund's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Idempotency Key"##,
-        description = r##"The refund's idempotency key."##
-    )]
-    #[serde(
-        rename = "idempotency_key",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub idempotency_key: Option<String>,
-    #[field(
-        display_name = r##"Note"##,
-        description = r##"More details about the refund."##
-    )]
-    #[serde(rename = "note", default, skip_serializing_if = "Option::is_none")]
-    pub note: Option<String>,
-    #[field(display_name = r##"Payment"##)]
-    #[serde(rename = "payment", default, skip_serializing_if = "Option::is_none")]
-    pub payment: Option<BasePayment>,
-    #[field(display_name = r##"Refund Reason"##)]
-    #[serde(
-        rename = "refund_reason",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub refund_reason: Option<BaseRefundReason>,
-    #[field(
-        display_name = r##"Refund Reason ID"##,
-        description = r##"The ID of the refund reason."##
-    )]
-    #[serde(
-        rename = "refund_reason_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub refund_reason_id: Option<String>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -3757,401 +766,6 @@ pub struct AdminRefundPayment {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminRegion")]
-pub struct AdminRegion {
-    #[field(
-        display_name = r##"Automatic Taxes"##,
-        description = r##"Whether taxes are applied automatically during checkout."##
-    )]
-    #[serde(
-        rename = "automatic_taxes",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub automatic_taxes: Option<bool>,
-    #[field(
-        display_name = r##"Countries"##,
-        description = r##"The region's countries."##
-    )]
-    #[serde(rename = "countries", default, skip_serializing_if = "Option::is_none")]
-    pub countries: Option<Vec<AdminRegionCountry>>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the region was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Currency Code"##,
-        description = r##"The region's currency code."##,
-        example = r##"usd"##
-    )]
-    #[serde(
-        rename = "currency_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub currency_code: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The region's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The region's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(display_name = r##"Name"##, description = r##"The region's name."##)]
-    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[field(
-        display_name = r##"Payment Providers"##,
-        description = r##"The region's payment providers."##
-    )]
-    #[serde(
-        rename = "payment_providers",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub payment_providers: Option<Vec<AdminPaymentProvider>>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the region was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminRegionCountry")]
-pub struct AdminRegionCountry {
-    #[field(
-        display_name = r##"Display Name"##,
-        description = r##"The country's display name."##
-    )]
-    #[serde(
-        rename = "display_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub display_name: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The country's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"ISO 2"##,
-        description = r##"The country's iso 2."##,
-        example = r##"us"##
-    )]
-    #[serde(rename = "iso_2", default, skip_serializing_if = "Option::is_none")]
-    pub iso_2: Option<String>,
-    #[field(
-        display_name = r##"ISO 3"##,
-        description = r##"The country's iso 3."##,
-        example = r##"usa"##
-    )]
-    #[serde(rename = "iso_3", default, skip_serializing_if = "Option::is_none")]
-    pub iso_3: Option<String>,
-    #[field(display_name = r##"Name"##, description = r##"The country's name."##)]
-    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[field(
-        display_name = r##"Num Code"##,
-        description = r##"The country's num code."##,
-        example = r##"840"##
-    )]
-    #[serde(rename = "num_code", default, skip_serializing_if = "Option::is_none")]
-    pub num_code: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminSalesChannel")]
-pub struct AdminSalesChannel {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the sales channel was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the sales channel was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"Description"##,
-        description = r##"The sales channel's description."##
-    )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The sales channel's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Is Disabled"##,
-        description = r##"Whether the sales channel is disabled."##
-    )]
-    #[serde(
-        rename = "is_disabled",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_disabled: Option<bool>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The sales channel's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Name"##,
-        description = r##"The sales channel's name."##
-    )]
-    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the sales channel was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminShippingProfile")]
-pub struct AdminShippingProfile {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the shipping profile was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the shipping profile was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The shipping profile's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The shipping profile's metadata, holds custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Name"##,
-        description = r##"The shipping profile's name."##
-    )]
-    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[field(
-        display_name = r##"Type"##,
-        description = r##"The shipping profile's type."##
-    )]
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the shipping profile was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminStockLocation")]
-pub struct AdminStockLocation {
-    #[field(display_name = r##"Address"##)]
-    #[serde(rename = "address", default, skip_serializing_if = "Option::is_none")]
-    pub address: Option<AdminStockLocationAddress>,
-    #[field(
-        display_name = r##"Address ID"##,
-        description = r##"The ID of the associated address."##
-    )]
-    #[serde(
-        rename = "address_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub address_id: Option<String>,
-    #[field(
-        display_name = r##"Fulfillment Providers"##,
-        description = r##"The fulfillment providers associated with the location."##
-    )]
-    #[serde(
-        rename = "fulfillment_providers",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub fulfillment_providers: Option<Vec<AdminFulfillmentProvider>>,
-    #[field(
-        display_name = r##"Fulfillment Sets"##,
-        description = r##"The fulfillment sets associated with the location."##
-    )]
-    #[serde(
-        rename = "fulfillment_sets",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub fulfillment_sets: Option<Vec<Value>>,
-    #[field(display_name = r##"ID"##, description = r##"The location's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"Key-value pairs of custom data."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(display_name = r##"Name"##, description = r##"The location's name."##)]
-    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[field(
-        display_name = r##"Sales Channels"##,
-        description = r##"The sales channels associated with the location."##
-    )]
-    #[serde(
-        rename = "sales_channels",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub sales_channels: Option<Vec<AdminSalesChannel>>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminStockLocationAddress")]
-pub struct AdminStockLocationAddress {
-    #[field(
-        display_name = r##"Address 1"##,
-        description = r##"The address's first line."##
-    )]
-    #[serde(rename = "address_1", default, skip_serializing_if = "Option::is_none")]
-    pub address_1: Option<String>,
-    #[field(
-        display_name = r##"Address 2"##,
-        description = r##"The address's second line."##
-    )]
-    #[serde(rename = "address_2", default, skip_serializing_if = "Option::is_none")]
-    pub address_2: Option<String>,
-    #[field(display_name = r##"City"##, description = r##"The address's city."##)]
-    #[serde(rename = "city", default, skip_serializing_if = "Option::is_none")]
-    pub city: Option<String>,
-    #[field(
-        display_name = r##"Company"##,
-        description = r##"The address's company."##
-    )]
-    #[serde(rename = "company", default, skip_serializing_if = "Option::is_none")]
-    pub company: Option<String>,
-    #[field(
-        display_name = r##"Country Code"##,
-        description = r##"The address's country code."##,
-        example = r##"us"##
-    )]
-    #[serde(
-        rename = "country_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub country_code: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The address's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The address's metadata."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(display_name = r##"Phone"##, description = r##"The address's phone."##)]
-    #[serde(rename = "phone", default, skip_serializing_if = "Option::is_none")]
-    pub phone: Option<String>,
-    #[field(
-        display_name = r##"Postal Code"##,
-        description = r##"The address's postal code."##
-    )]
-    #[serde(
-        rename = "postal_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub postal_code: Option<String>,
-    #[field(
-        display_name = r##"Province"##,
-        description = r##"The address's lower-case ISO 3166-2 province code."##,
-        example = r##"us-ca"##
-    )]
-    #[serde(rename = "province", default, skip_serializing_if = "Option::is_none")]
-    pub province: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
 #[capability_output(display_name = "AdminStockLocationListResponse")]
 pub struct AdminStockLocationListResponse {
     #[field(
@@ -4191,88 +805,7 @@ pub struct AdminStockLocationListResponse {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub stock_locations: Option<Vec<AdminStockLocation>>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "AdminTranslation")]
-pub struct AdminTranslation {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date that the translation was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date that the translation was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The translation's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Locale Code"##,
-        description = r##"The translation's locale code in BCP 47 format."##,
-        example = r##"fr-FR"##
-    )]
-    #[serde(
-        rename = "locale_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub locale_code: Option<String>,
-    #[field(
-        display_name = r##"Reference"##,
-        description = r##"The resource that the translation belongs to."##,
-        example = r##"product"##
-    )]
-    #[serde(rename = "reference", default, skip_serializing_if = "Option::is_none")]
-    pub reference: Option<String>,
-    #[field(
-        display_name = r##"Reference ID"##,
-        description = r##"The ID of the resource that the translation belongs to. For example, the ID of a product."##,
-        example = r##"prod_123"##
-    )]
-    #[serde(
-        rename = "reference_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub reference_id: Option<String>,
-    #[field(
-        display_name = r##"Translations"##,
-        description = r##"The translation key-value pairs. Each key is a field in the resource, and the value is the translated text."##
-    )]
-    #[serde(
-        rename = "translations",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub translations: Option<Value>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date that the translation was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
+    pub stock_locations: Option<Vec<Value>>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -4309,265 +842,40 @@ pub struct AdminUpdateInventoryLevel {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseCalculatedPriceSet")]
-pub struct BaseCalculatedPriceSet {
-    #[field(
-        display_name = r##"Calculated Amount"##,
-        description = r##"The amount of the calculated price, or `null` if there isn't a calculated price. This is the amount shown to the customer."##
-    )]
+#[capability_output(display_name = "AdminUpdateOrder")]
+pub struct AdminUpdateOrder {
+    #[field(display_name = r##"Billing Address"##)]
     #[serde(
-        rename = "calculated_amount",
+        rename = "billing_address",
         default,
-        skip_serializing_if = "Option::is_none"
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "kit::nullable"
     )]
-    pub calculated_amount: Option<f64>,
+    pub billing_address: Option<Option<Value>>,
+    #[field(display_name = r##"Email"##, description = r##"The order's email."##)]
+    #[serde(rename = "email", default, skip_serializing_if = "Option::is_none")]
+    pub email: Option<String>,
     #[field(
-        display_name = r##"Calculated Amount With Tax"##,
-        description = r##"The calculated price's amount with taxes applied."##
+        display_name = r##"Locale"##,
+        description = r##"The order's locale in [BCP 47](https://gist.github.com/typpo/b2b828a35e683b9bf8db91b5404f1bd1) format."##,
+        example = r##"en-US"##
     )]
-    #[serde(
-        rename = "calculated_amount_with_tax",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub calculated_amount_with_tax: Option<f64>,
-    #[field(
-        display_name = r##"Calculated Amount Without Tax"##,
-        description = r##"The calculated price's amount without taxes applied."##
-    )]
-    #[serde(
-        rename = "calculated_amount_without_tax",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub calculated_amount_without_tax: Option<f64>,
-    #[field(
-        display_name = r##"Calculated Price"##,
-        description = r##"The calculated price's details."##
-    )]
-    #[serde(
-        rename = "calculated_price",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub calculated_price: Option<Value>,
-    #[field(
-        display_name = r##"Currency Code"##,
-        description = r##"The calculated price's currency code."##,
-        example = r##"usd"##
-    )]
-    #[serde(
-        rename = "currency_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub currency_code: Option<String>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The calculated price's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Is Calculated Price Price List"##,
-        description = r##"Whether the calculated price belongs to a price list."##
-    )]
-    #[serde(
-        rename = "is_calculated_price_price_list",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_calculated_price_price_list: Option<bool>,
-    #[field(
-        display_name = r##"Is Calculated Price Tax Inclusive"##,
-        description = r##"Whether the calculated price is tax inclusive."##
-    )]
-    #[serde(
-        rename = "is_calculated_price_tax_inclusive",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_calculated_price_tax_inclusive: Option<bool>,
-    #[field(
-        display_name = r##"Is Original Price Price List"##,
-        description = r##"Whether the original price belongs to a price list."##
-    )]
-    #[serde(
-        rename = "is_original_price_price_list",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_original_price_price_list: Option<bool>,
-    #[field(
-        display_name = r##"Is Original Price Tax Inclusive"##,
-        description = r##"Whether the original price is tax inclusive."##
-    )]
-    #[serde(
-        rename = "is_original_price_tax_inclusive",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_original_price_tax_inclusive: Option<bool>,
-    #[field(
-        display_name = r##"Original Amount"##,
-        description = r##"The amount of the original price, or `null` if there isn't an original price. This amount is useful to compare with the `calculated_amount`, such as to check for discounted value."##
-    )]
-    #[serde(
-        rename = "original_amount",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_amount: Option<f64>,
-    #[field(
-        display_name = r##"Original Amount With Tax"##,
-        description = r##"The amount of the original price with taxes applied."##
-    )]
-    #[serde(
-        rename = "original_amount_with_tax",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_amount_with_tax: Option<f64>,
-    #[field(
-        display_name = r##"Original Amount Without Tax"##,
-        description = r##"The amount of the original price without taxes."##
-    )]
-    #[serde(
-        rename = "original_amount_without_tax",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_amount_without_tax: Option<f64>,
-    #[field(
-        display_name = r##"Original Price"##,
-        description = r##"The original price's details."##
-    )]
-    #[serde(
-        rename = "original_price",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_price: Option<Value>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseCapture")]
-pub struct BaseCapture {
-    #[field(
-        display_name = r##"Amount"##,
-        description = r##"The captured amount."##
-    )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the capture was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Created By"##,
-        description = r##"The ID of the user that captured the payment."##
-    )]
-    #[serde(
-        rename = "created_by",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_by: Option<String>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The payment capture's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(display_name = r##"Payment"##)]
-    #[serde(rename = "payment", default, skip_serializing_if = "Option::is_none")]
-    pub payment: Option<Value>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseCollection")]
-pub struct BaseCollection {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The collection's creation date."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The collection's deletion date."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"External ID"##,
-        description = r##"The collection's external ID used to link it with external systems."##
-    )]
-    #[serde(
-        rename = "external_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub external_id: Option<String>,
-    #[field(
-        display_name = r##"Handle"##,
-        description = r##"The collection's handle."##
-    )]
-    #[serde(rename = "handle", default, skip_serializing_if = "Option::is_none")]
-    pub handle: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The collection's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
+    #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
+    pub locale: Option<String>,
     #[field(
         display_name = r##"Metadata"##,
-        description = r##"The collection's metadata, used to store custom key-value pairs."##
+        description = r##"The order's metadata, can hold custom key-value pairs."##
     )]
     #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Products"##,
-        description = r##"The collection's products."##
-    )]
-    #[serde(rename = "products", default, skip_serializing_if = "Option::is_none")]
-    pub products: Option<Vec<Value>>,
-    #[field(
-        display_name = r##"Title"##,
-        description = r##"The collection's title."##
-    )]
-    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
-    pub title: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The collection's update date."##
-    )]
+    #[field(display_name = r##"Shipping Address"##)]
     #[serde(
-        rename = "updated_at",
+        rename = "shipping_address",
         default,
-        skip_serializing_if = "Option::is_none"
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "kit::nullable"
     )]
-    pub updated_at: Option<String>,
+    pub shipping_address: Option<Option<Value>>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -4575,903 +883,85 @@ pub struct BaseCollection {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseOrderLineItemAdjustment")]
-pub struct BaseOrderLineItemAdjustment {
+#[capability_output(display_name = "AdminUpdateProductVariant")]
+pub struct AdminUpdateProductVariant {
     #[field(
-        display_name = r##"Amount"##,
-        description = r##"The adjustment's amount."##
-    )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Code"##,
-        description = r##"The adjustment's code."##
-    )]
-    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
-    pub code: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the adjustment was created."##
+        display_name = r##"Allow Backorder"##,
+        description = r##"Whether customers can order the variant even if it's not in stock."##
     )]
     #[serde(
-        rename = "created_at",
+        rename = "allow_backorder",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub created_at: Option<String>,
+    pub allow_backorder: Option<bool>,
     #[field(
-        display_name = r##"Description"##,
-        description = r##"The adjustment's description."##
+        display_name = r##"Barcode"##,
+        description = r##"The product variant's barcode."##
     )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The adjustment's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(display_name = r##"Item"##)]
-    #[serde(rename = "item", default, skip_serializing_if = "Option::is_none")]
-    pub item: Option<Value>,
-    #[field(
-        display_name = r##"Item ID"##,
-        description = r##"The ID of the item this adjustment applies to."##
-    )]
-    #[serde(rename = "item_id", default, skip_serializing_if = "Option::is_none")]
-    pub item_id: Option<String>,
-    #[field(
-        display_name = r##"Order ID"##,
-        description = r##"The ID of the associated order."##
-    )]
-    #[serde(rename = "order_id", default, skip_serializing_if = "Option::is_none")]
-    pub order_id: Option<String>,
-    #[field(
-        display_name = r##"Promotion ID"##,
-        description = r##"The ID of the promotion that this applies on the order's item."##
-    )]
-    #[serde(
-        rename = "promotion_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub promotion_id: Option<String>,
-    #[field(
-        display_name = r##"Provider ID"##,
-        description = r##"The adjustment's provider ID."##
-    )]
-    #[serde(
-        rename = "provider_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub provider_id: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the adjustment was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseOrderLineItemTaxLine")]
-pub struct BaseOrderLineItemTaxLine {
-    #[field(
-        display_name = r##"Code"##,
-        description = r##"The code that the tax rate is identified by."##
-    )]
-    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
-    pub code: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the tax line was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Description"##,
-        description = r##"The tax line's description."##
-    )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The tax line's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(display_name = r##"Item"##)]
-    #[serde(rename = "item", default, skip_serializing_if = "Option::is_none")]
-    pub item: Option<Value>,
-    #[field(
-        display_name = r##"Item ID"##,
-        description = r##"The ID of the associated line item."##
-    )]
-    #[serde(rename = "item_id", default, skip_serializing_if = "Option::is_none")]
-    pub item_id: Option<String>,
-    #[field(
-        display_name = r##"Provider ID"##,
-        description = r##"The ID of the tax provider used to calculate the tax line."##
-    )]
-    #[serde(
-        rename = "provider_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub provider_id: Option<String>,
-    #[field(display_name = r##"Rate"##, description = r##"The rate to charge."##)]
-    #[serde(rename = "rate", default, skip_serializing_if = "Option::is_none")]
-    pub rate: Option<f64>,
-    #[field(
-        display_name = r##"Subtotal"##,
-        description = r##"The tax line's subtotal excluding promotions."##
-    )]
-    #[serde(rename = "subtotal", default, skip_serializing_if = "Option::is_none")]
-    pub subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Tax Rate ID"##,
-        description = r##"The ID of the applied tax rate."##
-    )]
-    #[serde(
-        rename = "tax_rate_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub tax_rate_id: Option<String>,
-    #[field(
-        display_name = r##"Total"##,
-        description = r##"The tax line's total including promotions."##
-    )]
-    #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
-    pub total: Option<f64>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the tax line was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseOrderShippingDetail")]
-pub struct BaseOrderShippingDetail {
-    #[field(
-        display_name = r##"Claim ID"##,
-        description = r##"The ID of the associated claim."##
-    )]
-    #[serde(rename = "claim_id", default, skip_serializing_if = "Option::is_none")]
-    pub claim_id: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the shipping method change was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Exchange ID"##,
-        description = r##"The ID of the associated exchange."##
-    )]
-    #[serde(
-        rename = "exchange_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub exchange_id: Option<String>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The ID of the new changes to the shipping method."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Return ID"##,
-        description = r##"The ID of the associated return."##
-    )]
-    #[serde(rename = "return_id", default, skip_serializing_if = "Option::is_none")]
-    pub return_id: Option<String>,
-    #[field(display_name = r##"Shipping Method"##)]
-    #[serde(
-        rename = "shipping_method",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_method: Option<Value>,
-    #[field(
-        display_name = r##"Shipping Method ID"##,
-        description = r##"The ID of the shipping method."##
-    )]
-    #[serde(
-        rename = "shipping_method_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_method_id: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the shipping method change was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseOrderShippingMethodAdjustment")]
-pub struct BaseOrderShippingMethodAdjustment {
-    #[field(
-        display_name = r##"Amount"##,
-        description = r##"The adjustment's amount."##
-    )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Code"##,
-        description = r##"The adjustment's code."##
-    )]
-    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
-    pub code: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the adjustment was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Description"##,
-        description = r##"The adjustment's description."##
-    )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The adjustment's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Order ID"##,
-        description = r##"The ID of the associated order."##
-    )]
-    #[serde(rename = "order_id", default, skip_serializing_if = "Option::is_none")]
-    pub order_id: Option<String>,
-    #[field(
-        display_name = r##"Promotion ID"##,
-        description = r##"The ID of the promotion applied by this adjustment."##
-    )]
-    #[serde(
-        rename = "promotion_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub promotion_id: Option<String>,
-    #[field(
-        display_name = r##"Provider ID"##,
-        description = r##"The adjustment's provider ID."##
-    )]
-    #[serde(
-        rename = "provider_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub provider_id: Option<String>,
-    #[field(display_name = r##"Shipping Method"##)]
-    #[serde(
-        rename = "shipping_method",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_method: Option<Value>,
-    #[field(
-        display_name = r##"Shipping Method ID"##,
-        description = r##"The ID of the shipping method this adjustment applies on."##
-    )]
-    #[serde(
-        rename = "shipping_method_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_method_id: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the adjustment was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseOrderShippingMethodTaxLine")]
-pub struct BaseOrderShippingMethodTaxLine {
-    #[field(
-        display_name = r##"Code"##,
-        description = r##"The code that the tax rate is identified by."##
-    )]
-    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
-    pub code: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the tax line was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Description"##,
-        description = r##"The tax line's description."##
-    )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The tax line's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Provider ID"##,
-        description = r##"The ID of the tax provider handling the tax calculation."##
-    )]
-    #[serde(
-        rename = "provider_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub provider_id: Option<String>,
-    #[field(display_name = r##"Rate"##, description = r##"The rate to charge."##)]
-    #[serde(rename = "rate", default, skip_serializing_if = "Option::is_none")]
-    pub rate: Option<f64>,
-    #[field(display_name = r##"Shipping Method"##)]
-    #[serde(
-        rename = "shipping_method",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_method: Option<Value>,
-    #[field(
-        display_name = r##"Shipping Method ID"##,
-        description = r##"The ID of the shipping method this tax line belongs to."##
-    )]
-    #[serde(
-        rename = "shipping_method_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub shipping_method_id: Option<String>,
-    #[field(
-        display_name = r##"Subtotal"##,
-        description = r##"The shipping method's total excluding taxes, including promotions."##
-    )]
-    #[serde(rename = "subtotal", default, skip_serializing_if = "Option::is_none")]
-    pub subtotal: Option<f64>,
-    #[field(
-        display_name = r##"Tax Rate ID"##,
-        description = r##"The ID of the applied tax rate."##
-    )]
-    #[serde(
-        rename = "tax_rate_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub tax_rate_id: Option<String>,
-    #[field(
-        display_name = r##"Total"##,
-        description = r##"The shipping method's total including taxes and promotions."##
-    )]
-    #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
-    pub total: Option<f64>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the tax line was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseOrderSummary")]
-pub struct BaseOrderSummary {
-    #[field(
-        display_name = r##"Accounting Total"##,
-        description = r##"The order's total without the credit-line total."##
-    )]
-    #[serde(
-        rename = "accounting_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub accounting_total: Option<f64>,
-    #[field(
-        display_name = r##"Current Order Total"##,
-        description = r##"The order's current total, could be the total after a change in the order."##
-    )]
-    #[serde(
-        rename = "current_order_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub current_order_total: Option<f64>,
-    #[field(
-        display_name = r##"Original Order Total"##,
-        description = r##"The order's original total."##
-    )]
-    #[serde(
-        rename = "original_order_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub original_order_total: Option<f64>,
-    #[field(
-        display_name = r##"Paid Total"##,
-        description = r##"The total amount paid."##
-    )]
-    #[serde(
-        rename = "paid_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub paid_total: Option<f64>,
-    #[field(
-        display_name = r##"Pending Difference"##,
-        description = r##"The difference pending to be processed. If negative, the customer needs a refund. Otherwise, additional payment is required from the customer."##
-    )]
-    #[serde(
-        rename = "pending_difference",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub pending_difference: Option<f64>,
-    #[field(
-        display_name = r##"Refunded Total"##,
-        description = r##"The total amount refunded."##
-    )]
-    #[serde(
-        rename = "refunded_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub refunded_total: Option<f64>,
-    #[field(
-        display_name = r##"Transaction Total"##,
-        description = r##"The total of the transactions made on the order."##
-    )]
-    #[serde(
-        rename = "transaction_total",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub transaction_total: Option<f64>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseOrderTransaction")]
-pub struct BaseOrderTransaction {
-    #[field(
-        display_name = r##"Amount"##,
-        description = r##"The transaction's amount."##
-    )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date that the transaction was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Currency Code"##,
-        description = r##"The transaction's currency code."##,
-        example = r##"usd"##
-    )]
-    #[serde(
-        rename = "currency_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub currency_code: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The transaction's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The transaction's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Order ID"##,
-        description = r##"The ID of the order this transaction belongs to."##
-    )]
-    #[serde(rename = "order_id", default, skip_serializing_if = "Option::is_none")]
-    pub order_id: Option<String>,
-    #[field(
-        display_name = r##"Reference"##,
-        description = r##"The name of a table that this transaction references. If this transaction is for captured payment, its value is `capture`. If this transaction is for refunded payment, its value is `refund`. One of: capture, refund."##
-    )]
-    #[serde(rename = "reference", default, skip_serializing_if = "Option::is_none")]
-    pub reference: Option<String>,
-    #[field(
-        display_name = r##"Reference ID"##,
-        description = r##"The ID of the referenced record in the referenced table."##
-    )]
-    #[serde(
-        rename = "reference_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub reference_id: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date that the transaction was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BasePayment")]
-pub struct BasePayment {
-    #[field(
-        display_name = r##"Amount"##,
-        description = r##"The payment's amount."##
-    )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Authorized Amount"##,
-        description = r##"The amount authorized of the payment."##
-    )]
-    #[serde(
-        rename = "authorized_amount",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub authorized_amount: Option<f64>,
-    #[field(
-        display_name = r##"Canceled At"##,
-        description = r##"The date the payment was canceled."##
-    )]
-    #[serde(
-        rename = "canceled_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub canceled_at: Option<String>,
-    #[field(
-        display_name = r##"Captured Amount"##,
-        description = r##"The captured amount of the payment."##
-    )]
-    #[serde(
-        rename = "captured_amount",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub captured_amount: Option<f64>,
-    #[field(
-        display_name = r##"Captured At"##,
-        description = r##"The date the payment was captured."##
-    )]
-    #[serde(
-        rename = "captured_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub captured_at: Option<String>,
-    #[field(
-        display_name = r##"Captures"##,
-        description = r##"The details of payment captures."##
-    )]
-    #[serde(rename = "captures", default, skip_serializing_if = "Option::is_none")]
-    pub captures: Option<Vec<BaseCapture>>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the payment was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Currency Code"##,
-        description = r##"The payment's currency code."##
-    )]
-    #[serde(
-        rename = "currency_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub currency_code: Option<String>,
-    #[field(
-        display_name = r##"Data"##,
-        description = r##"The payment's data, useful for processing by the payment provider."##
-    )]
-    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
-    pub data: Option<Value>,
-    #[field(display_name = r##"ID"##, description = r##"The payment's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(display_name = r##"Payment Collection"##)]
-    #[serde(
-        rename = "payment_collection",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub payment_collection: Option<Value>,
-    #[field(display_name = r##"Payment Session"##)]
-    #[serde(
-        rename = "payment_session",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub payment_session: Option<Value>,
-    #[field(
-        display_name = r##"Provider ID"##,
-        description = r##"The ID of the payment provider used to process this payment."##
-    )]
-    #[serde(
-        rename = "provider_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub provider_id: Option<String>,
-    #[field(
-        display_name = r##"Refunded Amount"##,
-        description = r##"The refunded amount of the payment."##
-    )]
-    #[serde(
-        rename = "refunded_amount",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub refunded_amount: Option<f64>,
-    #[field(
-        display_name = r##"Refunds"##,
-        description = r##"The details of payment refunds."##
-    )]
-    #[serde(rename = "refunds", default, skip_serializing_if = "Option::is_none")]
-    pub refunds: Option<Vec<BaseRefund>>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the payment was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseProduct")]
-pub struct BaseProduct {
-    #[field(
-        display_name = r##"Categories"##,
-        description = r##"The product's categories."##
-    )]
-    #[serde(
-        rename = "categories",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub categories: Option<Vec<BaseProductCategory>>,
-    #[field(display_name = r##"Collection"##)]
-    #[serde(
-        rename = "collection",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub collection: Option<BaseCollection>,
-    #[field(
-        display_name = r##"Collection ID"##,
-        description = r##"The ID of the collection that the product belongs to."##
-    )]
-    #[serde(
-        rename = "collection_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub collection_id: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the product was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the product was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"Description"##,
-        description = r##"The product's description."##
-    )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(
-        display_name = r##"Discountable"##,
-        description = r##"Whether discounts can be applied on the product."##
-    )]
-    #[serde(
-        rename = "discountable",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub discountable: Option<bool>,
-    #[field(
-        display_name = r##"External ID"##,
-        description = r##"The ID of a product in an external system, such as an ERP or CMS."##
-    )]
-    #[serde(
-        rename = "external_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub external_id: Option<String>,
+    #[serde(rename = "barcode", default, skip_serializing_if = "Option::is_none")]
+    pub barcode: Option<String>,
     #[field(
-        display_name = r##"Handle"##,
-        description = r##"The product's unique handle."##
+        display_name = r##"EAN"##,
+        description = r##"The product variant's EAN."##
     )]
-    #[serde(rename = "handle", default, skip_serializing_if = "Option::is_none")]
-    pub handle: Option<String>,
+    #[serde(rename = "ean", default, skip_serializing_if = "Option::is_none")]
+    pub ean: Option<String>,
     #[field(
         display_name = r##"Height"##,
-        description = r##"The product's height."##
+        description = r##"The product variant's height."##
     )]
     #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<f64>,
     #[field(
         display_name = r##"Hs Code"##,
-        description = r##"The product's HS code."##
+        description = r##"The product variant's HS code."##
     )]
     #[serde(rename = "hs_code", default, skip_serializing_if = "Option::is_none")]
     pub hs_code: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The product's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Images"##,
-        description = r##"The product's images."##
-    )]
-    #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
-    pub images: Option<Vec<BaseProductImage>>,
-    #[field(
-        display_name = r##"Is Giftcard"##,
-        description = r##"Whether the product is a gift card."##
-    )]
-    #[serde(
-        rename = "is_giftcard",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_giftcard: Option<bool>,
     #[field(
         display_name = r##"Length"##,
-        description = r##"The product's length."##
+        description = r##"The product variant's length."##
     )]
     #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
     pub length: Option<f64>,
     #[field(
+        display_name = r##"Manage Inventory"##,
+        description = r##"Whether the Medusa application manages the variant's inventory. If disabled, the product variant is always considered in stock."##
+    )]
+    #[serde(
+        rename = "manage_inventory",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub manage_inventory: Option<bool>,
+    #[field(
         display_name = r##"Material"##,
-        description = r##"The product's material."##
+        description = r##"The product variant's material."##
     )]
     #[serde(rename = "material", default, skip_serializing_if = "Option::is_none")]
     pub material: Option<String>,
     #[field(
         display_name = r##"Metadata"##,
-        description = r##"The product's metadata, can hold custom key-value pairs."##
+        description = r##"The product variant's metadata, can hold custom key-value pairs."##
     )]
     #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Value>,
     #[field(
         display_name = r##"Mid Code"##,
-        description = r##"The product's MID code."##
+        description = r##"The product variant's MID code."##
     )]
     #[serde(rename = "mid_code", default, skip_serializing_if = "Option::is_none")]
     pub mid_code: Option<String>,
     #[field(
         display_name = r##"Options"##,
-        description = r##"The product's options."##
+        description = r##"The product variant's options."##
     )]
     #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
-    pub options: Option<Vec<BaseProductOption>>,
+    pub options: Option<Value>,
     #[field(
         display_name = r##"Origin Country"##,
-        description = r##"The product's origin country."##
+        description = r##"The product variant's origin country."##
     )]
     #[serde(
         rename = "origin_country",
@@ -5480,61 +970,49 @@ pub struct BaseProduct {
     )]
     pub origin_country: Option<String>,
     #[field(
-        display_name = r##"Status"##,
-        description = r##"The product's status. One of: draft, proposed, published, rejected."##
+        display_name = r##"Prices"##,
+        description = r##"The product variant's prices."##
     )]
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
-    pub status: Option<String>,
+    #[serde(rename = "prices", default, skip_serializing_if = "Option::is_none")]
+    pub prices: Option<Vec<AdminCreateProductVariantPrice>>,
     #[field(
-        display_name = r##"Subtitle"##,
-        description = r##"The product's subtitle."##
+        display_name = r##"SKU"##,
+        description = r##"The product variant's SKU."##
     )]
-    #[serde(rename = "subtitle", default, skip_serializing_if = "Option::is_none")]
-    pub subtitle: Option<String>,
-    #[field(display_name = r##"Tags"##, description = r##"The product's tags."##)]
-    #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
-    pub tags: Option<Vec<BaseProductTag>>,
+    #[serde(rename = "sku", default, skip_serializing_if = "Option::is_none")]
+    pub sku: Option<String>,
     #[field(
-        display_name = r##"Thumbnail"##,
-        description = r##"The product's thumbnail."##
+        display_name = r##"Title"##,
+        description = r##"The product variant's title."##
     )]
-    #[serde(rename = "thumbnail", default, skip_serializing_if = "Option::is_none")]
-    pub thumbnail: Option<String>,
-    #[field(display_name = r##"Title"##, description = r##"The product's title."##)]
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    #[field(display_name = r##"Type"##)]
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<BaseProductType>,
     #[field(
-        display_name = r##"Type ID"##,
-        description = r##"The ID of the product's type."##
+        display_name = r##"UPC"##,
+        description = r##"The product variant's UPC."##
     )]
-    #[serde(rename = "type_id", default, skip_serializing_if = "Option::is_none")]
-    pub type_id: Option<String>,
+    #[serde(rename = "upc", default, skip_serializing_if = "Option::is_none")]
+    pub upc: Option<String>,
     #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the product was updated."##
+        display_name = r##"Variant Rank"##,
+        description = r##"The product variant's rank among its siblings."##
     )]
     #[serde(
-        rename = "updated_at",
+        rename = "variant_rank",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub updated_at: Option<String>,
-    #[field(
-        display_name = r##"Variants"##,
-        description = r##"The product's variants."##
-    )]
-    #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
-    pub variants: Option<Vec<Value>>,
+    pub variant_rank: Option<f64>,
     #[field(
         display_name = r##"Weight"##,
-        description = r##"The product's weight."##
+        description = r##"The product variant's weight."##
     )]
     #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
     pub weight: Option<f64>,
-    #[field(display_name = r##"Width"##, description = r##"The product's width."##)]
+    #[field(
+        display_name = r##"Width"##,
+        description = r##"The product variant's width."##
+    )]
     #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<f64>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
@@ -5544,579 +1022,18 @@ pub struct BaseProduct {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseProductCategory")]
-pub struct BaseProductCategory {
+#[capability_output(display_name = "CompleteOrderRequest")]
+pub struct CompleteOrderRequest {
     #[field(
-        display_name = r##"Category Children"##,
-        description = r##"The category's children."##
+        display_name = r##"Additional Data"##,
+        description = r##"Pass additional custom data to the API route. This data is passed to the underlying workflow under the `additional_data` parameter."##
     )]
     #[serde(
-        rename = "category_children",
+        rename = "additional_data",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub category_children: Option<Vec<AdminProductCategory>>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the category was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the category was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"Description"##,
-        description = r##"The category's description."##
-    )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(
-        display_name = r##"Handle"##,
-        description = r##"The category's unique handle."##
-    )]
-    #[serde(rename = "handle", default, skip_serializing_if = "Option::is_none")]
-    pub handle: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The category's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Is Active"##,
-        description = r##"Whether the category is active. If disabled, the category isn't shown in the storefront."##
-    )]
-    #[serde(rename = "is_active", default, skip_serializing_if = "Option::is_none")]
-    pub is_active: Option<bool>,
-    #[field(
-        display_name = r##"Is Internal"##,
-        description = r##"Whether the category is internal. If enabled, the category is only seen by admin users."##
-    )]
-    #[serde(
-        rename = "is_internal",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_internal: Option<bool>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The category's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(display_name = r##"Name"##, description = r##"The category's name."##)]
-    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[field(display_name = r##"Parent Category"##)]
-    #[serde(
-        rename = "parent_category",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub parent_category: Option<AdminProductCategory>,
-    #[field(
-        display_name = r##"Parent Category ID"##,
-        description = r##"The ID of the category's parent."##
-    )]
-    #[serde(
-        rename = "parent_category_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub parent_category_id: Option<String>,
-    #[field(
-        display_name = r##"Products"##,
-        description = r##"The category's products."##
-    )]
-    #[serde(rename = "products", default, skip_serializing_if = "Option::is_none")]
-    pub products: Option<Vec<Value>>,
-    #[field(
-        display_name = r##"Rank"##,
-        description = r##"The category's rank among sibling categories."##
-    )]
-    #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
-    pub rank: Option<f64>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the category was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseProductImage")]
-pub struct BaseProductImage {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the image was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the image was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The image's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The image's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Rank"##,
-        description = r##"The image's rank among its sibling images."##
-    )]
-    #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
-    pub rank: Option<f64>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the image was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(display_name = r##"URL"##, description = r##"The image's URL."##)]
-    #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
-    pub url: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseProductOption")]
-pub struct BaseProductOption {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the product option was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the product option was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"ID"##,
-        description = r##"The product option's ID."##
-    )]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Is Exclusive"##,
-        description = r##"Whether the option is exclusive to a product."##
-    )]
-    #[serde(
-        rename = "is_exclusive",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub is_exclusive: Option<bool>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The product option's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Products"##,
-        description = r##"The products that use the option."##
-    )]
-    #[serde(rename = "products", default, skip_serializing_if = "Option::is_none")]
-    pub products: Option<Vec<Value>>,
-    #[field(
-        display_name = r##"Title"##,
-        description = r##"The product option's title."##
-    )]
-    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
-    pub title: Option<String>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the product option was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(
-        display_name = r##"Values"##,
-        description = r##"The product option's values."##
-    )]
-    #[serde(rename = "values", default, skip_serializing_if = "Option::is_none")]
-    pub values: Option<Vec<BaseProductOptionValue>>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseProductOptionValue")]
-pub struct BaseProductOptionValue {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the value was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the value was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The value's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The value's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(display_name = r##"Option"##)]
-    #[serde(rename = "option", default, skip_serializing_if = "Option::is_none")]
-    pub option: Option<Value>,
-    #[field(
-        display_name = r##"Option ID"##,
-        description = r##"The ID of the option this value belongs to."##
-    )]
-    #[serde(rename = "option_id", default, skip_serializing_if = "Option::is_none")]
-    pub option_id: Option<String>,
-    #[field(
-        display_name = r##"Rank"##,
-        description = r##"The rank of the value among other option values."##
-    )]
-    #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
-    pub rank: Option<f64>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the value was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(display_name = r##"Value"##, description = r##"The value."##)]
-    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
-    pub value: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseProductTag")]
-pub struct BaseProductTag {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the tag was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the tag was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"External ID"##,
-        description = r##"The tag's external ID used to link it with external systems."##
-    )]
-    #[serde(
-        rename = "external_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub external_id: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The tag's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The tag's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the tag was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(display_name = r##"Value"##, description = r##"The tag's value."##)]
-    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
-    pub value: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseProductType")]
-pub struct BaseProductType {
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the type was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Deleted At"##,
-        description = r##"The date the type was deleted."##
-    )]
-    #[serde(
-        rename = "deleted_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub deleted_at: Option<String>,
-    #[field(
-        display_name = r##"External ID"##,
-        description = r##"The type's external ID used to link it with external systems."##
-    )]
-    #[serde(
-        rename = "external_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub external_id: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The type's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The type's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the type was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
-    #[field(display_name = r##"Value"##, description = r##"The type's value."##)]
-    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
-    pub value: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseRefund")]
-pub struct BaseRefund {
-    #[field(
-        display_name = r##"Amount"##,
-        description = r##"The refund's amount."##
-    )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the refund was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Created By"##,
-        description = r##"The ID of the user that created the refund."##
-    )]
-    #[serde(
-        rename = "created_by",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_by: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The refund's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Idempotency Key"##,
-        description = r##"The refund's idempotency key."##
-    )]
-    #[serde(
-        rename = "idempotency_key",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub idempotency_key: Option<String>,
-    #[field(
-        display_name = r##"Note"##,
-        description = r##"More details about the refund."##
-    )]
-    #[serde(rename = "note", default, skip_serializing_if = "Option::is_none")]
-    pub note: Option<String>,
-    #[field(display_name = r##"Payment"##)]
-    #[serde(rename = "payment", default, skip_serializing_if = "Option::is_none")]
-    pub payment: Option<Value>,
-    #[field(display_name = r##"Refund Reason"##)]
-    #[serde(
-        rename = "refund_reason",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub refund_reason: Option<BaseRefundReason>,
-    #[field(
-        display_name = r##"Refund Reason ID"##,
-        description = r##"The ID of the refund reason."##
-    )]
-    #[serde(
-        rename = "refund_reason_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub refund_reason_id: Option<String>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "BaseRefundReason")]
-pub struct BaseRefundReason {
-    #[field(
-        display_name = r##"Code"##,
-        description = r##"The refund reason's code."##
-    )]
-    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
-    pub code: Option<String>,
-    #[field(
-        display_name = r##"Created At"##,
-        description = r##"The date the refund reason was created."##
-    )]
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub created_at: Option<String>,
-    #[field(
-        display_name = r##"Description"##,
-        description = r##"The refund reason's description."##
-    )]
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub description: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The refund reason's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[field(
-        display_name = r##"Label"##,
-        description = r##"The refund reason's label."##
-    )]
-    #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
-    pub label: Option<String>,
-    #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The refund reason's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(
-        display_name = r##"Updated At"##,
-        description = r##"The date the refund reason was updated."##
-    )]
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub updated_at: Option<String>,
+    pub additional_data: Option<Value>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -6180,6 +1097,270 @@ pub struct CreateCustomerRequest {
     )]
     #[serde(rename = "phone", default, skip_serializing_if = "Option::is_none")]
     pub phone: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "CreateDraftOrderRequest")]
+pub struct CreateDraftOrderRequest {
+    #[field(
+        display_name = r##"Additional Data"##,
+        description = r##"Pass additional custom data to the API route. This data is passed to the underlying workflow under the `additional_data` parameter."##
+    )]
+    #[serde(
+        rename = "additional_data",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_data: Option<Value>,
+    #[field(display_name = r##"Billing Address"##)]
+    #[serde(
+        rename = "billing_address",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub billing_address: Option<CreateDraftOrderRequestBillingAddress>,
+    #[field(
+        display_name = r##"Currency Code"##,
+        description = r##"The draft order's currency code."##
+    )]
+    #[serde(
+        rename = "currency_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub currency_code: Option<String>,
+    #[field(
+        display_name = r##"Customer ID"##,
+        description = r##"The ID of the draft order's customer."##
+    )]
+    #[serde(
+        rename = "customer_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub customer_id: Option<String>,
+    #[field(
+        display_name = r##"Email"##,
+        description = r##"The email of the draft order's customer."##
+    )]
+    #[serde(rename = "email", default, skip_serializing_if = "Option::is_none")]
+    pub email: Option<String>,
+    #[field(
+        display_name = r##"Items"##,
+        description = r##"The draft order's items."##
+    )]
+    #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<CreateDraftOrderRequestItemsInner>>,
+    #[field(
+        display_name = r##"Metadata"##,
+        description = r##"The draft order's metadata."##
+    )]
+    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Value>,
+    #[field(
+        display_name = r##"No Notification Order"##,
+        description = r##"Whether to send the customer notifications on order changes."##
+    )]
+    #[serde(
+        rename = "no_notification_order",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub no_notification_order: Option<bool>,
+    #[field(
+        display_name = r##"Promo Codes"##,
+        description = r##"The promotion codes applied on the draft order."##
+    )]
+    #[serde(
+        rename = "promo_codes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub promo_codes: Option<Vec<String>>,
+    #[field(
+        display_name = r##"Region ID"##,
+        description = r##"The ID of the associated region."##
+    )]
+    #[serde(rename = "region_id", default, skip_serializing_if = "Option::is_none")]
+    pub region_id: Option<String>,
+    #[field(
+        display_name = r##"Sales Channel ID"##,
+        description = r##"The ID of the associated sales channel."##
+    )]
+    #[serde(
+        rename = "sales_channel_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sales_channel_id: Option<String>,
+    #[field(display_name = r##"Shipping Address"##)]
+    #[serde(
+        rename = "shipping_address",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shipping_address: Option<CreateDraftOrderRequestShippingAddress>,
+    #[field(
+        display_name = r##"Shipping Methods"##,
+        description = r##"The draft order's shipping methods."##
+    )]
+    #[serde(
+        rename = "shipping_methods",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shipping_methods: Option<Vec<CreateDraftOrderRequestShippingMethodsInner>>,
+    #[field(
+        display_name = r##"Status"##,
+        description = r##"The draft order's status. One of: completed."##
+    )]
+    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+/// oneOf schema, kept as raw JSON.
+pub type CreateDraftOrderRequestBillingAddress = Value;
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "CreateDraftOrderRequestItemsInner")]
+pub struct CreateDraftOrderRequestItemsInner {
+    #[field(
+        display_name = r##"Barcode"##,
+        description = r##"The item's barcode."##
+    )]
+    #[serde(rename = "barcode", default, skip_serializing_if = "Option::is_none")]
+    pub barcode: Option<String>,
+    #[field(
+        display_name = r##"Metadata"##,
+        description = r##"The item's metadata."##
+    )]
+    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Value>,
+    #[field(
+        display_name = r##"Quantity"##,
+        description = r##"The item's ordered quantity."##
+    )]
+    #[serde(rename = "quantity", default, skip_serializing_if = "Option::is_none")]
+    pub quantity: Option<f64>,
+    #[field(display_name = r##"SKU"##, description = r##"The item's SKU."##)]
+    #[serde(rename = "sku", default, skip_serializing_if = "Option::is_none")]
+    pub sku: Option<String>,
+    #[field(display_name = r##"Title"##, description = r##"The item's title."##)]
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[field(display_name = r##"Unit Price"##)]
+    #[serde(
+        rename = "unit_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unit_price: Option<CreateDraftOrderRequestItemsInnerUnitPrice>,
+    #[field(
+        display_name = r##"Variant ID"##,
+        description = r##"The ID of the associated product variant."##
+    )]
+    #[serde(
+        rename = "variant_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub variant_id: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+/// oneOf schema, kept as raw JSON.
+pub type CreateDraftOrderRequestItemsInnerUnitPrice = Value;
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "CreateDraftOrderRequestItemsInnerUnitPriceOneOf")]
+pub struct CreateDraftOrderRequestItemsInnerUnitPriceOneOf {
+    #[field(
+        display_name = r##"Precision"##,
+        description = r##"The unit price's rounding precision."##
+    )]
+    #[serde(rename = "precision", default, skip_serializing_if = "Option::is_none")]
+    pub precision: Option<f64>,
+    #[field(
+        display_name = r##"Value"##,
+        description = r##"The unit price's value."##
+    )]
+    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+/// oneOf schema, kept as raw JSON.
+pub type CreateDraftOrderRequestShippingAddress = Value;
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "CreateDraftOrderRequestShippingMethodsInner")]
+pub struct CreateDraftOrderRequestShippingMethodsInner {
+    #[field(display_name = r##"Amount"##)]
+    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
+    pub amount: Option<CreateDraftOrderRequestShippingMethodsInnerAmount>,
+    #[field(
+        display_name = r##"Data"##,
+        description = r##"The shipping method's data, useful for fulfillment providers."##
+    )]
+    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
+    pub data: Option<Value>,
+    #[field(
+        display_name = r##"Name"##,
+        description = r##"The shipping method's name."##
+    )]
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[field(
+        display_name = r##"Option ID"##,
+        description = r##"The ID of the shipping option this method is created from."##
+    )]
+    #[serde(rename = "option_id", default, skip_serializing_if = "Option::is_none")]
+    pub option_id: Option<String>,
+    #[field(
+        display_name = r##"Shipping Method ID"##,
+        description = r##"The ID of an existing shipping method."##
+    )]
+    #[serde(
+        rename = "shipping_method_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shipping_method_id: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+/// oneOf schema, kept as raw JSON.
+pub type CreateDraftOrderRequestShippingMethodsInnerAmount = Value;
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "CreateDraftOrderRequestShippingMethodsInnerAmountOneOf")]
+pub struct CreateDraftOrderRequestShippingMethodsInnerAmountOneOf {
+    #[field(
+        display_name = r##"Precision"##,
+        description = r##"The amount's rounding precision."##
+    )]
+    #[serde(rename = "precision", default, skip_serializing_if = "Option::is_none")]
+    pub precision: Option<f64>,
+    #[field(display_name = r##"Value"##, description = r##"The amount's value."##)]
+    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -6259,6 +1440,283 @@ pub struct CreateOrderFulfillmentRequestItemsInner {
     )]
     #[serde(rename = "quantity", default, skip_serializing_if = "Option::is_none")]
     pub quantity: Option<f64>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "CreateProductRequest")]
+pub struct CreateProductRequest {
+    #[field(
+        display_name = r##"Additional Data"##,
+        description = r##"Pass additional custom data to the API route. This data is passed to the underlying workflow under the `additional_data` parameter."##
+    )]
+    #[serde(
+        rename = "additional_data",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_data: Option<Value>,
+    #[field(
+        display_name = r##"Categories"##,
+        description = r##"The categories the product belongs to."##
+    )]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub categories: Option<Vec<CreateProductRequestCategoriesInner>>,
+    #[field(
+        display_name = r##"Collection ID"##,
+        description = r##"The ID of the collection the product belongs to."##
+    )]
+    #[serde(
+        rename = "collection_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub collection_id: Option<String>,
+    #[field(
+        display_name = r##"Description"##,
+        description = r##"The product's description."##
+    )]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[field(
+        display_name = r##"Discountable"##,
+        description = r##"Whether the product is discountable."##
+    )]
+    #[serde(
+        rename = "discountable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub discountable: Option<bool>,
+    #[field(
+        display_name = r##"External ID"##,
+        description = r##"The ID of the product in an external or third-party system."##
+    )]
+    #[serde(
+        rename = "external_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_id: Option<String>,
+    #[field(
+        display_name = r##"Handle"##,
+        description = r##"The product's handle."##
+    )]
+    #[serde(rename = "handle", default, skip_serializing_if = "Option::is_none")]
+    pub handle: Option<String>,
+    #[field(
+        display_name = r##"Height"##,
+        description = r##"The product's height."##
+    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    #[field(
+        display_name = r##"Hs Code"##,
+        description = r##"The product's HS code."##
+    )]
+    #[serde(rename = "hs_code", default, skip_serializing_if = "Option::is_none")]
+    pub hs_code: Option<String>,
+    #[field(
+        display_name = r##"Images"##,
+        description = r##"The product's images."##
+    )]
+    #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
+    pub images: Option<Vec<CreateProductRequestImagesInner>>,
+    #[field(
+        display_name = r##"Is Giftcard"##,
+        description = r##"Whether the product is a gift card."##
+    )]
+    #[serde(
+        rename = "is_giftcard",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_giftcard: Option<bool>,
+    #[field(
+        display_name = r##"Length"##,
+        description = r##"The product's length."##
+    )]
+    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    #[field(
+        display_name = r##"Material"##,
+        description = r##"The product's material."##
+    )]
+    #[serde(rename = "material", default, skip_serializing_if = "Option::is_none")]
+    pub material: Option<String>,
+    #[field(
+        display_name = r##"Metadata"##,
+        description = r##"The product's metadata, used to store custom key-value pairs."##
+    )]
+    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Value>,
+    #[field(
+        display_name = r##"Mid Code"##,
+        description = r##"The product's MID code."##
+    )]
+    #[serde(rename = "mid_code", default, skip_serializing_if = "Option::is_none")]
+    pub mid_code: Option<String>,
+    #[field(
+        display_name = r##"Options"##,
+        description = r##"The product's options."##
+    )]
+    #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<Vec<CreateProductRequestOptionsInner>>,
+    #[field(
+        display_name = r##"Origin Country"##,
+        description = r##"The product's origin country."##
+    )]
+    #[serde(
+        rename = "origin_country",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub origin_country: Option<String>,
+    #[field(
+        display_name = r##"Sales Channels"##,
+        description = r##"The sales channels the product is available in."##
+    )]
+    #[serde(
+        rename = "sales_channels",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sales_channels: Option<Vec<CreateProductRequestSalesChannelsInner>>,
+    #[field(
+        display_name = r##"Shipping Profile ID"##,
+        description = r##"The ID of the product's shipping profile."##
+    )]
+    #[serde(
+        rename = "shipping_profile_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shipping_profile_id: Option<String>,
+    #[field(
+        display_name = r##"Status"##,
+        description = r##"The product's status. One of: draft, proposed, published, rejected."##
+    )]
+    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[field(
+        display_name = r##"Subtitle"##,
+        description = r##"The product's subtitle."##
+    )]
+    #[serde(rename = "subtitle", default, skip_serializing_if = "Option::is_none")]
+    pub subtitle: Option<String>,
+    #[field(display_name = r##"Tags"##, description = r##"The product's tags."##)]
+    #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<CreateProductRequestTagsInner>>,
+    #[field(
+        display_name = r##"Thumbnail"##,
+        description = r##"The URL of the product's thumbnail."##
+    )]
+    #[serde(rename = "thumbnail", default, skip_serializing_if = "Option::is_none")]
+    pub thumbnail: Option<String>,
+    #[field(display_name = r##"Title"##, description = r##"The product's title."##)]
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[field(
+        display_name = r##"Type ID"##,
+        description = r##"The ID of the type the product belongs to."##
+    )]
+    #[serde(rename = "type_id", default, skip_serializing_if = "Option::is_none")]
+    pub type_id: Option<String>,
+    #[field(
+        display_name = r##"Variants"##,
+        description = r##"The product's variants."##
+    )]
+    #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
+    pub variants: Option<Vec<AdminCreateProductVariant>>,
+    #[field(
+        display_name = r##"Weight"##,
+        description = r##"The product's weight."##
+    )]
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<f64>,
+    #[field(display_name = r##"Width"##, description = r##"The product's width."##)]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "CreateProductRequestCategoriesInner")]
+pub struct CreateProductRequestCategoriesInner {
+    #[field(display_name = r##"ID"##, description = r##"The category's ID."##)]
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "CreateProductRequestImagesInner")]
+pub struct CreateProductRequestImagesInner {
+    #[field(display_name = r##"URL"##, description = r##"The image's URL."##)]
+    #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+/// oneOf schema, kept as raw JSON.
+pub type CreateProductRequestOptionsInner = Value;
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "CreateProductRequestOptionsInnerOneOf")]
+pub struct CreateProductRequestOptionsInnerOneOf {
+    #[field(display_name = r##"ID"##, description = r##"The option's ID."##)]
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[field(
+        display_name = r##"Value IDs"##,
+        description = r##"The IDs of the option values to associate with the product. This is useful to associate specific values from a global option."##
+    )]
+    #[serde(rename = "value_ids", default, skip_serializing_if = "Option::is_none")]
+    pub value_ids: Option<Vec<String>>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "CreateProductRequestSalesChannelsInner")]
+pub struct CreateProductRequestSalesChannelsInner {
+    #[field(display_name = r##"ID"##, description = r##"The sales channel's ID."##)]
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "CreateProductRequestTagsInner")]
+pub struct CreateProductRequestTagsInner {
+    #[field(display_name = r##"ID"##, description = r##"The tag's ID."##)]
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -6472,76 +1930,6 @@ pub struct InventoryLevel {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "ListCustomers200Response")]
-pub struct ListCustomers200Response {
-    #[field(
-        display_name = r##"Count"##,
-        description = r##"The total number of items."##
-    )]
-    #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
-    pub count: Option<f64>,
-    #[field(
-        display_name = r##"Limit"##,
-        description = r##"The maximum number of items returned in the list."##
-    )]
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
-    pub limit: Option<f64>,
-    #[field(
-        display_name = r##"Offset"##,
-        description = r##"The number of items skipped before retrieving the returned items."##
-    )]
-    #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
-    pub offset: Option<f64>,
-    #[field(
-        display_name = r##"Customers"##,
-        description = r##"The list of customers."##
-    )]
-    #[serde(rename = "customers", default, skip_serializing_if = "Option::is_none")]
-    pub customers: Option<Vec<AdminCustomer>>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "ListInventoryItems200Response")]
-pub struct ListInventoryItems200Response {
-    #[field(
-        display_name = r##"Count"##,
-        description = r##"The total number of items."##
-    )]
-    #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
-    pub count: Option<f64>,
-    #[field(
-        display_name = r##"Limit"##,
-        description = r##"The maximum number of items returned."##
-    )]
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
-    pub limit: Option<f64>,
-    #[field(
-        display_name = r##"Offset"##,
-        description = r##"The number of items skipped before retrieving the returned items."##
-    )]
-    #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
-    pub offset: Option<f64>,
-    #[field(
-        display_name = r##"Inventory Items"##,
-        description = r##"The inventory item's inventory items."##
-    )]
-    #[serde(
-        rename = "inventory_items",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub inventory_items: Option<Vec<AdminInventoryItem>>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
 #[capability_output(display_name = "ListInventoryLevels200Response")]
 pub struct ListInventoryLevels200Response {
     #[field(
@@ -6579,38 +1967,8 @@ pub struct ListInventoryLevels200Response {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "ListOrders200Response")]
-pub struct ListOrders200Response {
-    #[field(
-        display_name = r##"Count"##,
-        description = r##"The total count of items."##
-    )]
-    #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
-    pub count: Option<f64>,
-    #[field(
-        display_name = r##"Limit"##,
-        description = r##"The maximum number of items returned."##
-    )]
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
-    pub limit: Option<f64>,
-    #[field(
-        display_name = r##"Offset"##,
-        description = r##"The number of items skipped before the returned items."##
-    )]
-    #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
-    pub offset: Option<f64>,
-    #[field(display_name = r##"Orders"##, description = r##"The list of orders."##)]
-    #[serde(rename = "orders", default, skip_serializing_if = "Option::is_none")]
-    pub orders: Option<Vec<AdminOrder>>,
-    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
-    #[field(skip)]
-    #[serde(flatten)]
-    pub __extra: HashMap<String, Value>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "ListProducts200Response")]
-pub struct ListProducts200Response {
+#[capability_output(display_name = "ListProductVariants200Response")]
+pub struct ListProductVariants200Response {
     #[field(
         display_name = r##"Count"##,
         description = r##"The total number of items."##
@@ -6619,22 +1977,22 @@ pub struct ListProducts200Response {
     pub count: Option<f64>,
     #[field(
         display_name = r##"Limit"##,
-        description = r##"The maximum number of items returned."##
+        description = r##"The maximum number of returned items."##
     )]
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<f64>,
     #[field(
         display_name = r##"Offset"##,
-        description = r##"The number of items skipped before retrieving the returned items."##
+        description = r##"The number of items skipped before the returned item."##
     )]
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<f64>,
     #[field(
-        display_name = r##"Products"##,
-        description = r##"The list of products."##
+        display_name = r##"Variants"##,
+        description = r##"The list of product variants."##
     )]
-    #[serde(rename = "products", default, skip_serializing_if = "Option::is_none")]
-    pub products: Option<Vec<Value>>,
+    #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
+    pub variants: Option<Vec<AdminProductVariant>>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -6642,17 +2000,43 @@ pub struct ListProducts200Response {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
-#[capability_output(display_name = "OrderCreditLine")]
-pub struct OrderCreditLine {
+#[capability_output(display_name = "OrderAddress")]
+pub struct OrderAddress {
     #[field(
-        display_name = r##"Amount"##,
-        description = r##"The credit line's amount."##
+        display_name = r##"Address 1"##,
+        description = r##"The address's first line."##
     )]
-    #[serde(rename = "amount", default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<f64>,
+    #[serde(rename = "address_1", default, skip_serializing_if = "Option::is_none")]
+    pub address_1: Option<String>,
+    #[field(
+        display_name = r##"Address 2"##,
+        description = r##"The address's second line."##
+    )]
+    #[serde(rename = "address_2", default, skip_serializing_if = "Option::is_none")]
+    pub address_2: Option<String>,
+    #[field(display_name = r##"City"##, description = r##"The address's city."##)]
+    #[serde(rename = "city", default, skip_serializing_if = "Option::is_none")]
+    pub city: Option<String>,
+    #[field(
+        display_name = r##"Company"##,
+        description = r##"The address's company."##
+    )]
+    #[serde(rename = "company", default, skip_serializing_if = "Option::is_none")]
+    pub company: Option<String>,
+    #[field(
+        display_name = r##"Country Code"##,
+        description = r##"The address's country code."##,
+        example = r##"us"##
+    )]
+    #[serde(
+        rename = "country_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub country_code: Option<String>,
     #[field(
         display_name = r##"Created At"##,
-        description = r##"The date the credit line was created."##
+        description = r##"The date the address was created."##
     )]
     #[serde(
         rename = "created_at",
@@ -6660,43 +2044,64 @@ pub struct OrderCreditLine {
         skip_serializing_if = "Option::is_none"
     )]
     pub created_at: Option<String>,
-    #[field(display_name = r##"ID"##, description = r##"The credit line's ID."##)]
-    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
     #[field(
-        display_name = r##"Metadata"##,
-        description = r##"The credit line's metadata, can hold custom key-value pairs."##
-    )]
-    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Value>,
-    #[field(display_name = r##"Order"##)]
-    #[serde(rename = "order", default, skip_serializing_if = "Option::is_none")]
-    pub order: Option<Value>,
-    #[field(
-        display_name = r##"Order ID"##,
-        description = r##"The ID of the associated order."##
-    )]
-    #[serde(rename = "order_id", default, skip_serializing_if = "Option::is_none")]
-    pub order_id: Option<String>,
-    #[field(
-        display_name = r##"Reference"##,
-        description = r##"The table that this credit line references. For example, `payment_collection`."##
-    )]
-    #[serde(rename = "reference", default, skip_serializing_if = "Option::is_none")]
-    pub reference: Option<String>,
-    #[field(
-        display_name = r##"Reference ID"##,
-        description = r##"The ID of the record in the referenced table. For example, `paycol_123`."##
+        display_name = r##"Customer ID"##,
+        description = r##"The ID of the customer the address belongs to."##
     )]
     #[serde(
-        rename = "reference_id",
+        rename = "customer_id",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub reference_id: Option<String>,
+    pub customer_id: Option<String>,
+    #[field(
+        display_name = r##"First Name"##,
+        description = r##"The address's first name."##
+    )]
+    #[serde(
+        rename = "first_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub first_name: Option<String>,
+    #[field(display_name = r##"ID"##, description = r##"The address's ID."##)]
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[field(
+        display_name = r##"Last Name"##,
+        description = r##"The address's last name."##
+    )]
+    #[serde(rename = "last_name", default, skip_serializing_if = "Option::is_none")]
+    pub last_name: Option<String>,
+    #[field(
+        display_name = r##"Metadata"##,
+        description = r##"The address's metadata, can hold custom key-value pairs."##
+    )]
+    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Value>,
+    #[field(display_name = r##"Phone"##, description = r##"The address's phone."##)]
+    #[serde(rename = "phone", default, skip_serializing_if = "Option::is_none")]
+    pub phone: Option<String>,
+    #[field(
+        display_name = r##"Postal Code"##,
+        description = r##"The address's postal code."##
+    )]
+    #[serde(
+        rename = "postal_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub postal_code: Option<String>,
+    #[field(
+        display_name = r##"Province"##,
+        description = r##"The address's lower-case ISO 3166-2 province code."##,
+        example = r##"us-ca"##
+    )]
+    #[serde(rename = "province", default, skip_serializing_if = "Option::is_none")]
+    pub province: Option<String>,
     #[field(
         display_name = r##"Updated At"##,
-        description = r##"The date the credit line was updated."##
+        description = r##"The date the address was updated."##
     )]
     #[serde(
         rename = "updated_at",
@@ -6767,6 +2172,404 @@ pub struct UpdateCustomerRequest {
     )]
     #[serde(rename = "phone", default, skip_serializing_if = "Option::is_none")]
     pub phone: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "UpdateProductRequest")]
+pub struct UpdateProductRequest {
+    #[field(
+        display_name = r##"Additional Data"##,
+        description = r##"Pass additional custom data to the API route. This data is passed to the underlying workflow under the `additional_data` parameter."##
+    )]
+    #[serde(
+        rename = "additional_data",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_data: Option<Value>,
+    #[field(
+        display_name = r##"Categories"##,
+        description = r##"The product's categories."##
+    )]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub categories: Option<Vec<UpdateProductRequestCategoriesInner>>,
+    #[field(
+        display_name = r##"Collection ID"##,
+        description = r##"The ID of the product's collection."##
+    )]
+    #[serde(
+        rename = "collection_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub collection_id: Option<String>,
+    #[field(
+        display_name = r##"Description"##,
+        description = r##"The product's description."##
+    )]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[field(
+        display_name = r##"Discountable"##,
+        description = r##"Whether discounts can be applied on the product."##
+    )]
+    #[serde(
+        rename = "discountable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub discountable: Option<bool>,
+    #[field(
+        display_name = r##"External ID"##,
+        description = r##"The ID of the product in an external or third-party system."##
+    )]
+    #[serde(
+        rename = "external_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_id: Option<String>,
+    #[field(
+        display_name = r##"Handle"##,
+        description = r##"The product's unique handle."##
+    )]
+    #[serde(rename = "handle", default, skip_serializing_if = "Option::is_none")]
+    pub handle: Option<String>,
+    #[field(
+        display_name = r##"Height"##,
+        description = r##"The product's height."##
+    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    #[field(
+        display_name = r##"Hs Code"##,
+        description = r##"The product's HS code."##
+    )]
+    #[serde(rename = "hs_code", default, skip_serializing_if = "Option::is_none")]
+    pub hs_code: Option<String>,
+    #[field(
+        display_name = r##"Images"##,
+        description = r##"The product's images."##
+    )]
+    #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
+    pub images: Option<Vec<UpdateProductRequestImagesInner>>,
+    #[field(
+        display_name = r##"Is Giftcard"##,
+        description = r##"Whether the product is a gift card."##
+    )]
+    #[serde(
+        rename = "is_giftcard",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_giftcard: Option<bool>,
+    #[field(
+        display_name = r##"Length"##,
+        description = r##"The product's length."##
+    )]
+    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    #[field(
+        display_name = r##"Material"##,
+        description = r##"The product's material."##
+    )]
+    #[serde(rename = "material", default, skip_serializing_if = "Option::is_none")]
+    pub material: Option<String>,
+    #[field(
+        display_name = r##"Metadata"##,
+        description = r##"The product's metadata, can hold custom key-value pairs."##
+    )]
+    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Value>,
+    #[field(
+        display_name = r##"Mid Code"##,
+        description = r##"The product's MID code."##
+    )]
+    #[serde(rename = "mid_code", default, skip_serializing_if = "Option::is_none")]
+    pub mid_code: Option<String>,
+    #[field(
+        display_name = r##"Options"##,
+        description = r##"The product's options."##
+    )]
+    #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<Vec<Value>>,
+    #[field(
+        display_name = r##"Origin Country"##,
+        description = r##"The product's origin country."##
+    )]
+    #[serde(
+        rename = "origin_country",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub origin_country: Option<String>,
+    #[field(
+        display_name = r##"Sales Channels"##,
+        description = r##"The sales channels that the product is available in."##
+    )]
+    #[serde(
+        rename = "sales_channels",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sales_channels: Option<Vec<UpdateProductRequestSalesChannelsInner>>,
+    #[field(
+        display_name = r##"Status"##,
+        description = r##"The product's status. One of: draft, proposed, published, rejected."##
+    )]
+    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[field(
+        display_name = r##"Subtitle"##,
+        description = r##"The product's subtitle."##
+    )]
+    #[serde(rename = "subtitle", default, skip_serializing_if = "Option::is_none")]
+    pub subtitle: Option<String>,
+    #[field(display_name = r##"Tags"##, description = r##"The product's tags."##)]
+    #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<UpdateProductRequestTagsInner>>,
+    #[field(
+        display_name = r##"Thumbnail"##,
+        description = r##"The product's thumbnail URL."##
+    )]
+    #[serde(rename = "thumbnail", default, skip_serializing_if = "Option::is_none")]
+    pub thumbnail: Option<String>,
+    #[field(display_name = r##"Title"##, description = r##"The product's title."##)]
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[field(
+        display_name = r##"Type ID"##,
+        description = r##"The ID of the product's type."##
+    )]
+    #[serde(rename = "type_id", default, skip_serializing_if = "Option::is_none")]
+    pub type_id: Option<String>,
+    #[field(
+        display_name = r##"Variants"##,
+        description = r##"The product's variants. This replaces the product's full variant list, so existing variants that aren't included are deleted. Pass a variant's `id` to update it, or omit the `id` to create a new variant."##
+    )]
+    #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
+    pub variants: Option<Vec<UpdateProductRequestVariantsInner>>,
+    #[field(
+        display_name = r##"Weight"##,
+        description = r##"The product's weight."##
+    )]
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<f64>,
+    #[field(display_name = r##"Width"##, description = r##"The product's width."##)]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "UpdateProductRequestCategoriesInner")]
+pub struct UpdateProductRequestCategoriesInner {
+    #[field(display_name = r##"ID"##, description = r##"The category's ID."##)]
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "UpdateProductRequestImagesInner")]
+pub struct UpdateProductRequestImagesInner {
+    #[field(display_name = r##"URL"##, description = r##"The image's URL."##)]
+    #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "UpdateProductRequestSalesChannelsInner")]
+pub struct UpdateProductRequestSalesChannelsInner {
+    #[field(display_name = r##"ID"##, description = r##"The sales channel's ID."##)]
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "UpdateProductRequestTagsInner")]
+pub struct UpdateProductRequestTagsInner {
+    #[field(display_name = r##"ID"##, description = r##"The tag's ID."##)]
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    /// Fields the vendor returns but its spec does not declare; passed through unchanged.
+    #[field(skip)]
+    #[serde(flatten)]
+    pub __extra: HashMap<String, Value>,
+}
+
+/// oneOf schema, kept as raw JSON.
+pub type UpdateProductRequestVariantsInner = Value;
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "UpdateProductVariantRequest")]
+pub struct UpdateProductVariantRequest {
+    #[field(
+        display_name = r##"Additional Data"##,
+        description = r##"Pass additional custom data to the API route. This data is passed to the underlying workflow under the `additional_data` parameter."##
+    )]
+    #[serde(
+        rename = "additional_data",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_data: Option<Value>,
+    #[field(
+        display_name = r##"Allow Backorder"##,
+        description = r##"Whether customers can order the variant even if it's not in stock."##
+    )]
+    #[serde(
+        rename = "allow_backorder",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_backorder: Option<bool>,
+    #[field(
+        display_name = r##"Barcode"##,
+        description = r##"The product variant's barcode."##
+    )]
+    #[serde(rename = "barcode", default, skip_serializing_if = "Option::is_none")]
+    pub barcode: Option<String>,
+    #[field(
+        display_name = r##"EAN"##,
+        description = r##"The product variant's EAN."##
+    )]
+    #[serde(rename = "ean", default, skip_serializing_if = "Option::is_none")]
+    pub ean: Option<String>,
+    #[field(
+        display_name = r##"Height"##,
+        description = r##"The product variant's height."##
+    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    #[field(
+        display_name = r##"Hs Code"##,
+        description = r##"The product variant's HS code."##
+    )]
+    #[serde(rename = "hs_code", default, skip_serializing_if = "Option::is_none")]
+    pub hs_code: Option<String>,
+    #[field(
+        display_name = r##"Length"##,
+        description = r##"The product variant's length."##
+    )]
+    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    #[field(
+        display_name = r##"Manage Inventory"##,
+        description = r##"Whether the Medusa application manages the variant's inventory. If disabled, the product variant is always considered in stock."##
+    )]
+    #[serde(
+        rename = "manage_inventory",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub manage_inventory: Option<bool>,
+    #[field(
+        display_name = r##"Material"##,
+        description = r##"The product variant's material."##
+    )]
+    #[serde(rename = "material", default, skip_serializing_if = "Option::is_none")]
+    pub material: Option<String>,
+    #[field(
+        display_name = r##"Metadata"##,
+        description = r##"The product variant's metadata, can hold custom key-value pairs."##
+    )]
+    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Value>,
+    #[field(
+        display_name = r##"Mid Code"##,
+        description = r##"The product variant's MID code."##
+    )]
+    #[serde(rename = "mid_code", default, skip_serializing_if = "Option::is_none")]
+    pub mid_code: Option<String>,
+    #[field(
+        display_name = r##"Options"##,
+        description = r##"The product variant's options."##
+    )]
+    #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<Value>,
+    #[field(
+        display_name = r##"Origin Country"##,
+        description = r##"The product variant's origin country."##
+    )]
+    #[serde(
+        rename = "origin_country",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub origin_country: Option<String>,
+    #[field(
+        display_name = r##"Prices"##,
+        description = r##"The product variant's prices."##
+    )]
+    #[serde(rename = "prices", default, skip_serializing_if = "Option::is_none")]
+    pub prices: Option<Vec<AdminCreateProductVariantPrice>>,
+    #[field(
+        display_name = r##"SKU"##,
+        description = r##"The product variant's SKU."##
+    )]
+    #[serde(rename = "sku", default, skip_serializing_if = "Option::is_none")]
+    pub sku: Option<String>,
+    #[field(
+        display_name = r##"Title"##,
+        description = r##"The product variant's title."##
+    )]
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[field(
+        display_name = r##"UPC"##,
+        description = r##"The product variant's UPC."##
+    )]
+    #[serde(rename = "upc", default, skip_serializing_if = "Option::is_none")]
+    pub upc: Option<String>,
+    #[field(
+        display_name = r##"Variant Rank"##,
+        description = r##"The product variant's rank among its siblings."##
+    )]
+    #[serde(
+        rename = "variant_rank",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub variant_rank: Option<f64>,
+    #[field(
+        display_name = r##"Weight"##,
+        description = r##"The product variant's weight."##
+    )]
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<f64>,
+    #[field(
+        display_name = r##"Width"##,
+        description = r##"The product variant's width."##
+    )]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
     /// Fields the vendor returns but its spec does not declare; passed through unchanged.
     #[field(skip)]
     #[serde(flatten)]
@@ -6918,94 +2721,6 @@ impl GetCustomerInput {
 }
 
 #[derive(Debug, Serialize, Deserialize, CapabilityInput)]
-#[capability_input(display_name = r##"List Customers"##)]
-pub struct ListCustomersInput {
-    #[field(skip)]
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub _connection: Option<RawConnection>,
-    #[field(
-        display_name = r##"Fields"##,
-        description = r##"Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields. This API route restricts the fields that can be selected. Learn how to override the retrievable fields in the [Retrieve Custom Links](https://docs.medusajs.com/learn/fundamentals/api-routes/retrieve-custom-links) documentation."##
-    )]
-    #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
-    pub fields: Option<String>,
-    #[field(
-        display_name = r##"Offset"##,
-        description = r##"The number of items to skip when retrieving a list."##
-    )]
-    #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
-    pub offset: Option<f64>,
-    #[field(
-        display_name = r##"Limit"##,
-        description = r##"Limit the number of items returned in the list."##
-    )]
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
-    pub limit: Option<f64>,
-    #[field(
-        display_name = r##"Order"##,
-        description = r##"The field to sort the data by. By default, the sort order is ascending. To change the order to descending, prefix the field name with `-`."##
-    )]
-    #[serde(rename = "order", default, skip_serializing_if = "Option::is_none")]
-    pub order: Option<String>,
-    #[field(
-        display_name = r##"Q"##,
-        description = r##"Search term to filter the customer's searchable properties by."##
-    )]
-    #[serde(rename = "q", default, skip_serializing_if = "Option::is_none")]
-    pub q: Option<String>,
-    #[field(
-        display_name = r##"Has Account"##,
-        description = r##"Filter by whether the customer is registered."##
-    )]
-    #[serde(
-        rename = "has_account",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub has_account: Option<bool>,
-    #[field(
-        display_name = r##"With Deleted"##,
-        description = r##"Whether to include deleted records in the result."##
-    )]
-    #[serde(
-        rename = "with_deleted",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub with_deleted: Option<bool>,
-}
-
-#[capability(
-    module = "medusa",
-    id = "list-customers",
-    display_name = r##"List Customers"##,
-    description = r##"Retrieve a list of customers. The customers can be filtered by fields such as `id`. The customers can also be sorted or paginated."##,
-    rate_limited = true
-)]
-pub async fn list_customers(
-    input: ListCustomersInput,
-) -> Result<ListCustomers200Response, AgentError> {
-    let connection = kit::require_connection(&input._connection, "MEDUSA")?;
-    input.request()?.send(connection, "MEDUSA").await
-}
-
-impl ListCustomersInput {
-    /// The request this capability sends; the connection supplies host and credentials.
-    pub fn request(&self) -> Result<kit::Request, AgentError> {
-        let path = String::from("/admin/customers");
-        let request = kit::Request::new("GET", path)
-            .query_opt("fields", &self.fields)
-            .query_opt("offset", &self.offset)
-            .query_opt("limit", &self.limit)
-            .query_opt("order", &self.order)
-            .query_opt("q", &self.q)
-            .query_opt("has_account", &self.has_account)
-            .query_opt("with_deleted", &self.with_deleted);
-        Ok(request)
-    }
-}
-
-#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
 #[capability_input(display_name = r##"Update a Customer"##)]
 pub struct UpdateCustomerInput {
     #[field(skip)]
@@ -7111,8 +2826,52 @@ impl UpdateCustomerInput {
 }
 
 #[derive(Debug, Serialize, Deserialize, CapabilityInput)]
-#[capability_input(display_name = r##"List Inventory Items"##)]
-pub struct ListInventoryItemsInput {
+#[capability_input(display_name = r##"Convert a Draft Order to an Order"##)]
+pub struct ConvertDraftOrderInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+    #[field(display_name = r##"ID"##, description = r##"The draft order's ID."##)]
+    #[serde(rename = "id")]
+    pub id: String,
+    #[field(
+        display_name = r##"Fields"##,
+        description = r##"Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields."##
+    )]
+    #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
+    pub fields: Option<String>,
+}
+
+#[capability(
+    module = "medusa",
+    id = "convert-draft-order",
+    display_name = r##"Convert a Draft Order to an Order"##,
+    description = r##"Convert a draft order to an order. This will finalize the draft order and create a new order with the same details."##,
+    side_effects = true,
+    rate_limited = true
+)]
+pub async fn convert_draft_order(
+    input: ConvertDraftOrderInput,
+) -> Result<AdminOrderResponse, AgentError> {
+    let connection = kit::require_connection(&input._connection, "MEDUSA")?;
+    input.request()?.send(connection, "MEDUSA").await
+}
+
+impl ConvertDraftOrderInput {
+    /// The request this capability sends; the connection supplies host and credentials.
+    pub fn request(&self) -> Result<kit::Request, AgentError> {
+        let path = format!(
+            "/admin/draft-orders/{id}/convert-to-order",
+            id = kit::encode_path(&self.id)
+        );
+        let request = kit::Request::new("POST", path);
+        request.json_body(kit::Body::new().field_opt("fields", &self.fields), "MEDUSA")
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = r##"Create Draft Order"##)]
+pub struct CreateDraftOrderInput {
     #[field(skip)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub _connection: Option<RawConnection>,
@@ -7123,74 +2882,200 @@ pub struct ListInventoryItemsInput {
     #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
     pub fields: Option<String>,
     #[field(
-        display_name = r##"Offset"##,
-        description = r##"The number of items to skip when retrieving a list."##
-    )]
-    #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
-    pub offset: Option<f64>,
-    #[field(
-        display_name = r##"Limit"##,
-        description = r##"Limit the number of items returned in the list."##
-    )]
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
-    pub limit: Option<f64>,
-    #[field(
-        display_name = r##"Order"##,
-        description = r##"The field to sort the data by. By default, the sort order is ascending. To change the order to descending, prefix the field name with `-`."##
-    )]
-    #[serde(rename = "order", default, skip_serializing_if = "Option::is_none")]
-    pub order: Option<String>,
-    #[field(display_name = r##"Q"##, description = r##"The inventory item's q."##)]
-    #[serde(rename = "q", default, skip_serializing_if = "Option::is_none")]
-    pub q: Option<String>,
-    #[field(
-        display_name = r##"Requires Shipping"##,
-        description = r##"The inventory item's requires shipping."##
+        display_name = r##"Additional Data"##,
+        description = r##"Pass additional custom data to the API route. This data is passed to the underlying workflow under the `additional_data` parameter."##
     )]
     #[serde(
-        rename = "requires_shipping",
+        rename = "additional_data",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub requires_shipping: Option<bool>,
-    #[field(
-        display_name = r##"With Deleted"##,
-        description = r##"Whether to include deleted records in the result."##
-    )]
+    pub additional_data: Option<Value>,
+    #[field(display_name = r##"Billing Address"##)]
     #[serde(
-        rename = "with_deleted",
+        rename = "billing_address",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub with_deleted: Option<bool>,
+    pub billing_address: Option<CreateDraftOrderRequestBillingAddress>,
+    #[field(
+        display_name = r##"Currency Code"##,
+        description = r##"The draft order's currency code."##
+    )]
+    #[serde(
+        rename = "currency_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub currency_code: Option<String>,
+    #[field(
+        display_name = r##"Customer ID"##,
+        description = r##"The ID of the draft order's customer."##
+    )]
+    #[serde(
+        rename = "customer_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub customer_id: Option<String>,
+    #[field(
+        display_name = r##"Email"##,
+        description = r##"The email of the draft order's customer."##
+    )]
+    #[serde(rename = "email", default, skip_serializing_if = "Option::is_none")]
+    pub email: Option<String>,
+    #[field(
+        display_name = r##"Items"##,
+        description = r##"The draft order's items."##
+    )]
+    #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<CreateDraftOrderRequestItemsInner>>,
+    #[field(
+        display_name = r##"Metadata"##,
+        description = r##"The draft order's metadata."##
+    )]
+    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Value>,
+    #[field(
+        display_name = r##"No Notification Order"##,
+        description = r##"Whether to send the customer notifications on order changes."##
+    )]
+    #[serde(
+        rename = "no_notification_order",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub no_notification_order: Option<bool>,
+    #[field(
+        display_name = r##"Promo Codes"##,
+        description = r##"The promotion codes applied on the draft order."##
+    )]
+    #[serde(
+        rename = "promo_codes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub promo_codes: Option<Vec<String>>,
+    #[field(
+        display_name = r##"Region ID"##,
+        description = r##"The ID of the associated region."##
+    )]
+    #[serde(rename = "region_id")]
+    pub region_id: String,
+    #[field(
+        display_name = r##"Sales Channel ID"##,
+        description = r##"The ID of the associated sales channel."##
+    )]
+    #[serde(
+        rename = "sales_channel_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sales_channel_id: Option<String>,
+    #[field(display_name = r##"Shipping Address"##)]
+    #[serde(
+        rename = "shipping_address",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shipping_address: Option<CreateDraftOrderRequestShippingAddress>,
+    #[field(
+        display_name = r##"Shipping Methods"##,
+        description = r##"The draft order's shipping methods."##
+    )]
+    #[serde(
+        rename = "shipping_methods",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shipping_methods: Option<Vec<CreateDraftOrderRequestShippingMethodsInner>>,
+    #[field(
+        display_name = r##"Status"##,
+        description = r##"The draft order's status. One of: completed."##
+    )]
+    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
 }
 
 #[capability(
     module = "medusa",
-    id = "list-inventory-items",
-    display_name = r##"List Inventory Items"##,
-    description = r##"Retrieve a list of inventory items. The inventory items can be filtered by fields such as `id`. The inventory items can also be sorted or paginated."##,
+    id = "create-draft-order",
+    display_name = r##"Create Draft Order"##,
+    description = r##"Create a draft order. This creates an order with the `is_draft_order` property enabled. You can later convert the draft order to an order."##,
+    side_effects = true,
     rate_limited = true
 )]
-pub async fn list_inventory_items(
-    input: ListInventoryItemsInput,
-) -> Result<ListInventoryItems200Response, AgentError> {
+pub async fn create_draft_order(
+    input: CreateDraftOrderInput,
+) -> Result<AdminDraftOrderResponse, AgentError> {
     let connection = kit::require_connection(&input._connection, "MEDUSA")?;
     input.request()?.send(connection, "MEDUSA").await
 }
 
-impl ListInventoryItemsInput {
+impl CreateDraftOrderInput {
     /// The request this capability sends; the connection supplies host and credentials.
     pub fn request(&self) -> Result<kit::Request, AgentError> {
-        let path = String::from("/admin/inventory-items");
-        let request = kit::Request::new("GET", path)
-            .query_opt("fields", &self.fields)
-            .query_opt("offset", &self.offset)
-            .query_opt("limit", &self.limit)
-            .query_opt("order", &self.order)
-            .query_opt("q", &self.q)
-            .query_opt("requires_shipping", &self.requires_shipping)
-            .query_opt("with_deleted", &self.with_deleted);
+        let path = String::from("/admin/draft-orders");
+        let request = kit::Request::new("POST", path).query_opt("fields", &self.fields);
+        request.json_body(
+            kit::Body::new()
+                .field_opt("additional_data", &self.additional_data)
+                .field_opt("billing_address", &self.billing_address)
+                .field_opt("currency_code", &self.currency_code)
+                .field_opt("customer_id", &self.customer_id)
+                .field_opt("email", &self.email)
+                .field_opt("items", &self.items)
+                .field_opt("metadata", &self.metadata)
+                .field_opt("no_notification_order", &self.no_notification_order)
+                .field_opt("promo_codes", &self.promo_codes)
+                .field("region_id", &self.region_id)
+                .field_opt("sales_channel_id", &self.sales_channel_id)
+                .field_opt("shipping_address", &self.shipping_address)
+                .field_opt("shipping_methods", &self.shipping_methods)
+                .field_opt("status", &self.status),
+            "MEDUSA",
+        )
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = r##"Get a Draft Order"##)]
+pub struct GetDraftOrderInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+    #[field(display_name = r##"ID"##, description = r##"The draft order's ID."##)]
+    #[serde(rename = "id")]
+    pub id: String,
+    #[field(
+        display_name = r##"Fields"##,
+        description = r##"Comma-separated fields that should be included in the returned data.
+if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields.
+without prefix it will replace the entire default fields."##
+    )]
+    #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
+    pub fields: Option<String>,
+}
+
+#[capability(
+    module = "medusa",
+    id = "get-draft-order",
+    display_name = r##"Get a Draft Order"##,
+    description = r##"Retrieve a draft order by its ID. You can expand the draft order's relations or select the fields that should be returned using the query parameters."##,
+    rate_limited = true
+)]
+pub async fn get_draft_order(
+    input: GetDraftOrderInput,
+) -> Result<AdminDraftOrderResponse, AgentError> {
+    let connection = kit::require_connection(&input._connection, "MEDUSA")?;
+    input.request()?.send(connection, "MEDUSA").await
+}
+
+impl GetDraftOrderInput {
+    /// The request this capability sends; the connection supplies host and credentials.
+    pub fn request(&self) -> Result<kit::Request, AgentError> {
+        let path = format!("/admin/draft-orders/{id}", id = kit::encode_path(&self.id));
+        let request = kit::Request::new("GET", path).query_opt("fields", &self.fields);
         Ok(request)
     }
 }
@@ -7405,6 +3290,69 @@ impl CancelOrderInput {
             .query_opt("fields", &self.fields)
             .query_opt("version", &self.version);
         Ok(request)
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = r##"Complete Order"##)]
+pub struct CompleteOrderInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+    #[field(display_name = r##"ID"##, description = r##"The order's ID."##)]
+    #[serde(rename = "id")]
+    pub id: String,
+    #[field(
+        display_name = r##"Fields"##,
+        description = r##"Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields."##
+    )]
+    #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
+    pub fields: Option<String>,
+    #[field(
+        display_name = r##"Version"##,
+        description = r##"The order's version."##
+    )]
+    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    pub version: Option<f64>,
+    #[field(
+        display_name = r##"Additional Data"##,
+        description = r##"Pass additional custom data to the API route. This data is passed to the underlying workflow under the `additional_data` parameter."##
+    )]
+    #[serde(
+        rename = "additional_data",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_data: Option<Value>,
+}
+
+#[capability(
+    module = "medusa",
+    id = "complete-order",
+    display_name = r##"Complete Order"##,
+    description = r##"Mark an order as completed."##,
+    side_effects = true,
+    rate_limited = true
+)]
+pub async fn complete_order(input: CompleteOrderInput) -> Result<AdminOrderResponse, AgentError> {
+    let connection = kit::require_connection(&input._connection, "MEDUSA")?;
+    input.request()?.send(connection, "MEDUSA").await
+}
+
+impl CompleteOrderInput {
+    /// The request this capability sends; the connection supplies host and credentials.
+    pub fn request(&self) -> Result<kit::Request, AgentError> {
+        let path = format!(
+            "/admin/orders/{id}/complete",
+            id = kit::encode_path(&self.id)
+        );
+        let request = kit::Request::new("POST", path)
+            .query_opt("fields", &self.fields)
+            .query_opt("version", &self.version);
+        request.json_body(
+            kit::Body::new().field_opt("additional_data", &self.additional_data),
+            "MEDUSA",
+        )
     }
 }
 
@@ -7667,77 +3615,163 @@ impl GetOrderInput {
 }
 
 #[derive(Debug, Serialize, Deserialize, CapabilityInput)]
-#[capability_input(display_name = r##"List Orders"##)]
-pub struct ListOrdersInput {
+#[capability_input(display_name = r##"Mark a Fulfillment as Delivered."##)]
+pub struct MarkDeliveredInput {
     #[field(skip)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub _connection: Option<RawConnection>,
+    #[field(display_name = r##"ID"##, description = r##"The order's ID."##)]
+    #[serde(rename = "id")]
+    pub id: String,
+    #[field(
+        display_name = r##"Fulfillment ID"##,
+        description = r##"The fulfillment's ID."##
+    )]
+    #[serde(rename = "fulfillment_id")]
+    pub fulfillment_id: String,
     #[field(
         display_name = r##"Fields"##,
-        description = r##"Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields."##
+        description = r##"Comma-separated fields that should be included in the returned data.
+If a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields.
+Without prefix it will replace the entire default fields."##
     )]
     #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
     pub fields: Option<String>,
     #[field(
-        display_name = r##"Offset"##,
-        description = r##"The number of items to skip when retrieving a list."##
+        display_name = r##"Version"##,
+        description = r##"The order's version."##
     )]
-    #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
-    pub offset: Option<f64>,
+    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    pub version: Option<f64>,
     #[field(
-        display_name = r##"Limit"##,
-        description = r##"Limit the number of items returned in the list."##
-    )]
-    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
-    pub limit: Option<f64>,
-    #[field(
-        display_name = r##"Order"##,
-        description = r##"The field to sort the data by. By default, the sort order is ascending. To change the order to descending, prefix the field name with `-`."##
-    )]
-    #[serde(rename = "order", default, skip_serializing_if = "Option::is_none")]
-    pub order: Option<String>,
-    #[field(
-        display_name = r##"Q"##,
-        description = r##"Search term to filter the order's searchable properties."##
-    )]
-    #[serde(rename = "q", default, skip_serializing_if = "Option::is_none")]
-    pub q: Option<String>,
-    #[field(
-        display_name = r##"With Deleted"##,
-        description = r##"Whether to include deleted records in the result."##
+        display_name = r##"No Notification"##,
+        description = r##"Whether to send a notification to the customer about the fulfillment being marked as delivered."##
     )]
     #[serde(
-        rename = "with_deleted",
+        rename = "no_notification",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub with_deleted: Option<bool>,
+    pub no_notification: Option<bool>,
 }
 
 #[capability(
     module = "medusa",
-    id = "list-orders",
-    display_name = r##"List Orders"##,
-    description = r##"Retrieve a list of orders. The orders can be filtered by fields such as `id`. The orders can also be sorted or paginated."##,
+    id = "mark-delivered",
+    display_name = r##"Mark a Fulfillment as Delivered."##,
+    description = r##"Mark an order's fulfillment as delivered."##,
+    side_effects = true,
     rate_limited = true
 )]
-pub async fn list_orders(input: ListOrdersInput) -> Result<ListOrders200Response, AgentError> {
+pub async fn mark_delivered(input: MarkDeliveredInput) -> Result<AdminOrderResponse, AgentError> {
     let connection = kit::require_connection(&input._connection, "MEDUSA")?;
     input.request()?.send(connection, "MEDUSA").await
 }
 
-impl ListOrdersInput {
+impl MarkDeliveredInput {
     /// The request this capability sends; the connection supplies host and credentials.
     pub fn request(&self) -> Result<kit::Request, AgentError> {
-        let path = String::from("/admin/orders");
-        let request = kit::Request::new("GET", path)
+        let path = format!(
+            "/admin/orders/{id}/fulfillments/{fulfillment_id}/mark-as-delivered",
+            id = kit::encode_path(&self.id),
+            fulfillment_id = kit::encode_path(&self.fulfillment_id)
+        );
+        let request = kit::Request::new("POST", path)
             .query_opt("fields", &self.fields)
-            .query_opt("offset", &self.offset)
-            .query_opt("limit", &self.limit)
-            .query_opt("order", &self.order)
-            .query_opt("q", &self.q)
-            .query_opt("with_deleted", &self.with_deleted);
-        Ok(request)
+            .query_opt("version", &self.version);
+        request.json_body(
+            kit::Body::new().field_opt("no_notification", &self.no_notification),
+            "MEDUSA",
+        )
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = r##"Update Order"##)]
+pub struct UpdateOrderInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+    #[field(display_name = r##"ID"##, description = r##"The order's ID."##)]
+    #[serde(rename = "id")]
+    pub id: String,
+    #[field(
+        display_name = r##"Version"##,
+        description = r##"Retrieve a specific version of the order. If no version is provided, the latest version will be retrieved."##
+    )]
+    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    pub version: Option<f64>,
+    #[field(
+        display_name = r##"Fields"##,
+        description = r##"Comma-separated fields that should be included in the returned data. If a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. Without prefix it will replace the entire default fields."##
+    )]
+    #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
+    pub fields: Option<String>,
+    #[field(display_name = r##"Billing Address"##)]
+    #[serde(
+        rename = "billing_address",
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "kit::nullable"
+    )]
+    pub billing_address: Option<Option<Value>>,
+    #[field(display_name = r##"Email"##, description = r##"The order's email."##)]
+    #[serde(rename = "email", default, skip_serializing_if = "Option::is_none")]
+    pub email: Option<String>,
+    #[field(
+        display_name = r##"Locale"##,
+        description = r##"The order's locale in [BCP 47](https://gist.github.com/typpo/b2b828a35e683b9bf8db91b5404f1bd1) format."##,
+        example = r##"en-US"##
+    )]
+    #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
+    pub locale: Option<String>,
+    #[field(
+        display_name = r##"Metadata"##,
+        description = r##"The order's metadata, can hold custom key-value pairs."##
+    )]
+    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Value>,
+    #[field(display_name = r##"Shipping Address"##)]
+    #[serde(
+        rename = "shipping_address",
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "kit::nullable"
+    )]
+    pub shipping_address: Option<Option<Value>>,
+}
+
+#[capability(
+    module = "medusa",
+    id = "update-order",
+    display_name = r##"Update Order"##,
+    description = r##"Update an order's details.
+
+Updating the order's shipping or billing address doesn't recalculate the order's taxes or totals; the existing tax lines are preserved as-is. You also can't change the address's `country_code`."##,
+    side_effects = true,
+    rate_limited = true
+)]
+pub async fn update_order(input: UpdateOrderInput) -> Result<AdminOrderResponse, AgentError> {
+    let connection = kit::require_connection(&input._connection, "MEDUSA")?;
+    input.request()?.send(connection, "MEDUSA").await
+}
+
+impl UpdateOrderInput {
+    /// The request this capability sends; the connection supplies host and credentials.
+    pub fn request(&self) -> Result<kit::Request, AgentError> {
+        let path = format!("/admin/orders/{id}", id = kit::encode_path(&self.id));
+        let request = kit::Request::new("POST", path)
+            .query_opt("version", &self.version)
+            .query_opt("fields", &self.fields);
+        request.json_body(
+            kit::Body::new()
+                .field_opt("billing_address", &self.billing_address)
+                .field_opt("email", &self.email)
+                .field_opt("locale", &self.locale)
+                .field_opt("metadata", &self.metadata)
+                .field_opt("shipping_address", &self.shipping_address),
+            "MEDUSA",
+        )
     }
 }
 
@@ -7788,6 +3822,44 @@ impl CapturePaymentInput {
         );
         let request = kit::Request::new("POST", path).query_opt("fields", &self.fields);
         request.json_body(kit::Body::new().field_opt("amount", &self.amount), "MEDUSA")
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = r##"Get a Payment"##)]
+pub struct GetPaymentInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+    #[field(display_name = r##"ID"##, description = r##"The payment's ID."##)]
+    #[serde(rename = "id")]
+    pub id: String,
+    #[field(
+        display_name = r##"Fields"##,
+        description = r##"Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields."##
+    )]
+    #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
+    pub fields: Option<String>,
+}
+
+#[capability(
+    module = "medusa",
+    id = "get-payment",
+    display_name = r##"Get a Payment"##,
+    description = r##"Retrieve a payment by its ID. You can expand the payment's relations or select the fields that should be returned."##,
+    rate_limited = true
+)]
+pub async fn get_payment(input: GetPaymentInput) -> Result<AdminPaymentResponse, AgentError> {
+    let connection = kit::require_connection(&input._connection, "MEDUSA")?;
+    input.request()?.send(connection, "MEDUSA").await
+}
+
+impl GetPaymentInput {
+    /// The request this capability sends; the connection supplies host and credentials.
+    pub fn request(&self) -> Result<kit::Request, AgentError> {
+        let path = format!("/admin/payments/{id}", id = kit::encode_path(&self.id));
+        let request = kit::Request::new("GET", path).query_opt("fields", &self.fields);
+        Ok(request)
     }
 }
 
@@ -7873,6 +3945,272 @@ impl RefundPaymentInput {
 }
 
 #[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = r##"Create Product"##)]
+pub struct CreateProductInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+    #[field(
+        display_name = r##"Fields"##,
+        description = r##"Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields."##
+    )]
+    #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
+    pub fields: Option<String>,
+    #[field(
+        display_name = r##"Additional Data"##,
+        description = r##"Pass additional custom data to the API route. This data is passed to the underlying workflow under the `additional_data` parameter."##
+    )]
+    #[serde(
+        rename = "additional_data",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_data: Option<Value>,
+    #[field(
+        display_name = r##"Categories"##,
+        description = r##"The categories the product belongs to."##
+    )]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub categories: Option<Vec<CreateProductRequestCategoriesInner>>,
+    #[field(
+        display_name = r##"Collection ID"##,
+        description = r##"The ID of the collection the product belongs to."##
+    )]
+    #[serde(
+        rename = "collection_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub collection_id: Option<String>,
+    #[field(
+        display_name = r##"Description"##,
+        description = r##"The product's description."##
+    )]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[field(
+        display_name = r##"Discountable"##,
+        description = r##"Whether the product is discountable."##
+    )]
+    #[serde(
+        rename = "discountable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub discountable: Option<bool>,
+    #[field(
+        display_name = r##"External ID"##,
+        description = r##"The ID of the product in an external or third-party system."##
+    )]
+    #[serde(
+        rename = "external_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_id: Option<String>,
+    #[field(
+        display_name = r##"Handle"##,
+        description = r##"The product's handle."##
+    )]
+    #[serde(rename = "handle", default, skip_serializing_if = "Option::is_none")]
+    pub handle: Option<String>,
+    #[field(
+        display_name = r##"Height"##,
+        description = r##"The product's height."##
+    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    #[field(
+        display_name = r##"Hs Code"##,
+        description = r##"The product's HS code."##
+    )]
+    #[serde(rename = "hs_code", default, skip_serializing_if = "Option::is_none")]
+    pub hs_code: Option<String>,
+    #[field(
+        display_name = r##"Images"##,
+        description = r##"The product's images."##
+    )]
+    #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
+    pub images: Option<Vec<CreateProductRequestImagesInner>>,
+    #[field(
+        display_name = r##"Is Giftcard"##,
+        description = r##"Whether the product is a gift card."##
+    )]
+    #[serde(
+        rename = "is_giftcard",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_giftcard: Option<bool>,
+    #[field(
+        display_name = r##"Length"##,
+        description = r##"The product's length."##
+    )]
+    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    #[field(
+        display_name = r##"Material"##,
+        description = r##"The product's material."##
+    )]
+    #[serde(rename = "material", default, skip_serializing_if = "Option::is_none")]
+    pub material: Option<String>,
+    #[field(
+        display_name = r##"Metadata"##,
+        description = r##"The product's metadata, used to store custom key-value pairs."##
+    )]
+    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Value>,
+    #[field(
+        display_name = r##"Mid Code"##,
+        description = r##"The product's MID code."##
+    )]
+    #[serde(rename = "mid_code", default, skip_serializing_if = "Option::is_none")]
+    pub mid_code: Option<String>,
+    #[field(
+        display_name = r##"Options"##,
+        description = r##"The product's options."##
+    )]
+    #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<Vec<CreateProductRequestOptionsInner>>,
+    #[field(
+        display_name = r##"Origin Country"##,
+        description = r##"The product's origin country."##
+    )]
+    #[serde(
+        rename = "origin_country",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub origin_country: Option<String>,
+    #[field(
+        display_name = r##"Sales Channels"##,
+        description = r##"The sales channels the product is available in."##
+    )]
+    #[serde(
+        rename = "sales_channels",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sales_channels: Option<Vec<CreateProductRequestSalesChannelsInner>>,
+    #[field(
+        display_name = r##"Shipping Profile ID"##,
+        description = r##"The ID of the product's shipping profile."##
+    )]
+    #[serde(
+        rename = "shipping_profile_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shipping_profile_id: Option<String>,
+    #[field(
+        display_name = r##"Status"##,
+        description = r##"The product's status. One of: draft, proposed, published, rejected."##
+    )]
+    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[field(
+        display_name = r##"Subtitle"##,
+        description = r##"The product's subtitle."##
+    )]
+    #[serde(rename = "subtitle", default, skip_serializing_if = "Option::is_none")]
+    pub subtitle: Option<String>,
+    #[field(display_name = r##"Tags"##, description = r##"The product's tags."##)]
+    #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<CreateProductRequestTagsInner>>,
+    #[field(
+        display_name = r##"Thumbnail"##,
+        description = r##"The URL of the product's thumbnail."##
+    )]
+    #[serde(rename = "thumbnail", default, skip_serializing_if = "Option::is_none")]
+    pub thumbnail: Option<String>,
+    #[field(display_name = r##"Title"##, description = r##"The product's title."##)]
+    #[serde(rename = "title")]
+    pub title: String,
+    #[field(
+        display_name = r##"Type ID"##,
+        description = r##"The ID of the type the product belongs to."##
+    )]
+    #[serde(rename = "type_id", default, skip_serializing_if = "Option::is_none")]
+    pub type_id: Option<String>,
+    #[field(
+        display_name = r##"Variants"##,
+        description = r##"The product's variants."##
+    )]
+    #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
+    pub variants: Option<Vec<AdminCreateProductVariant>>,
+    #[field(
+        display_name = r##"Weight"##,
+        description = r##"The product's weight."##
+    )]
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<f64>,
+    #[field(display_name = r##"Width"##, description = r##"The product's width."##)]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+}
+
+#[capability(
+    module = "medusa",
+    id = "create-product",
+    display_name = r##"Create Product"##,
+    description = r##"Create a product."##,
+    side_effects = true,
+    rate_limited = true
+)]
+pub async fn create_product(input: CreateProductInput) -> Result<AdminProductResponse, AgentError> {
+    let connection = kit::require_connection(&input._connection, "MEDUSA")?;
+    input.request()?.send(connection, "MEDUSA").await
+}
+
+impl CreateProductInput {
+    /// The request this capability sends; the connection supplies host and credentials.
+    pub fn request(&self) -> Result<kit::Request, AgentError> {
+        let path = String::from("/admin/products");
+        let request = kit::Request::new("POST", path).query_opt("fields", &self.fields);
+        request.json_body(
+            kit::Body::new()
+                .field_opt("additional_data", &self.additional_data)
+                .field_opt("categories", &self.categories)
+                .field_opt("collection_id", &self.collection_id)
+                .field_opt("description", &self.description)
+                .field_opt("discountable", &self.discountable)
+                .field_opt("external_id", &self.external_id)
+                .field_opt("handle", &self.handle)
+                .field_opt("height", &self.height)
+                .field_opt("hs_code", &self.hs_code)
+                .field_opt("images", &self.images)
+                .field_opt("is_giftcard", &self.is_giftcard)
+                .field_opt("length", &self.length)
+                .field_opt("material", &self.material)
+                .field_opt("metadata", &self.metadata)
+                .field_opt("mid_code", &self.mid_code)
+                .field_opt("options", &self.options)
+                .field_opt("origin_country", &self.origin_country)
+                .field_opt("sales_channels", &self.sales_channels)
+                .field_opt("shipping_profile_id", &self.shipping_profile_id)
+                .field_opt("status", &self.status)
+                .field_opt("subtitle", &self.subtitle)
+                .field_opt("tags", &self.tags)
+                .field_opt("thumbnail", &self.thumbnail)
+                .field("title", &self.title)
+                .field_opt("type_id", &self.type_id)
+                .field_opt("variants", &self.variants)
+                .field_opt("weight", &self.weight)
+                .field_opt("width", &self.width),
+            "MEDUSA",
+        )
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
 #[capability_input(display_name = r##"Get a Product"##)]
 pub struct GetProductInput {
     #[field(skip)]
@@ -7911,11 +4249,14 @@ impl GetProductInput {
 }
 
 #[derive(Debug, Serialize, Deserialize, CapabilityInput)]
-#[capability_input(display_name = r##"List Products"##)]
-pub struct ListProductsInput {
+#[capability_input(display_name = r##"List Variants of a Product"##)]
+pub struct ListProductVariantsInput {
     #[field(skip)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub _connection: Option<RawConnection>,
+    #[field(display_name = r##"ID"##, description = r##"The product's ID."##)]
+    #[serde(rename = "id")]
+    pub id: String,
     #[field(
         display_name = r##"Fields"##,
         description = r##"Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields."##
@@ -7942,23 +4283,45 @@ pub struct ListProductsInput {
     pub order: Option<String>,
     #[field(
         display_name = r##"Q"##,
-        description = r##"Search term to filter a product's searchable properties."##
+        description = r##"Search term to filter the variant's search attributes."##
     )]
     #[serde(rename = "q", default, skip_serializing_if = "Option::is_none")]
     pub q: Option<String>,
     #[field(
-        display_name = r##"Is Giftcard"##,
-        description = r##"Filter by whether a product is a gift card."##
+        display_name = r##"Manage Inventory"##,
+        description = r##"Filter by whether a variant's `manage_inventory` property is enabled."##
     )]
     #[serde(
-        rename = "is_giftcard",
+        rename = "manage_inventory",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub is_giftcard: Option<bool>,
+    pub manage_inventory: Option<bool>,
+    #[field(
+        display_name = r##"Allow Backorder"##,
+        description = r##"Filter by whether backorders are allowed for the variant."##
+    )]
+    #[serde(
+        rename = "allow_backorder",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_backorder: Option<bool>,
+    #[field(
+        display_name = r##"$and"##,
+        description = r##"Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters."##
+    )]
+    #[serde(rename = "$and", default, skip_serializing_if = "Option::is_none")]
+    pub dollar_and: Option<Vec<String>>,
+    #[field(
+        display_name = r##"$or"##,
+        description = r##"Join query parameters with an OR condition. Each object's content is the same type as the expected query parameters."##
+    )]
+    #[serde(rename = "$or", default, skip_serializing_if = "Option::is_none")]
+    pub dollar_or: Option<Vec<String>>,
     #[field(
         display_name = r##"With Deleted"##,
-        description = r##"Whether to include deleted products."##
+        description = r##"Whether to include deleted records in the result."##
     )]
     #[serde(
         rename = "with_deleted",
@@ -7970,31 +4333,509 @@ pub struct ListProductsInput {
 
 #[capability(
     module = "medusa",
-    id = "list-products",
-    display_name = r##"List Products"##,
-    description = r##"Retrieve a list of products. The products can be filtered by fields such as `id`. The products can also be sorted or paginated."##,
+    id = "list-product-variants",
+    display_name = r##"List Variants of a Product"##,
+    description = r##"Retrieve a list of variants in a product. The variants can be filtered by fields like FILTER FIELDS. The variants can also be paginated."##,
     rate_limited = true
 )]
-pub async fn list_products(
-    input: ListProductsInput,
-) -> Result<ListProducts200Response, AgentError> {
+pub async fn list_product_variants(
+    input: ListProductVariantsInput,
+) -> Result<ListProductVariants200Response, AgentError> {
     let connection = kit::require_connection(&input._connection, "MEDUSA")?;
     input.request()?.send(connection, "MEDUSA").await
 }
 
-impl ListProductsInput {
+impl ListProductVariantsInput {
     /// The request this capability sends; the connection supplies host and credentials.
     pub fn request(&self) -> Result<kit::Request, AgentError> {
-        let path = String::from("/admin/products");
+        let path = format!(
+            "/admin/products/{id}/variants",
+            id = kit::encode_path(&self.id)
+        );
         let request = kit::Request::new("GET", path)
             .query_opt("fields", &self.fields)
             .query_opt("offset", &self.offset)
             .query_opt("limit", &self.limit)
             .query_opt("order", &self.order)
             .query_opt("q", &self.q)
-            .query_opt("is_giftcard", &self.is_giftcard)
+            .query_opt("manage_inventory", &self.manage_inventory)
+            .query_opt("allow_backorder", &self.allow_backorder)
+            .query_each_opt("$and", &self.dollar_and)
+            .query_each_opt("$or", &self.dollar_or)
             .query_opt("with_deleted", &self.with_deleted);
         Ok(request)
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = r##"Update a Product"##)]
+pub struct UpdateProductInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+    #[field(display_name = r##"ID"##, description = r##"The product's ID."##)]
+    #[serde(rename = "id")]
+    pub id: String,
+    #[field(
+        display_name = r##"Fields"##,
+        description = r##"Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields."##
+    )]
+    #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
+    pub fields: Option<String>,
+    #[field(
+        display_name = r##"Additional Data"##,
+        description = r##"Pass additional custom data to the API route. This data is passed to the underlying workflow under the `additional_data` parameter."##
+    )]
+    #[serde(
+        rename = "additional_data",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_data: Option<Value>,
+    #[field(
+        display_name = r##"Categories"##,
+        description = r##"The product's categories."##
+    )]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub categories: Option<Vec<UpdateProductRequestCategoriesInner>>,
+    #[field(
+        display_name = r##"Collection ID"##,
+        description = r##"The ID of the product's collection."##
+    )]
+    #[serde(
+        rename = "collection_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub collection_id: Option<String>,
+    #[field(
+        display_name = r##"Description"##,
+        description = r##"The product's description."##
+    )]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub description: Option<String>,
+    #[field(
+        display_name = r##"Discountable"##,
+        description = r##"Whether discounts can be applied on the product."##
+    )]
+    #[serde(
+        rename = "discountable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub discountable: Option<bool>,
+    #[field(
+        display_name = r##"External ID"##,
+        description = r##"The ID of the product in an external or third-party system."##
+    )]
+    #[serde(
+        rename = "external_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_id: Option<String>,
+    #[field(
+        display_name = r##"Handle"##,
+        description = r##"The product's unique handle."##
+    )]
+    #[serde(rename = "handle", default, skip_serializing_if = "Option::is_none")]
+    pub handle: Option<String>,
+    #[field(
+        display_name = r##"Height"##,
+        description = r##"The product's height."##
+    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    #[field(
+        display_name = r##"Hs Code"##,
+        description = r##"The product's HS code."##
+    )]
+    #[serde(rename = "hs_code", default, skip_serializing_if = "Option::is_none")]
+    pub hs_code: Option<String>,
+    #[field(
+        display_name = r##"Images"##,
+        description = r##"The product's images."##
+    )]
+    #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
+    pub images: Option<Vec<UpdateProductRequestImagesInner>>,
+    #[field(
+        display_name = r##"Is Giftcard"##,
+        description = r##"Whether the product is a gift card."##
+    )]
+    #[serde(
+        rename = "is_giftcard",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_giftcard: Option<bool>,
+    #[field(
+        display_name = r##"Length"##,
+        description = r##"The product's length."##
+    )]
+    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    #[field(
+        display_name = r##"Material"##,
+        description = r##"The product's material."##
+    )]
+    #[serde(rename = "material", default, skip_serializing_if = "Option::is_none")]
+    pub material: Option<String>,
+    #[field(
+        display_name = r##"Metadata"##,
+        description = r##"The product's metadata, can hold custom key-value pairs."##
+    )]
+    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Value>,
+    #[field(
+        display_name = r##"Mid Code"##,
+        description = r##"The product's MID code."##
+    )]
+    #[serde(rename = "mid_code", default, skip_serializing_if = "Option::is_none")]
+    pub mid_code: Option<String>,
+    #[field(
+        display_name = r##"Options"##,
+        description = r##"The product's options."##
+    )]
+    #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<Vec<Value>>,
+    #[field(
+        display_name = r##"Origin Country"##,
+        description = r##"The product's origin country."##
+    )]
+    #[serde(
+        rename = "origin_country",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub origin_country: Option<String>,
+    #[field(
+        display_name = r##"Sales Channels"##,
+        description = r##"The sales channels that the product is available in."##
+    )]
+    #[serde(
+        rename = "sales_channels",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sales_channels: Option<Vec<UpdateProductRequestSalesChannelsInner>>,
+    #[field(
+        display_name = r##"Status"##,
+        description = r##"The product's status. One of: draft, proposed, published, rejected."##
+    )]
+    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[field(
+        display_name = r##"Subtitle"##,
+        description = r##"The product's subtitle."##
+    )]
+    #[serde(rename = "subtitle", default, skip_serializing_if = "Option::is_none")]
+    pub subtitle: Option<String>,
+    #[field(display_name = r##"Tags"##, description = r##"The product's tags."##)]
+    #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<UpdateProductRequestTagsInner>>,
+    #[field(
+        display_name = r##"Thumbnail"##,
+        description = r##"The product's thumbnail URL."##
+    )]
+    #[serde(rename = "thumbnail", default, skip_serializing_if = "Option::is_none")]
+    pub thumbnail: Option<String>,
+    #[field(display_name = r##"Title"##, description = r##"The product's title."##)]
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[field(
+        display_name = r##"Type ID"##,
+        description = r##"The ID of the product's type."##
+    )]
+    #[serde(rename = "type_id", default, skip_serializing_if = "Option::is_none")]
+    pub type_id: Option<String>,
+    #[field(
+        display_name = r##"Variants"##,
+        description = r##"The product's variants. This replaces the product's full variant list, so existing variants that aren't included are deleted. Pass a variant's `id` to update it, or omit the `id` to create a new variant."##
+    )]
+    #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
+    pub variants: Option<Vec<UpdateProductRequestVariantsInner>>,
+    #[field(
+        display_name = r##"Weight"##,
+        description = r##"The product's weight."##
+    )]
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<f64>,
+    #[field(display_name = r##"Width"##, description = r##"The product's width."##)]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+}
+
+#[capability(
+    module = "medusa",
+    id = "update-product",
+    display_name = r##"Update a Product"##,
+    description = r##"Update a product's details. If you pass `variants` in the request body, they replace the product's full variant list, and existing variants that aren't included are deleted."##,
+    side_effects = true,
+    rate_limited = true
+)]
+pub async fn update_product(input: UpdateProductInput) -> Result<AdminProductResponse, AgentError> {
+    let connection = kit::require_connection(&input._connection, "MEDUSA")?;
+    input.request()?.send(connection, "MEDUSA").await
+}
+
+impl UpdateProductInput {
+    /// The request this capability sends; the connection supplies host and credentials.
+    pub fn request(&self) -> Result<kit::Request, AgentError> {
+        let path = format!("/admin/products/{id}", id = kit::encode_path(&self.id));
+        let request = kit::Request::new("POST", path).query_opt("fields", &self.fields);
+        request.json_body(
+            kit::Body::new()
+                .field_opt("additional_data", &self.additional_data)
+                .field_opt("categories", &self.categories)
+                .field_opt("collection_id", &self.collection_id)
+                .field_opt("description", &self.description)
+                .field_opt("discountable", &self.discountable)
+                .field_opt("external_id", &self.external_id)
+                .field_opt("handle", &self.handle)
+                .field_opt("height", &self.height)
+                .field_opt("hs_code", &self.hs_code)
+                .field_opt("images", &self.images)
+                .field_opt("is_giftcard", &self.is_giftcard)
+                .field_opt("length", &self.length)
+                .field_opt("material", &self.material)
+                .field_opt("metadata", &self.metadata)
+                .field_opt("mid_code", &self.mid_code)
+                .field_opt("options", &self.options)
+                .field_opt("origin_country", &self.origin_country)
+                .field_opt("sales_channels", &self.sales_channels)
+                .field_opt("status", &self.status)
+                .field_opt("subtitle", &self.subtitle)
+                .field_opt("tags", &self.tags)
+                .field_opt("thumbnail", &self.thumbnail)
+                .field_opt("title", &self.title)
+                .field_opt("type_id", &self.type_id)
+                .field_opt("variants", &self.variants)
+                .field_opt("weight", &self.weight)
+                .field_opt("width", &self.width),
+            "MEDUSA",
+        )
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = r##"Update a Product Variant"##)]
+pub struct UpdateProductVariantInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+    #[field(display_name = r##"ID"##, description = r##"The product's ID."##)]
+    #[serde(rename = "id")]
+    pub id: String,
+    #[field(
+        display_name = r##"Variant ID"##,
+        description = r##"The product's variant id."##
+    )]
+    #[serde(rename = "variant_id")]
+    pub variant_id: String,
+    #[field(
+        display_name = r##"Fields"##,
+        description = r##"Comma-separated fields that should be included in the returned data. if a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. without prefix it will replace the entire default fields."##
+    )]
+    #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
+    pub fields: Option<String>,
+    #[field(
+        display_name = r##"Additional Data"##,
+        description = r##"Pass additional custom data to the API route. This data is passed to the underlying workflow under the `additional_data` parameter."##
+    )]
+    #[serde(
+        rename = "additional_data",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_data: Option<Value>,
+    #[field(
+        display_name = r##"Allow Backorder"##,
+        description = r##"Whether customers can order the variant even if it's not in stock."##
+    )]
+    #[serde(
+        rename = "allow_backorder",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_backorder: Option<bool>,
+    #[field(
+        display_name = r##"Barcode"##,
+        description = r##"The product variant's barcode."##
+    )]
+    #[serde(rename = "barcode", default, skip_serializing_if = "Option::is_none")]
+    pub barcode: Option<String>,
+    #[field(
+        display_name = r##"EAN"##,
+        description = r##"The product variant's EAN."##
+    )]
+    #[serde(rename = "ean", default, skip_serializing_if = "Option::is_none")]
+    pub ean: Option<String>,
+    #[field(
+        display_name = r##"Height"##,
+        description = r##"The product variant's height."##
+    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    #[field(
+        display_name = r##"Hs Code"##,
+        description = r##"The product variant's HS code."##
+    )]
+    #[serde(rename = "hs_code", default, skip_serializing_if = "Option::is_none")]
+    pub hs_code: Option<String>,
+    #[field(
+        display_name = r##"Length"##,
+        description = r##"The product variant's length."##
+    )]
+    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    #[field(
+        display_name = r##"Manage Inventory"##,
+        description = r##"Whether the Medusa application manages the variant's inventory. If disabled, the product variant is always considered in stock."##
+    )]
+    #[serde(
+        rename = "manage_inventory",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub manage_inventory: Option<bool>,
+    #[field(
+        display_name = r##"Material"##,
+        description = r##"The product variant's material."##
+    )]
+    #[serde(rename = "material", default, skip_serializing_if = "Option::is_none")]
+    pub material: Option<String>,
+    #[field(
+        display_name = r##"Metadata"##,
+        description = r##"The product variant's metadata, can hold custom key-value pairs."##
+    )]
+    #[serde(rename = "metadata", default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Value>,
+    #[field(
+        display_name = r##"Mid Code"##,
+        description = r##"The product variant's MID code."##
+    )]
+    #[serde(rename = "mid_code", default, skip_serializing_if = "Option::is_none")]
+    pub mid_code: Option<String>,
+    #[field(
+        display_name = r##"Options"##,
+        description = r##"The product variant's options."##
+    )]
+    #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<Value>,
+    #[field(
+        display_name = r##"Origin Country"##,
+        description = r##"The product variant's origin country."##
+    )]
+    #[serde(
+        rename = "origin_country",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub origin_country: Option<String>,
+    #[field(
+        display_name = r##"Prices"##,
+        description = r##"The product variant's prices."##
+    )]
+    #[serde(rename = "prices", default, skip_serializing_if = "Option::is_none")]
+    pub prices: Option<Vec<AdminCreateProductVariantPrice>>,
+    #[field(
+        display_name = r##"SKU"##,
+        description = r##"The product variant's SKU."##
+    )]
+    #[serde(rename = "sku", default, skip_serializing_if = "Option::is_none")]
+    pub sku: Option<String>,
+    #[field(
+        display_name = r##"Title"##,
+        description = r##"The product variant's title."##
+    )]
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[field(
+        display_name = r##"UPC"##,
+        description = r##"The product variant's UPC."##
+    )]
+    #[serde(rename = "upc", default, skip_serializing_if = "Option::is_none")]
+    pub upc: Option<String>,
+    #[field(
+        display_name = r##"Variant Rank"##,
+        description = r##"The product variant's rank among its siblings."##
+    )]
+    #[serde(
+        rename = "variant_rank",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub variant_rank: Option<f64>,
+    #[field(
+        display_name = r##"Weight"##,
+        description = r##"The product variant's weight."##
+    )]
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<f64>,
+    #[field(
+        display_name = r##"Width"##,
+        description = r##"The product variant's width."##
+    )]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+}
+
+#[capability(
+    module = "medusa",
+    id = "update-product-variant",
+    display_name = r##"Update a Product Variant"##,
+    description = r##"Update a variant's details."##,
+    side_effects = true,
+    rate_limited = true
+)]
+pub async fn update_product_variant(
+    input: UpdateProductVariantInput,
+) -> Result<AdminProductResponse, AgentError> {
+    let connection = kit::require_connection(&input._connection, "MEDUSA")?;
+    input.request()?.send(connection, "MEDUSA").await
+}
+
+impl UpdateProductVariantInput {
+    /// The request this capability sends; the connection supplies host and credentials.
+    pub fn request(&self) -> Result<kit::Request, AgentError> {
+        let path = format!(
+            "/admin/products/{id}/variants/{variant_id}",
+            id = kit::encode_path(&self.id),
+            variant_id = kit::encode_path(&self.variant_id)
+        );
+        let request = kit::Request::new("POST", path).query_opt("fields", &self.fields);
+        request.json_body(
+            kit::Body::new()
+                .field_opt("additional_data", &self.additional_data)
+                .field_opt("allow_backorder", &self.allow_backorder)
+                .field_opt("barcode", &self.barcode)
+                .field_opt("ean", &self.ean)
+                .field_opt("height", &self.height)
+                .field_opt("hs_code", &self.hs_code)
+                .field_opt("length", &self.length)
+                .field_opt("manage_inventory", &self.manage_inventory)
+                .field_opt("material", &self.material)
+                .field_opt("metadata", &self.metadata)
+                .field_opt("mid_code", &self.mid_code)
+                .field_opt("options", &self.options)
+                .field_opt("origin_country", &self.origin_country)
+                .field_opt("prices", &self.prices)
+                .field_opt("sku", &self.sku)
+                .field_opt("title", &self.title)
+                .field_opt("upc", &self.upc)
+                .field_opt("variant_rank", &self.variant_rank)
+                .field_opt("weight", &self.weight)
+                .field_opt("width", &self.width),
+            "MEDUSA",
+        )
     }
 }
 
@@ -8034,6 +4875,12 @@ pub struct ListStockLocationsInput {
     )]
     #[serde(rename = "q", default, skip_serializing_if = "Option::is_none")]
     pub q: Option<String>,
+    #[field(display_name = r##"$and"##)]
+    #[serde(rename = "$and", default, skip_serializing_if = "Option::is_none")]
+    pub dollar_and: Option<Vec<String>>,
+    #[field(display_name = r##"$or"##)]
+    #[serde(rename = "$or", default, skip_serializing_if = "Option::is_none")]
+    pub dollar_or: Option<Vec<String>>,
     #[field(
         display_name = r##"With Deleted"##,
         description = r##"Whether to include deleted records in the result."##
@@ -8070,6 +4917,8 @@ impl ListStockLocationsInput {
             .query_opt("limit", &self.limit)
             .query_opt("order", &self.order)
             .query_opt("q", &self.q)
+            .query_each_opt("$and", &self.dollar_and)
+            .query_each_opt("$or", &self.dollar_or)
             .query_opt("with_deleted", &self.with_deleted);
         Ok(request)
     }
@@ -8087,21 +4936,34 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
     let caps: &[&'static CapabilityMeta] = &[
         &__CAPABILITY_META_CREATE_CUSTOMER,
         &__CAPABILITY_META_GET_CUSTOMER,
-        &__CAPABILITY_META_LIST_CUSTOMERS,
         &__CAPABILITY_META_UPDATE_CUSTOMER,
-        &__CAPABILITY_META_LIST_INVENTORY_ITEMS,
+        &__CAPABILITY_META_CONVERT_DRAFT_ORDER,
+        &__CAPABILITY_META_CREATE_DRAFT_ORDER,
+        &__CAPABILITY_META_GET_DRAFT_ORDER,
         &__CAPABILITY_META_LIST_INVENTORY_LEVELS,
         &__CAPABILITY_META_UPDATE_INVENTORY_LEVEL,
         &__CAPABILITY_META_CANCEL_ORDER,
+        &__CAPABILITY_META_COMPLETE_ORDER,
         &__CAPABILITY_META_CREATE_ORDER_FULFILLMENT,
         &__CAPABILITY_META_CREATE_SHIPMENT,
         &__CAPABILITY_META_GET_ORDER,
-        &__CAPABILITY_META_LIST_ORDERS,
+        &__CAPABILITY_META_MARK_DELIVERED,
+        &__CAPABILITY_META_UPDATE_ORDER,
         &__CAPABILITY_META_CAPTURE_PAYMENT,
+        &__CAPABILITY_META_GET_PAYMENT,
         &__CAPABILITY_META_REFUND_PAYMENT,
+        &__CAPABILITY_META_CREATE_PRODUCT,
         &__CAPABILITY_META_GET_PRODUCT,
-        &__CAPABILITY_META_LIST_PRODUCTS,
+        &__CAPABILITY_META_LIST_PRODUCT_VARIANTS,
+        &__CAPABILITY_META_UPDATE_PRODUCT,
+        &__CAPABILITY_META_UPDATE_PRODUCT_VARIANT,
         &__CAPABILITY_META_LIST_STOCK_LOCATIONS,
+        &crate::custom::__CAPABILITY_META_LIST_ORDERS,
+        &crate::custom::__CAPABILITY_META_LIST_DRAFT_ORDERS,
+        &crate::custom::__CAPABILITY_META_LIST_PRODUCTS,
+        &crate::custom::__CAPABILITY_META_LIST_CUSTOMERS,
+        &crate::custom::__CAPABILITY_META_LIST_INVENTORY_ITEMS,
+        &crate::custom::__CAPABILITY_META_LIST_PAYMENTS,
     ];
 
     let input_types: HashMap<&'static str, &'static InputTypeMeta> = [
@@ -8114,16 +4976,20 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
             &__INPUT_META_GetCustomerInput as &InputTypeMeta,
         ),
         (
-            "ListCustomersInput",
-            &__INPUT_META_ListCustomersInput as &InputTypeMeta,
-        ),
-        (
             "UpdateCustomerInput",
             &__INPUT_META_UpdateCustomerInput as &InputTypeMeta,
         ),
         (
-            "ListInventoryItemsInput",
-            &__INPUT_META_ListInventoryItemsInput as &InputTypeMeta,
+            "ConvertDraftOrderInput",
+            &__INPUT_META_ConvertDraftOrderInput as &InputTypeMeta,
+        ),
+        (
+            "CreateDraftOrderInput",
+            &__INPUT_META_CreateDraftOrderInput as &InputTypeMeta,
+        ),
+        (
+            "GetDraftOrderInput",
+            &__INPUT_META_GetDraftOrderInput as &InputTypeMeta,
         ),
         (
             "ListInventoryLevelsInput",
@@ -8138,6 +5004,10 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
             &__INPUT_META_CancelOrderInput as &InputTypeMeta,
         ),
         (
+            "CompleteOrderInput",
+            &__INPUT_META_CompleteOrderInput as &InputTypeMeta,
+        ),
+        (
             "CreateOrderFulfillmentInput",
             &__INPUT_META_CreateOrderFulfillmentInput as &InputTypeMeta,
         ),
@@ -8150,28 +5020,72 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
             &__INPUT_META_GetOrderInput as &InputTypeMeta,
         ),
         (
-            "ListOrdersInput",
-            &__INPUT_META_ListOrdersInput as &InputTypeMeta,
+            "MarkDeliveredInput",
+            &__INPUT_META_MarkDeliveredInput as &InputTypeMeta,
+        ),
+        (
+            "UpdateOrderInput",
+            &__INPUT_META_UpdateOrderInput as &InputTypeMeta,
         ),
         (
             "CapturePaymentInput",
             &__INPUT_META_CapturePaymentInput as &InputTypeMeta,
         ),
         (
+            "GetPaymentInput",
+            &__INPUT_META_GetPaymentInput as &InputTypeMeta,
+        ),
+        (
             "RefundPaymentInput",
             &__INPUT_META_RefundPaymentInput as &InputTypeMeta,
+        ),
+        (
+            "CreateProductInput",
+            &__INPUT_META_CreateProductInput as &InputTypeMeta,
         ),
         (
             "GetProductInput",
             &__INPUT_META_GetProductInput as &InputTypeMeta,
         ),
         (
-            "ListProductsInput",
-            &__INPUT_META_ListProductsInput as &InputTypeMeta,
+            "ListProductVariantsInput",
+            &__INPUT_META_ListProductVariantsInput as &InputTypeMeta,
+        ),
+        (
+            "UpdateProductInput",
+            &__INPUT_META_UpdateProductInput as &InputTypeMeta,
+        ),
+        (
+            "UpdateProductVariantInput",
+            &__INPUT_META_UpdateProductVariantInput as &InputTypeMeta,
         ),
         (
             "ListStockLocationsInput",
             &__INPUT_META_ListStockLocationsInput as &InputTypeMeta,
+        ),
+        (
+            "ListOrdersFilteredInput",
+            &crate::custom::__INPUT_META_ListOrdersFilteredInput as &InputTypeMeta,
+        ),
+        (
+            "ListDraftOrdersFilteredInput",
+            &crate::custom::__INPUT_META_ListDraftOrdersFilteredInput as &InputTypeMeta,
+        ),
+        (
+            "ListProductsFilteredInput",
+            &crate::custom::__INPUT_META_ListProductsFilteredInput as &InputTypeMeta,
+        ),
+        (
+            "ListCustomersFilteredInput",
+            &crate::custom::__INPUT_META_ListCustomersFilteredInput as &InputTypeMeta,
+        ),
+        (
+            "ListInventoryItemsFilteredInput",
+            &crate::custom::__INPUT_META_ListInventoryItemsFilteredInput as &InputTypeMeta,
+        ),
+        (
+            "ListPaymentsFilteredInput",
+            &crate::custom::__INPUT_META_ListPaymentsFilteredInput as &InputTypeMeta,
         ),
     ]
     .into_iter()
@@ -8183,236 +5097,109 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
             &__OUTPUT_META_AdminCapturePayment as &OutputTypeMeta,
         ),
         (
-            "AdminCollection",
-            &__OUTPUT_META_AdminCollection as &OutputTypeMeta,
+            "AdminCreateProductOption",
+            &__OUTPUT_META_AdminCreateProductOption as &OutputTypeMeta,
         ),
         (
-            "AdminCustomer",
-            &__OUTPUT_META_AdminCustomer as &OutputTypeMeta,
+            "AdminCreateProductVariant",
+            &__OUTPUT_META_AdminCreateProductVariant as &OutputTypeMeta,
         ),
         (
-            "AdminCustomerAddress",
-            &__OUTPUT_META_AdminCustomerAddress as &OutputTypeMeta,
+            "AdminCreateProductVariantInventoryKit",
+            &__OUTPUT_META_AdminCreateProductVariantInventoryKit as &OutputTypeMeta,
         ),
         (
-            "AdminCustomerGroup",
-            &__OUTPUT_META_AdminCustomerGroup as &OutputTypeMeta,
+            "AdminCreateProductVariantPrice",
+            &__OUTPUT_META_AdminCreateProductVariantPrice as &OutputTypeMeta,
         ),
         (
             "AdminCustomerResponse",
             &__OUTPUT_META_AdminCustomerResponse as &OutputTypeMeta,
         ),
         (
+            "AdminDraftOrderParams",
+            &__OUTPUT_META_AdminDraftOrderParams as &OutputTypeMeta,
+        ),
+        (
+            "AdminDraftOrderResponse",
+            &__OUTPUT_META_AdminDraftOrderResponse as &OutputTypeMeta,
+        ),
+        (
             "AdminFulfillmentDeliveryAddress",
             &__OUTPUT_META_AdminFulfillmentDeliveryAddress as &OutputTypeMeta,
-        ),
-        (
-            "AdminFulfillmentProvider",
-            &__OUTPUT_META_AdminFulfillmentProvider as &OutputTypeMeta,
-        ),
-        (
-            "AdminInventoryItem",
-            &__OUTPUT_META_AdminInventoryItem as &OutputTypeMeta,
         ),
         (
             "AdminInventoryItemResponse",
             &__OUTPUT_META_AdminInventoryItemResponse as &OutputTypeMeta,
         ),
         (
-            "AdminInventoryLevel",
-            &__OUTPUT_META_AdminInventoryLevel as &OutputTypeMeta,
-        ),
-        ("AdminOrder", &__OUTPUT_META_AdminOrder as &OutputTypeMeta),
-        (
-            "AdminOrderAddress",
-            &__OUTPUT_META_AdminOrderAddress as &OutputTypeMeta,
-        ),
-        (
-            "AdminOrderFulfillment",
-            &__OUTPUT_META_AdminOrderFulfillment as &OutputTypeMeta,
-        ),
-        (
-            "AdminOrderLineItem",
-            &__OUTPUT_META_AdminOrderLineItem as &OutputTypeMeta,
+            "AdminMarkOrderFulfillmentAsDelivered",
+            &__OUTPUT_META_AdminMarkOrderFulfillmentAsDelivered as &OutputTypeMeta,
         ),
         (
             "AdminOrderResponse",
             &__OUTPUT_META_AdminOrderResponse as &OutputTypeMeta,
         ),
         (
-            "AdminOrderShippingMethod",
-            &__OUTPUT_META_AdminOrderShippingMethod as &OutputTypeMeta,
-        ),
-        (
-            "AdminPayment",
-            &__OUTPUT_META_AdminPayment as &OutputTypeMeta,
-        ),
-        (
-            "AdminPaymentCollection",
-            &__OUTPUT_META_AdminPaymentCollection as &OutputTypeMeta,
-        ),
-        (
-            "AdminPaymentProvider",
-            &__OUTPUT_META_AdminPaymentProvider as &OutputTypeMeta,
-        ),
-        (
             "AdminPaymentResponse",
             &__OUTPUT_META_AdminPaymentResponse as &OutputTypeMeta,
-        ),
-        (
-            "AdminPaymentSession",
-            &__OUTPUT_META_AdminPaymentSession as &OutputTypeMeta,
-        ),
-        ("AdminPrice", &__OUTPUT_META_AdminPrice as &OutputTypeMeta),
-        (
-            "AdminProduct",
-            &__OUTPUT_META_AdminProduct as &OutputTypeMeta,
-        ),
-        (
-            "AdminProductCategory",
-            &__OUTPUT_META_AdminProductCategory as &OutputTypeMeta,
-        ),
-        (
-            "AdminProductImage",
-            &__OUTPUT_META_AdminProductImage as &OutputTypeMeta,
-        ),
-        (
-            "AdminProductOption",
-            &__OUTPUT_META_AdminProductOption as &OutputTypeMeta,
-        ),
-        (
-            "AdminProductOptionValue",
-            &__OUTPUT_META_AdminProductOptionValue as &OutputTypeMeta,
         ),
         (
             "AdminProductResponse",
             &__OUTPUT_META_AdminProductResponse as &OutputTypeMeta,
         ),
         (
-            "AdminProductTag",
-            &__OUTPUT_META_AdminProductTag as &OutputTypeMeta,
-        ),
-        (
-            "AdminProductType",
-            &__OUTPUT_META_AdminProductType as &OutputTypeMeta,
-        ),
-        (
             "AdminProductVariant",
             &__OUTPUT_META_AdminProductVariant as &OutputTypeMeta,
         ),
         (
-            "AdminProductVariantInventoryItemLink",
-            &__OUTPUT_META_AdminProductVariantInventoryItemLink as &OutputTypeMeta,
-        ),
-        ("AdminRefund", &__OUTPUT_META_AdminRefund as &OutputTypeMeta),
-        (
             "AdminRefundPayment",
             &__OUTPUT_META_AdminRefundPayment as &OutputTypeMeta,
-        ),
-        ("AdminRegion", &__OUTPUT_META_AdminRegion as &OutputTypeMeta),
-        (
-            "AdminRegionCountry",
-            &__OUTPUT_META_AdminRegionCountry as &OutputTypeMeta,
-        ),
-        (
-            "AdminSalesChannel",
-            &__OUTPUT_META_AdminSalesChannel as &OutputTypeMeta,
-        ),
-        (
-            "AdminShippingProfile",
-            &__OUTPUT_META_AdminShippingProfile as &OutputTypeMeta,
-        ),
-        (
-            "AdminStockLocation",
-            &__OUTPUT_META_AdminStockLocation as &OutputTypeMeta,
-        ),
-        (
-            "AdminStockLocationAddress",
-            &__OUTPUT_META_AdminStockLocationAddress as &OutputTypeMeta,
         ),
         (
             "AdminStockLocationListResponse",
             &__OUTPUT_META_AdminStockLocationListResponse as &OutputTypeMeta,
         ),
         (
-            "AdminTranslation",
-            &__OUTPUT_META_AdminTranslation as &OutputTypeMeta,
-        ),
-        (
             "AdminUpdateInventoryLevel",
             &__OUTPUT_META_AdminUpdateInventoryLevel as &OutputTypeMeta,
         ),
         (
-            "BaseCalculatedPriceSet",
-            &__OUTPUT_META_BaseCalculatedPriceSet as &OutputTypeMeta,
-        ),
-        ("BaseCapture", &__OUTPUT_META_BaseCapture as &OutputTypeMeta),
-        (
-            "BaseCollection",
-            &__OUTPUT_META_BaseCollection as &OutputTypeMeta,
+            "AdminUpdateOrder",
+            &__OUTPUT_META_AdminUpdateOrder as &OutputTypeMeta,
         ),
         (
-            "BaseOrderLineItemAdjustment",
-            &__OUTPUT_META_BaseOrderLineItemAdjustment as &OutputTypeMeta,
+            "AdminUpdateProductVariant",
+            &__OUTPUT_META_AdminUpdateProductVariant as &OutputTypeMeta,
         ),
         (
-            "BaseOrderLineItemTaxLine",
-            &__OUTPUT_META_BaseOrderLineItemTaxLine as &OutputTypeMeta,
-        ),
-        (
-            "BaseOrderShippingDetail",
-            &__OUTPUT_META_BaseOrderShippingDetail as &OutputTypeMeta,
-        ),
-        (
-            "BaseOrderShippingMethodAdjustment",
-            &__OUTPUT_META_BaseOrderShippingMethodAdjustment as &OutputTypeMeta,
-        ),
-        (
-            "BaseOrderShippingMethodTaxLine",
-            &__OUTPUT_META_BaseOrderShippingMethodTaxLine as &OutputTypeMeta,
-        ),
-        (
-            "BaseOrderSummary",
-            &__OUTPUT_META_BaseOrderSummary as &OutputTypeMeta,
-        ),
-        (
-            "BaseOrderTransaction",
-            &__OUTPUT_META_BaseOrderTransaction as &OutputTypeMeta,
-        ),
-        ("BasePayment", &__OUTPUT_META_BasePayment as &OutputTypeMeta),
-        ("BaseProduct", &__OUTPUT_META_BaseProduct as &OutputTypeMeta),
-        (
-            "BaseProductCategory",
-            &__OUTPUT_META_BaseProductCategory as &OutputTypeMeta,
-        ),
-        (
-            "BaseProductImage",
-            &__OUTPUT_META_BaseProductImage as &OutputTypeMeta,
-        ),
-        (
-            "BaseProductOption",
-            &__OUTPUT_META_BaseProductOption as &OutputTypeMeta,
-        ),
-        (
-            "BaseProductOptionValue",
-            &__OUTPUT_META_BaseProductOptionValue as &OutputTypeMeta,
-        ),
-        (
-            "BaseProductTag",
-            &__OUTPUT_META_BaseProductTag as &OutputTypeMeta,
-        ),
-        (
-            "BaseProductType",
-            &__OUTPUT_META_BaseProductType as &OutputTypeMeta,
-        ),
-        ("BaseRefund", &__OUTPUT_META_BaseRefund as &OutputTypeMeta),
-        (
-            "BaseRefundReason",
-            &__OUTPUT_META_BaseRefundReason as &OutputTypeMeta,
+            "CompleteOrderRequest",
+            &__OUTPUT_META_CompleteOrderRequest as &OutputTypeMeta,
         ),
         (
             "CreateCustomerRequest",
             &__OUTPUT_META_CreateCustomerRequest as &OutputTypeMeta,
+        ),
+        (
+            "CreateDraftOrderRequest",
+            &__OUTPUT_META_CreateDraftOrderRequest as &OutputTypeMeta,
+        ),
+        (
+            "CreateDraftOrderRequestItemsInner",
+            &__OUTPUT_META_CreateDraftOrderRequestItemsInner as &OutputTypeMeta,
+        ),
+        (
+            "CreateDraftOrderRequestItemsInnerUnitPriceOneOf",
+            &__OUTPUT_META_CreateDraftOrderRequestItemsInnerUnitPriceOneOf as &OutputTypeMeta,
+        ),
+        (
+            "CreateDraftOrderRequestShippingMethodsInner",
+            &__OUTPUT_META_CreateDraftOrderRequestShippingMethodsInner as &OutputTypeMeta,
+        ),
+        (
+            "CreateDraftOrderRequestShippingMethodsInnerAmountOneOf",
+            &__OUTPUT_META_CreateDraftOrderRequestShippingMethodsInnerAmountOneOf
+                as &OutputTypeMeta,
         ),
         (
             "CreateOrderFulfillmentRequest",
@@ -8421,6 +5208,30 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         (
             "CreateOrderFulfillmentRequestItemsInner",
             &__OUTPUT_META_CreateOrderFulfillmentRequestItemsInner as &OutputTypeMeta,
+        ),
+        (
+            "CreateProductRequest",
+            &__OUTPUT_META_CreateProductRequest as &OutputTypeMeta,
+        ),
+        (
+            "CreateProductRequestCategoriesInner",
+            &__OUTPUT_META_CreateProductRequestCategoriesInner as &OutputTypeMeta,
+        ),
+        (
+            "CreateProductRequestImagesInner",
+            &__OUTPUT_META_CreateProductRequestImagesInner as &OutputTypeMeta,
+        ),
+        (
+            "CreateProductRequestOptionsInnerOneOf",
+            &__OUTPUT_META_CreateProductRequestOptionsInnerOneOf as &OutputTypeMeta,
+        ),
+        (
+            "CreateProductRequestSalesChannelsInner",
+            &__OUTPUT_META_CreateProductRequestSalesChannelsInner as &OutputTypeMeta,
+        ),
+        (
+            "CreateProductRequestTagsInner",
+            &__OUTPUT_META_CreateProductRequestTagsInner as &OutputTypeMeta,
         ),
         (
             "CreateShipmentRequest",
@@ -8440,32 +5251,48 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
             &__OUTPUT_META_InventoryLevel as &OutputTypeMeta,
         ),
         (
-            "ListCustomers200Response",
-            &__OUTPUT_META_ListCustomers200Response as &OutputTypeMeta,
-        ),
-        (
-            "ListInventoryItems200Response",
-            &__OUTPUT_META_ListInventoryItems200Response as &OutputTypeMeta,
-        ),
-        (
             "ListInventoryLevels200Response",
             &__OUTPUT_META_ListInventoryLevels200Response as &OutputTypeMeta,
         ),
         (
-            "ListOrders200Response",
-            &__OUTPUT_META_ListOrders200Response as &OutputTypeMeta,
+            "ListProductVariants200Response",
+            &__OUTPUT_META_ListProductVariants200Response as &OutputTypeMeta,
         ),
         (
-            "ListProducts200Response",
-            &__OUTPUT_META_ListProducts200Response as &OutputTypeMeta,
-        ),
-        (
-            "OrderCreditLine",
-            &__OUTPUT_META_OrderCreditLine as &OutputTypeMeta,
+            "OrderAddress",
+            &__OUTPUT_META_OrderAddress as &OutputTypeMeta,
         ),
         (
             "UpdateCustomerRequest",
             &__OUTPUT_META_UpdateCustomerRequest as &OutputTypeMeta,
+        ),
+        (
+            "UpdateProductRequest",
+            &__OUTPUT_META_UpdateProductRequest as &OutputTypeMeta,
+        ),
+        (
+            "UpdateProductRequestCategoriesInner",
+            &__OUTPUT_META_UpdateProductRequestCategoriesInner as &OutputTypeMeta,
+        ),
+        (
+            "UpdateProductRequestImagesInner",
+            &__OUTPUT_META_UpdateProductRequestImagesInner as &OutputTypeMeta,
+        ),
+        (
+            "UpdateProductRequestSalesChannelsInner",
+            &__OUTPUT_META_UpdateProductRequestSalesChannelsInner as &OutputTypeMeta,
+        ),
+        (
+            "UpdateProductRequestTagsInner",
+            &__OUTPUT_META_UpdateProductRequestTagsInner as &OutputTypeMeta,
+        ),
+        (
+            "UpdateProductVariantRequest",
+            &__OUTPUT_META_UpdateProductVariantRequest as &OutputTypeMeta,
+        ),
+        (
+            "MedusaPage",
+            &crate::custom::__OUTPUT_META_MedusaPage as &OutputTypeMeta,
         ),
     ]
     .into_iter()
@@ -8486,7 +5313,7 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
     AgentInfo {
         id: "medusa".into(),
         name: r##"Medusa"##.into(),
-        description: r##"Medusa commerce through the Admin API — orders (fulfil, ship, cancel), products, inventory levels, customers and payments (capture, refund)."##.into(),
+        description: r##"Medusa commerce through the Admin API — orders (fulfil, ship, deliver, complete, cancel, edit), draft orders, products and variants, inventory levels, customers and payments (capture, refund); lists filtered as the API filters them."##.into(),
         has_side_effects: true,
         supports_connections: true,
         integration_ids: vec!["medusa_secret_key".to_string()],
@@ -8499,20 +5326,33 @@ runtara_agent_macro::agent_component!(
     capabilities = [
         create_customer,
         get_customer,
-        list_customers,
         update_customer,
-        list_inventory_items,
+        convert_draft_order,
+        create_draft_order,
+        get_draft_order,
         list_inventory_levels,
         update_inventory_level,
         cancel_order,
+        complete_order,
         create_order_fulfillment,
         create_shipment,
         get_order,
-        list_orders,
+        mark_delivered,
+        update_order,
         capture_payment,
+        get_payment,
         refund_payment,
+        create_product,
         get_product,
-        list_products,
+        list_product_variants,
+        update_product,
+        update_product_variant,
         list_stock_locations,
+        crate::custom::list_orders,
+        crate::custom::list_draft_orders,
+        crate::custom::list_products,
+        crate::custom::list_customers,
+        crate::custom::list_inventory_items,
+        crate::custom::list_payments,
     ],
 );

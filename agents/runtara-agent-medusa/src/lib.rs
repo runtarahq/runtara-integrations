@@ -9,7 +9,9 @@
 //! Vendor quirks the spec cannot express go into their own hand-written module.
 #![allow(clippy::result_large_err)]
 
+pub mod custom;
 pub mod kit;
 
 mod generated;
+pub use custom::*;
 pub use generated::*;
