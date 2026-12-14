@@ -83,6 +83,7 @@ fn stripes_agent_reaches_a_stand_in_with_the_key_seal_attached() {
             seal_key: [7; 32],
             components,
             stand_ins: BTreeMap::from([("stripe_api_key".to_owned(), base)]),
+            local: Vec::new(),
         })
         .await
         .unwrap();

@@ -25,6 +25,10 @@ struct Cli {
     /// A stand-in for a connection type's API, `type=url` (repeatable).
     #[arg(long = "stand-in")]
     stand_ins: Vec<String>,
+    /// A service on this machine a connection may reach over plain HTTP,
+    /// by base URL (a mock provider; repeatable).
+    #[arg(long = "local")]
+    local: Vec<String>,
     #[command(subcommand)]
     command: Command,
 }
@@ -45,6 +49,30 @@ enum Command {
         #[arg(long = "secret")]
         secrets: Vec<String>,
     },
+    /// Connects a type that takes OAuth: saves the connection with your
+    /// app's client, sends the browser to the provider, takes the callback
+    /// on localhost, and stores the tokens sealed. Prints its id.
+    Authorize {
+        /// The connection type (`xero_oauth`).
+        integration_id: String,
+        #[arg(long, default_value = "dev")]
+        title: String,
+        /// A field that is no secret, `name=value` (repeatable):
+        /// `client_id`, and the type's others (`environment`, `ru_name`).
+        #[arg(long = "param")]
+        params: Vec<String>,
+        /// A secret field, read from an environment variable:
+        /// `client_secret=ENV_VAR`. Never on the command line.
+        #[arg(long = "secret")]
+        secrets: Vec<String>,
+        /// The port of the callback, `http://localhost:<port>/callback`:
+        /// register that redirect URI with your app.
+        #[arg(long, default_value_t = 8765)]
+        port: u16,
+        /// Print the URL only; do not open a browser.
+        #[arg(long)]
+        no_browser: bool,
+    },
     /// Lists the connections saved.
     Connections,
     /// Runs an agent's capability on the runner, against the vendor.
@@ -60,6 +88,30 @@ enum Command {
     },
     /// Forgets every connection: removes the database and the seal key.
     Reset,
+}
+
+/// Parameters as entered: fields that are no secret, and secrets read from
+/// the environment variables `secrets` name.
+fn entered(params: &[String], secrets: &[String]) -> Result<serde_json::Value> {
+    let mut parameters = runtara_dev::parameters(params.iter().map(String::as_str))?;
+    for secret in secrets {
+        let (field, variable) = secret
+            .split_once('=')
+            .with_context(|| format!("`{secret}` is not name=ENV_VAR"))?;
+        let value = std::env::var(variable).with_context(|| format!("{variable} is not set"))?;
+        parameters[field] = serde_json::Value::String(value);
+    }
+    Ok(parameters)
+}
+
+/// Opens `url` in the browser, if this machine has a way to.
+fn open(url: &str) {
+    let opener = if cfg!(target_os = "macos") {
+        "open"
+    } else {
+        "xdg-open"
+    };
+    let _ = std::process::Command::new(opener).arg(url).spawn();
 }
 
 fn state_dir() -> PathBuf {
@@ -102,6 +154,7 @@ async fn run_cli(cli: Cli) -> Result<()> {
         seal_key: runtara_dev::seal_key(&state_dir().join("seal.key"))?,
         components,
         stand_ins: runtara_dev::stand_ins(cli.stand_ins.iter().map(String::as_str))?,
+        local: cli.local.clone(),
     })
     .await?;
     match cli.command {
@@ -111,17 +164,42 @@ async fn run_cli(cli: Cli) -> Result<()> {
             params,
             secrets,
         } => {
-            let mut parameters = runtara_dev::parameters(params.iter().map(String::as_str))?;
-            for secret in &secrets {
-                let (field, variable) = secret
-                    .split_once('=')
-                    .with_context(|| format!("`{secret}` is not name=ENV_VAR"))?;
-                let value =
-                    std::env::var(variable).with_context(|| format!("{variable} is not set"))?;
-                parameters[field] = serde_json::Value::String(value);
-            }
+            let parameters = entered(&params, &secrets)?;
             let id = harness.connect(&integration_id, &title, parameters).await?;
             println!("{id}");
+        }
+        Command::Authorize {
+            integration_id,
+            title,
+            params,
+            secrets,
+            port,
+            no_browser,
+        } => {
+            let parameters = entered(&params, &secrets)?;
+            // Listening before the browser is sent, so the callback finds it.
+            let listener = tokio::net::TcpListener::bind(("127.0.0.1", port))
+                .await
+                .with_context(|| format!("the callback's port {port}"))?;
+            let redirect_uri = runtara_dev::callback::redirect_uri(port);
+            let authorization = harness
+                .begin_authorization(&integration_id, &title, parameters, &redirect_uri)
+                .await?;
+            eprintln!("Redirect URI (register it with your app): {redirect_uri}");
+            eprintln!("Authorize in the browser:\n{}", authorization.url);
+            if !no_browser {
+                open(&authorization.url);
+            }
+            let callback =
+                runtara_dev::callback::receive(listener, std::time::Duration::from_secs(600))
+                    .await?;
+            let account = harness
+                .finish_authorization(&authorization, &callback)
+                .await?;
+            if let Some(account) = account {
+                eprintln!("Authorized for {account}");
+            }
+            println!("{}", authorization.connection_id);
         }
         Command::Connections => {
             for (id, title, integration_id) in harness.connections().await? {
