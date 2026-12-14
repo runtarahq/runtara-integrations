@@ -19,7 +19,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use runtara_dev::postgres::Postgres;
-use runtara_dev::{Harness, Options};
+use runtara_dev::{Harness, Options, Tested};
 use serde_json::{Value, json};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
@@ -156,6 +156,8 @@ async fn mock(extra: &'static str) -> Mock {
                         "tenantType": "ORGANISATION",
                         "authEventId": "event-1",
                     }]))
+                } else if target.starts_with("/crm/v3/objects/contacts") {
+                    json_answer(json!({"results": []}))
                 } else if target.starts_with("/crm/v8/org") {
                     json_answer(json!({"org": [{
                         "id": "111",
@@ -252,6 +254,15 @@ fn cases() -> Vec<Case> {
             stored: &[("org_id", "111"), ("org_name", "Demo Company")],
         },
         Case {
+            integration_id: "hubspot_oauth",
+            parameters: json!({"client_id": "hubspot-client", "client_secret": CLIENT_SECRET}),
+            extra: "",
+            basic: false,
+            pkce: false,
+            account: None,
+            stored: &[],
+        },
+        Case {
             integration_id: "dropbox_oauth",
             parameters: json!({"client_id": "dropbox-client", "client_secret": CLIENT_SECRET}),
             extra: "",
@@ -318,6 +329,7 @@ fn each_oauth_type_is_authorized_against_a_mock_of_its_provider() {
         .await
         .unwrap();
 
+        let mut connections = HashMap::new();
         for (case, mock) in cases.iter().zip(&mocks) {
             let id = case.integration_id;
             let callback = TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -396,6 +408,35 @@ fn each_oauth_type_is_authorized_against_a_mock_of_its_provider() {
             for (field, value) in case.stored {
                 assert_eq!(stored[*field], *value, "{id}: {field}");
             }
+            connections.insert(id, authorization.connection_id.clone());
         }
+
+        // The HubSpot agent works with an OAuth connection: its request to
+        // HubSpot's API carries the access token seal attaches.
+        let listed = harness
+            .call(
+                "hubspot",
+                "list-contacts",
+                json!({}),
+                Some(&connections["hubspot_oauth"]),
+            )
+            .await;
+        assert!(matches!(listed, Tested::Returned(_)), "{listed:?}");
+        let hubspot = &mocks[cases
+            .iter()
+            .position(|case| case.integration_id == "hubspot_oauth")
+            .unwrap()];
+        let requests = hubspot.requests.lock().unwrap();
+        let api = requests
+            .iter()
+            .find(|r| r.head.starts_with("GET /crm/v3/objects/contacts"))
+            .expect("the contacts request");
+        assert!(
+            api.head
+                .to_ascii_lowercase()
+                .contains("authorization: bearer access-token-canary"),
+            "{}",
+            api.head
+        );
     });
 }

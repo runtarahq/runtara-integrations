@@ -62,7 +62,7 @@ as JSON).
 ### OAuth
 
 A type that takes OAuth (`xero_oauth`, `quickbooks_online`,
-`zoho_crm_oauth`, `dropbox_oauth`, `ebay_oauth`, or the generic
+`zoho_crm_oauth`, `hubspot_oauth`, `dropbox_oauth`, `ebay_oauth`, or the generic
 `http_oauth2_authorization_code`) is connected with `authorize`, with an app
 of your own at the provider:
 
@@ -98,7 +98,7 @@ agent against a stand-in for Stripe's API and checks the key seal attached;
 `tests/oauth.rs` authorizes a connection against a mock OAuth provider (the
 browser's redirect followed to the callback, the code exchanged through
 seal) and calls its API with the access token seal attaches;
-`tests/vendors.rs` authorizes each OAuth type here (Xero, QuickBooks,
+`tests/vendors.rs` authorizes each OAuth type here (Xero, QuickBooks, HubSpot,
 Zoho CRM, Dropbox, eBay) against a mock of its provider, a stand-in for all
 its hosts, the type's hooks included:
 

@@ -3176,6 +3176,7 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         integration_ids: vec![
             "hubspot_private_app".to_string(),
             "hubspot_access_token".to_string(),
+            "hubspot_oauth".to_string(),
         ],
         capabilities,
     }
