@@ -17,6 +17,10 @@ use runtara_dsl::agent_meta::AgentInfo;
 fn agents() -> Vec<(&'static str, AgentInfo)> {
     vec![
         ("asana", runtara_agent_asana::agent_info()),
+        (
+            "azure-blob-storage",
+            runtara_agent_azure_blob_storage::agent_info(),
+        ),
         ("bedrock", runtara_agent_bedrock::agent_info()),
         ("bigcommerce", runtara_agent_bigcommerce::agent_info()),
         ("braintree", runtara_agent_braintree::agent_info()),
