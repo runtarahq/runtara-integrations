@@ -451,18 +451,20 @@ fn each_oauth_type_is_authorized_against_a_mock_of_its_provider() {
             .iter()
             .position(|case| case.integration_id == "hubspot_oauth")
             .unwrap()];
-        let requests = hubspot.requests.lock().unwrap();
-        let api = requests
-            .iter()
-            .find(|r| r.head.starts_with("GET /crm/v3/objects/contacts"))
-            .expect("the contacts request");
-        assert!(
-            api.head
-                .to_ascii_lowercase()
-                .contains("authorization: bearer access-token-canary"),
-            "{}",
-            api.head
-        );
+        {
+            let requests = hubspot.requests.lock().unwrap();
+            let api = requests
+                .iter()
+                .find(|r| r.head.starts_with("GET /crm/v3/objects/contacts"))
+                .expect("the contacts request");
+            assert!(
+                api.head
+                    .to_ascii_lowercase()
+                    .contains("authorization: bearer access-token-canary"),
+                "{}",
+                api.head
+            );
+        }
 
         // The Gmail agent sends through an OAuth connection: the message goes
         // to Gmail's API as `raw`, with the access token seal attaches.
