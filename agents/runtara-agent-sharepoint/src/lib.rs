@@ -1699,6 +1699,287 @@ pub async fn sharepoint_search_global(
 }
 
 // ============================================================================
+// download-file-to-blob & upload-file-from-blob (host-streamed BlobRef)
+// ============================================================================
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = "Download File to Blob Input")]
+pub struct DownloadFileToBlobInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+
+    #[field(display_name = "Drive ID")]
+    pub drive_id: String,
+
+    #[field(display_name = "Item ID", description = "SharePoint driveItem ID")]
+    pub item_id: String,
+
+    #[field(
+        display_name = "Filename",
+        description = "Optional filename override (defaults to SharePoint item name)"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filename: Option<String>,
+
+    #[field(
+        display_name = "Maximum Bytes",
+        description = "Optional maximum download size in bytes"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_bytes: Option<u64>,
+
+    #[field(
+        display_name = "Idempotency Key",
+        description = "Optional idempotency key for retry deduplication"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idempotency_key: Option<String>,
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "Download File to Blob Output")]
+pub struct DownloadFileToBlobOutput {
+    #[field(
+        display_name = "Blob",
+        description = "Canonical opaque BlobRef JSON object ({ \"$runtaraBlob\", \"filename\", \"contentType\", \"sizeBytes\", \"sha256\" })"
+    )]
+    pub blob: Value,
+
+    #[field(
+        display_name = "Item",
+        description = "Parsed SharePoint driveItem metadata when available"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub item: Option<Value>,
+}
+
+#[capability(
+    id = "download-file-to-blob",
+    module = "sharepoint",
+    display_name = "Download File to BlobRef",
+    description = "Stream a SharePoint file directly into Runtara BlobStore on the host without loading file bytes into WASM memory, returning an opaque BlobRef.",
+    side_effects = false,
+    idempotent = true
+)]
+pub async fn sharepoint_download_file_to_blob(
+    input: DownloadFileToBlobInput,
+) -> Result<DownloadFileToBlobOutput, AgentError> {
+    let conn = require_connection(input._connection.as_ref())?;
+    let meta_path = item_path(&input.drive_id, &input.item_id);
+    let meta = graph_get(conn, &meta_path, HashMap::new()).await.ok();
+    let parsed_meta = meta.as_ref().map(parse_drive_item);
+
+    let filename = input
+        .filename
+        .or_else(|| parsed_meta.as_ref().and_then(name_from_item));
+    let content_type = parsed_meta.as_ref().and_then(mime_type_from_item);
+
+    // Prefer Microsoft Graph's pre-signed downloadUrl when available (no auth
+    // header conflict), falling back to the Graph `/content` endpoint.
+    let destination = match parsed_meta
+        .as_ref()
+        .and_then(|item| item.get("download_url"))
+        .and_then(Value::as_str)
+        .filter(|u| !u.is_empty())
+    {
+        Some(download_url) => {
+            runtara_workflow_api::OutboundDestination::Public(download_url.to_owned())
+        }
+        None => runtara_workflow_api::OutboundDestination::Connection(
+            runtara_workflow_api::ConnectionTarget {
+                connection_id: conn.connection_id.clone(),
+                url: graph_url(&format!("{meta_path}/content")),
+                endpoint: None,
+                ai_provider: None,
+                aws_service: None,
+            },
+        ),
+    };
+
+    let req = runtara_workflow_api::BlobFromHttpRequest {
+        destination,
+        method: "GET".to_string(),
+        headers: Vec::new(),
+        body_base64: None,
+        timeout_ms: Some(120_000),
+        max_bytes: input.max_bytes,
+        filename,
+        content_type,
+        idempotency_key: input.idempotency_key,
+    };
+
+    #[cfg(target_arch = "wasm32")]
+    {
+        let resp = runtara_workflow_sdk::blob_from_http(&req)
+            .await
+            .map_err(|e| {
+                AgentError::transient("SHAREPOINT_BLOB_DOWNLOAD_FAILED", e.to_string())
+                    .with_attr("integration", PREFIX)
+            })?;
+        let blob = serde_json::to_value(&resp.blob)
+            .map_err(|e| AgentError::permanent("SHAREPOINT_BLOB_ENCODE", e.to_string()))?;
+        Ok(DownloadFileToBlobOutput {
+            blob,
+            item: parsed_meta,
+        })
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = (req, parsed_meta);
+        Err(AgentError::permanent(
+            "HOST_REQUIRED",
+            "download-file-to-blob requires a component host",
+        ))
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = "Upload File From Blob Input")]
+pub struct UploadFileFromBlobInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+
+    #[field(display_name = "Drive ID")]
+    pub drive_id: String,
+
+    #[field(
+        display_name = "Parent ID",
+        description = "Folder driveItem ID to upload into, or 'root' for the drive's root",
+        default = "root"
+    )]
+    #[serde(default = "default_root")]
+    pub parent_id: String,
+
+    #[field(display_name = "Filename", description = "Name of the file to create")]
+    pub filename: String,
+
+    #[field(
+        display_name = "Blob",
+        description = "Canonical BlobRef object ({ \"$runtaraBlob\": \"blob_...\" }) or blob ID string"
+    )]
+    pub blob: Value,
+
+    #[field(
+        display_name = "Content Type",
+        description = "Optional MIME type override (defaults to the blob's contentType)"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+
+    #[field(
+        display_name = "Conflict Behavior",
+        description = "fail | rename | replace (default: replace)"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub conflict_behavior: Option<String>,
+}
+
+fn parse_blob_id(val: &Value) -> Result<String, AgentError> {
+    let id = val.as_str().or_else(|| {
+        val.as_object()
+            .and_then(|o| o.get(runtara_dsl::blob_ref::BLOB_REF_SENTINEL_KEY))
+            .and_then(Value::as_str)
+    });
+    match id {
+        Some(id) if runtara_dsl::blob_ref::validate_blob_id(id).is_ok() => Ok(id.to_owned()),
+        _ => Err(AgentError::permanent(
+            "INVALID_BLOB_REF",
+            "expected a canonical BlobRef object {\"$runtaraBlob\": \"blob_...\"} or valid blob ID string",
+        )),
+    }
+}
+
+#[capability(
+    id = "upload-file-from-blob",
+    module = "sharepoint",
+    display_name = "Upload File From BlobRef",
+    description = "Stream a stored BlobRef directly to SharePoint via Microsoft Graph on the host without loading file bytes into WASM memory.",
+    side_effects = true
+)]
+pub async fn sharepoint_upload_file_from_blob(
+    input: UploadFileFromBlobInput,
+) -> Result<UploadFileOutput, AgentError> {
+    let conn = require_connection(input._connection.as_ref())?;
+    let blob_id = parse_blob_id(&input.blob)?;
+
+    let encoded_filename = encode_graph_path(&input.filename);
+    let base_path = if input.parent_id == "root" {
+        format!(
+            "/drives/{}/root:/{}:/content",
+            input.drive_id, encoded_filename
+        )
+    } else {
+        format!(
+            "/drives/{}/items/{}:/{}:/content",
+            input.drive_id, input.parent_id, encoded_filename
+        )
+    };
+    let conflict = conflict_query(input.conflict_behavior.as_deref());
+    let path = match conflict.get("@microsoft.graph.conflictBehavior") {
+        Some(behavior) => format!("{base_path}?@microsoft.graph.conflictBehavior={behavior}"),
+        None => base_path,
+    };
+
+    #[cfg(target_arch = "wasm32")]
+    {
+        let content_type = match input.content_type {
+            Some(ct) => ct,
+            None => runtara_workflow_sdk::blob_meta(&blob_id)
+                .await
+                .map(|m| m.content_type)
+                .unwrap_or_else(|_| "application/octet-stream".to_string()),
+        };
+        let req = runtara_workflow_api::BlobToHttpRequest {
+            destination: runtara_workflow_api::OutboundDestination::Connection(
+                runtara_workflow_api::ConnectionTarget {
+                    connection_id: conn.connection_id.clone(),
+                    url: graph_url(&path),
+                    endpoint: None,
+                    ai_provider: None,
+                    aws_service: None,
+                },
+            ),
+            method: "PUT".to_string(),
+            headers: vec![("Content-Type".to_string(), content_type)],
+            body_mode: runtara_workflow_api::BlobUploadBodyMode::Raw,
+            timeout_ms: Some(120_000),
+            max_response_bytes: None,
+        };
+        let resp = runtara_workflow_sdk::blob_to_http(&blob_id, &req)
+            .await
+            .map_err(|e| {
+                AgentError::transient("SHAREPOINT_BLOB_UPLOAD_FAILED", e.to_string())
+                    .with_attr("integration", PREFIX)
+            })?;
+        let body_text = resp.body_text.unwrap_or_default();
+        if !(200..300).contains(&resp.status) {
+            let headers: HashMap<String, String> = resp.headers.into_iter().collect();
+            return Err(graph_http_error(resp.status, &body_text, &path, &headers));
+        }
+        let parsed: Value = serde_json::from_str(&body_text).map_err(|e| {
+            AgentError::permanent(
+                format!("{}_INVALID_RESPONSE", PREFIX),
+                format!("failed to parse SharePoint upload response: {e}"),
+            )
+            .with_attr("integration", PREFIX)
+        })?;
+        Ok(UploadFileOutput {
+            item: parse_drive_item(&parsed),
+        })
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = (conn, blob_id, path);
+        Err(AgentError::permanent(
+            "HOST_REQUIRED",
+            "upload-file-from-blob requires a component host",
+        ))
+    }
+}
+
+// ============================================================================
 // AgentInfo assembler (host-only; the wasm binary doesn't need it)
 // ============================================================================
 
@@ -1720,7 +2001,9 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         &__CAPABILITY_META_SHAREPOINT_GET_ITEM,
         &__CAPABILITY_META_SHAREPOINT_GET_ITEM_BY_PATH,
         &__CAPABILITY_META_SHAREPOINT_DOWNLOAD_FILE,
+        &__CAPABILITY_META_SHAREPOINT_DOWNLOAD_FILE_TO_BLOB,
         &__CAPABILITY_META_SHAREPOINT_UPLOAD_FILE,
+        &__CAPABILITY_META_SHAREPOINT_UPLOAD_FILE_FROM_BLOB,
         &__CAPABILITY_META_SHAREPOINT_UPLOAD_FILE_LARGE,
         &__CAPABILITY_META_SHAREPOINT_CREATE_FOLDER,
         &__CAPABILITY_META_SHAREPOINT_DELETE_ITEM,
@@ -1740,7 +2023,15 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         ("GetItemInput", &__INPUT_META_GetItemInput),
         ("GetItemByPathInput", &__INPUT_META_GetItemByPathInput),
         ("DownloadFileInput", &__INPUT_META_DownloadFileInput),
+        (
+            "DownloadFileToBlobInput",
+            &__INPUT_META_DownloadFileToBlobInput,
+        ),
         ("UploadFileInput", &__INPUT_META_UploadFileInput),
+        (
+            "UploadFileFromBlobInput",
+            &__INPUT_META_UploadFileFromBlobInput,
+        ),
         ("UploadFileLargeInput", &__INPUT_META_UploadFileLargeInput),
         ("CreateFolderInput", &__INPUT_META_CreateFolderInput),
         ("DeleteItemInput", &__INPUT_META_DeleteItemInput),
@@ -1761,6 +2052,10 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         ("ListChildrenOutput", &__OUTPUT_META_ListChildrenOutput),
         ("GetItemOutput", &__OUTPUT_META_GetItemOutput),
         ("DownloadFileOutput", &__OUTPUT_META_DownloadFileOutput),
+        (
+            "DownloadFileToBlobOutput",
+            &__OUTPUT_META_DownloadFileToBlobOutput,
+        ),
         ("UploadFileOutput", &__OUTPUT_META_UploadFileOutput),
         ("CreateFolderOutput", &__OUTPUT_META_CreateFolderOutput),
         ("DeleteItemOutput", &__OUTPUT_META_DeleteItemOutput),
@@ -1806,7 +2101,9 @@ runtara_agent_macro::agent_component!(
         sharepoint_get_item,
         sharepoint_get_item_by_path,
         sharepoint_download_file,
+        sharepoint_download_file_to_blob,
         sharepoint_upload_file,
+        sharepoint_upload_file_from_blob,
         sharepoint_upload_file_large,
         sharepoint_create_folder,
         sharepoint_delete_item,
@@ -2019,5 +2316,27 @@ mod tests_sharepoint_client {
             panic!("empty upload must fail before awaiting I/O");
         };
         assert_eq!(err.code, "SHAREPOINT_EMPTY_UPLOAD");
+    }
+
+    #[test]
+    fn agent_info_registers_blob_capabilities() {
+        let info = agent_info();
+        let ids: Vec<&str> = info.capabilities.iter().map(|c| c.id.as_str()).collect();
+        assert!(ids.contains(&"download-file-to-blob"));
+        assert!(ids.contains(&"upload-file-from-blob"));
+    }
+
+    #[test]
+    fn parse_blob_id_validates_canonical_handle() {
+        let valid = json!({
+            "$runtaraBlob": "blob_0123456789abcdef0123456789abcdef",
+            "contentType": "application/pdf",
+            "sizeBytes": 64
+        });
+        assert_eq!(
+            parse_blob_id(&valid).unwrap(),
+            "blob_0123456789abcdef0123456789abcdef"
+        );
+        assert!(parse_blob_id(&json!({"$runtaraBlob": "invalid"})).is_err());
     }
 }

@@ -150,6 +150,145 @@ pub async fn download_file(input: DownloadFileInput) -> Result<DownloadFileOutpu
     })
 }
 
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = "Download File to Blob Input")]
+pub struct DownloadFileToBlobInput {
+    #[field(skip)]
+    #[serde(default)]
+    pub _connection: Option<RawConnection>,
+    #[field(
+        display_name = "File ID",
+        description = "Slack file ID from the inbound event"
+    )]
+    pub file_id: String,
+    #[field(
+        display_name = "Filename",
+        description = "Optional filename override (defaults to Slack file name)"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filename: Option<String>,
+    #[field(
+        display_name = "Maximum Bytes",
+        description = "Optional maximum download size in bytes"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_bytes: Option<u64>,
+    #[field(
+        display_name = "Idempotency Key",
+        description = "Optional idempotency key for retry deduplication"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idempotency_key: Option<String>,
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "Download File to Blob Output")]
+pub struct DownloadFileToBlobOutput {
+    #[field(
+        display_name = "Blob",
+        description = "Canonical opaque BlobRef JSON object ({ \"$runtaraBlob\", \"filename\", \"contentType\", \"sizeBytes\", \"sha256\" })"
+    )]
+    pub blob: Value,
+    #[field(
+        display_name = "File",
+        description = "Slack file metadata returned by files.info"
+    )]
+    pub file: Value,
+}
+
+#[capability(
+    id = "download-file-to-blob",
+    module = "slack",
+    display_name = "Download File to BlobRef",
+    description = "Stream a Slack-hosted file directly into Runtara BlobStore on the host without loading file bytes into WASM memory, returning an opaque BlobRef. Requires files:read.",
+    side_effects = false,
+    rate_limited = true
+)]
+pub async fn download_file_to_blob(
+    input: DownloadFileToBlobInput,
+) -> Result<DownloadFileToBlobOutput, AgentError> {
+    let connection = input._connection.as_ref().ok_or_else(missing_connection)?;
+    let file = get_file_info(GetFileInfoInput {
+        _connection: Some(connection.clone()),
+        file_id: input.file_id,
+    })
+    .await?
+    .file;
+
+    if let Some(limit) = input.max_bytes
+        && file
+            .get("size")
+            .and_then(Value::as_u64)
+            .is_some_and(|size| size > limit)
+    {
+        return Err(AgentError::permanent(
+            "DOWNLOAD_TOO_LARGE",
+            "Slack file exceeds max_bytes",
+        ));
+    }
+
+    let url = file
+        .get("url_private_download")
+        .and_then(Value::as_str)
+        .filter(|url| !url.is_empty())
+        .or_else(|| file.get("url_private").and_then(Value::as_str))
+        .ok_or_else(|| {
+            AgentError::permanent(
+                "SLACK_FILE_UNAVAILABLE",
+                "Slack file has no downloadable content",
+            )
+        })?;
+    let endpoint = file_endpoint(url)?;
+    let filename = input
+        .filename
+        .or_else(|| file.get("name").and_then(Value::as_str).map(str::to_owned));
+    let content_type = file
+        .get("mimetype")
+        .and_then(Value::as_str)
+        .map(str::to_owned);
+
+    let req = runtara_workflow_api::BlobFromHttpRequest {
+        destination: runtara_workflow_api::OutboundDestination::Connection(
+            runtara_workflow_api::ConnectionTarget {
+                connection_id: connection.connection_id.clone(),
+                url: url.to_owned(),
+                endpoint: endpoint.map(str::to_owned),
+                ai_provider: None,
+                aws_service: None,
+            },
+        ),
+        method: "GET".to_string(),
+        headers: vec![("Accept".to_string(), "application/octet-stream".to_string())],
+        body_base64: None,
+        timeout_ms: Some(120_000),
+        max_bytes: input.max_bytes,
+        filename,
+        content_type,
+        idempotency_key: input.idempotency_key,
+    };
+
+    #[cfg(target_arch = "wasm32")]
+    {
+        let resp = runtara_workflow_sdk::blob_from_http(&req)
+            .await
+            .map_err(|e| {
+                AgentError::transient("SLACK_BLOB_DOWNLOAD_FAILED", e.to_string())
+                    .with_attr("integration", "SLACK")
+            })?;
+        let blob = serde_json::to_value(&resp.blob)
+            .map_err(|e| AgentError::permanent("SLACK_BLOB_ENCODE", e.to_string()))?;
+        Ok(DownloadFileToBlobOutput { blob, file })
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = (req, file);
+        Err(AgentError::permanent(
+            "HOST_REQUIRED",
+            "download-file-to-blob requires a component host",
+        ))
+    }
+}
+
 fn file_endpoint(url: &str) -> Result<Option<&'static str>, AgentError> {
     if url.starts_with("https://files.slack.com/files-pri/") {
         Ok(Some("files"))

@@ -148,6 +148,118 @@ pub async fn download_attachment(
     })
 }
 
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = "Download Attachment to Blob Input")]
+pub struct DownloadAttachmentToBlobInput {
+    #[field(skip)]
+    #[serde(default)]
+    pub _connection: Option<RawConnection>,
+    #[field(
+        display_name = "Attachment URL",
+        description = "Attachment URL from the webhook or Get Message result"
+    )]
+    pub url: String,
+    #[field(
+        display_name = "Filename",
+        description = "Optional original filename from attachment metadata"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filename: Option<String>,
+    #[field(
+        display_name = "Content Type",
+        description = "Optional MIME type override"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    #[field(
+        display_name = "Maximum Bytes",
+        description = "Optional maximum download size in bytes"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_bytes: Option<u64>,
+    #[field(
+        display_name = "Idempotency Key",
+        description = "Optional idempotency key for retry deduplication"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idempotency_key: Option<String>,
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "Download Attachment to Blob Output")]
+pub struct DownloadAttachmentToBlobOutput {
+    #[field(
+        display_name = "Blob",
+        description = "Canonical opaque BlobRef JSON object ({ \"$runtaraBlob\", \"filename\", \"contentType\", \"sizeBytes\", \"sha256\" })"
+    )]
+    pub blob: Value,
+    #[field(
+        display_name = "Status Code",
+        description = "Upstream HTTP status code"
+    )]
+    pub status_code: u16,
+}
+
+#[capability(
+    id = "download-attachment-to-blob",
+    module = "mailgun",
+    display_name = "Download Attachment to BlobRef",
+    description = "Stream a Mailgun attachment directly into Runtara BlobStore on the host without loading file bytes into WASM memory, returning an opaque BlobRef.",
+    side_effects = false,
+    rate_limited = true
+)]
+pub async fn download_attachment_to_blob(
+    input: DownloadAttachmentToBlobInput,
+) -> Result<DownloadAttachmentToBlobOutput, AgentError> {
+    let connection = input._connection.as_ref().ok_or_else(|| {
+        AgentError::permanent("MAILGUN_MISSING_CONNECTION", "Select a Mailgun connection")
+    })?;
+    let endpoint = storage_endpoint(&input.url)?;
+    let req = runtara_workflow_api::BlobFromHttpRequest {
+        destination: runtara_workflow_api::OutboundDestination::Connection(
+            runtara_workflow_api::ConnectionTarget {
+                connection_id: connection.connection_id.clone(),
+                url: input.url,
+                endpoint: Some(endpoint.to_string()),
+                ai_provider: None,
+                aws_service: None,
+            },
+        ),
+        method: "GET".to_string(),
+        headers: vec![("Accept".to_string(), "application/octet-stream".to_string())],
+        body_base64: None,
+        timeout_ms: Some(120_000),
+        max_bytes: input.max_bytes,
+        filename: input.filename,
+        content_type: input.content_type,
+        idempotency_key: input.idempotency_key,
+    };
+
+    #[cfg(target_arch = "wasm32")]
+    {
+        let resp = runtara_workflow_sdk::blob_from_http(&req)
+            .await
+            .map_err(|e| {
+                AgentError::transient("MAILGUN_BLOB_DOWNLOAD_FAILED", e.to_string())
+                    .with_attr("integration", "MAILGUN")
+            })?;
+        let blob = serde_json::to_value(&resp.blob)
+            .map_err(|e| AgentError::permanent("MAILGUN_BLOB_ENCODE", e.to_string()))?;
+        Ok(DownloadAttachmentToBlobOutput {
+            blob,
+            status_code: resp.status,
+        })
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = req;
+        Err(AgentError::permanent(
+            "HOST_REQUIRED",
+            "download-attachment-to-blob requires a component host",
+        ))
+    }
+}
+
 async fn fetch(
     connection: Option<&RawConnection>,
     url: &str,
