@@ -526,18 +526,48 @@ fn each_oauth_type_is_authorized_against_a_mock_of_its_provider() {
             Tested::Returned(output) => assert_eq!(output["first_row"], 2, "{output}"),
             other => panic!("{other:?}"),
         }
+        {
+            let requests = gmail.requests.lock().unwrap();
+            let append = requests
+                .iter()
+                .find(|r| r.head.starts_with("POST /v4/spreadsheets/abc/values/"))
+                .expect("the append request");
+            assert!(
+                append
+                    .head
+                    .to_ascii_lowercase()
+                    .contains("authorization: bearer access-token-canary"),
+                "{}",
+                append.head
+            );
+        }
+
+        // And the Drive agent, on the connection's base URL, asking for the
+        // fields a workflow uses.
+        let found = harness
+            .call(
+                "google-drive",
+                "find-files",
+                json!({"name": "stock"}),
+                Some(&connections["google_oauth"]),
+            )
+            .await;
+        assert!(matches!(found, Tested::Returned(_)), "{found:?}");
         let requests = gmail.requests.lock().unwrap();
-        let append = requests
+        let list = requests
             .iter()
-            .find(|r| r.head.starts_with("POST /v4/spreadsheets/abc/values/"))
-            .expect("the append request");
+            .find(|r| r.head.starts_with("GET /drive/v3/files?"))
+            .expect("the files request");
+        let head = list.head.to_ascii_lowercase();
         assert!(
-            append
-                .head
-                .to_ascii_lowercase()
-                .contains("authorization: bearer access-token-canary"),
+            head.contains("authorization: bearer access-token-canary"),
             "{}",
-            append.head
+            list.head
+        );
+        assert!(
+            head.contains("fields=nextpagetoken") && head.contains("supportsalldrives=true"),
+            "{}",
+            list.head
         );
     });
 }

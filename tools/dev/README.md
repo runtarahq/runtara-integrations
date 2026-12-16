@@ -57,7 +57,8 @@ runtara-dev --stand-in stripe_api_key=http://127.0.0.1:8080 call stripe list-cus
 ```
 
 Fields that are no secret go with `--param name=value` (JSON if it parses
-as JSON).
+as JSON). An input too large for the command line (a file's content, say)
+is read from a file with `--input @input.json`.
 
 ### OAuth
 

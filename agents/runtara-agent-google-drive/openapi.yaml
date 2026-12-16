@@ -1,0 +1,1180 @@
+openapi: 3.0.3
+info:
+  title: Google Drive API
+  version: v3
+  description: 'Derived by discovery_to_openapi.py from Google''s Drive API Discovery document, revision
+    20261214: the methods runtara-agent-google-drive generates.'
+servers:
+- url: https://www.googleapis.com
+paths:
+  /drive/v3/about:
+    get:
+      operationId: getAbout
+      summary: Get Account and Storage
+      description: The connected account and its storage quota.
+      tags:
+      - about
+      parameters: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/About'
+  /drive/v3/drives:
+    get:
+      operationId: listSharedDrives
+      summary: List Shared Drives
+      description: Lists the user's shared drives. This method accepts the `q` parameter, which is a search
+        query combining one or more search terms. For more information, see the [Search for shared drives](https://developers.google.com/workspace/drive/api/guides/search-shareddrives)
+        guide.
+      tags:
+      - drives
+      parameters:
+      - name: pageSize
+        in: query
+        description: The maximum number of shared drives to return. The service may return fewer than
+          this value. If unspecified, at most 10 shared drives will be returned. The maximum value is
+          100; values above 100 will be coerced to 100.
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: pageToken
+        in: query
+        description: Page token for shared drives.
+        schema:
+          type: string
+      - name: q
+        in: query
+        description: Query string for searching shared drives.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriveList'
+  /drive/v3/files:
+    get:
+      operationId: listFiles
+      summary: List Files
+      description: Lists the user's files. For more information, see [Search for files and folders](https://developers.google.com/workspace/drive/api/guides/search-files).
+        This method accepts the `q` parameter, which is a search query combining one or more search terms.
+        This method returns *all* files by default, including trashed files. If you don't want trashed
+        files to appear in the list, use the `trashed=false` query parameter to remove trashed files from
+        the results.
+      tags:
+      - files
+      parameters:
+      - name: corpora
+        in: query
+        description: 'Specifies a collection of items (files or documents) to which the query applies.
+          Supported items include: * `user` * `domain` * `drive` * `allDrives` Prefer `user` or `drive`
+          to `allDrives` for efficiency. By default, corpora is set to `user`. However, this can change
+          depending on the filter set through the `q` parameter. For more information, see [File organization](https://developers.google.com/workspace/drive/api/guides/about-files#file-organization).'
+        schema:
+          type: string
+      - name: driveId
+        in: query
+        description: ID of the shared drive to search.
+        schema:
+          type: string
+      - name: includeItemsFromAllDrives
+        in: query
+        description: Whether both My Drive and shared drive items should be included in results.
+        schema:
+          type: boolean
+          default: false
+      - name: orderBy
+        in: query
+        description: 'A comma-separated list of sort keys. Valid keys are: * `createdTime`: When the file
+          was created. Avoid using this key for queries on large item collections as it might result in
+          timeouts or other issues. For time-related sorting on large item collections, use `modifiedTime
+          desc` instead. * `folder`: The folder ID. This field is sorted using alphabetical ordering.
+          * `modifiedByMeTime`: The last time the file was modified by the user. * `modifiedTime`: The
+          last time the file was modified by anyone. * `name`: The name of the file. This field is sorted
+          using alphabetical ordering, so 1, 12, 2, 22. * `name_natural`: The name of the file. This field
+          is sorted using natural sort ordering, so 1, 2, 12, 22. * `quotaBytesUsed`: The number of storage
+          quota bytes used by the file. * `recency`: The most recent timestamp from the file''s date-time
+          fields. * `sharedWithMeTime`: When the file was shared with the user, if applicable. * `starred`:
+          Whether the user has starred the file. * `viewedByMeTime`: The last time the file was viewed
+          by the user. Each key sorts ascending by default, but can be reversed with the `desc` modifier.
+          Example usage: `?orderBy=folder,modifiedTime desc,name`.'
+        schema:
+          type: string
+      - name: pageSize
+        in: query
+        description: The maximum number of files to return. The service may return fewer than this value.
+          If unspecified, at most 100 files will be returned for shared drives, and the entire list of
+          files for non-shared drives. The maximum value is 1000; values above 1000 will be coerced to
+          1000.
+        schema:
+          type: integer
+          format: int32
+          default: 100
+      - name: pageToken
+        in: query
+        description: The token for continuing a previous list request on the next page. This should be
+          set to the value of `nextPageToken` from the previous response.
+        schema:
+          type: string
+      - name: q
+        in: query
+        description: A query for filtering the file results. For supported syntax, see [Search for files
+          and folders](/workspace/drive/api/guides/search-files).
+        schema:
+          type: string
+      - name: spaces
+        in: query
+        description: A comma-separated list of spaces to query within the corpora. Supported values are
+          `drive` and `appDataFolder`. For more information, see [File organization](https://developers.google.com/workspace/drive/api/guides/about-files#file-organization).
+        schema:
+          type: string
+          default: drive
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileList'
+  /drive/v3/files/{fileId}:
+    get:
+      operationId: getFile
+      summary: Get File
+      description: Gets a file's metadata or content by ID. For more information, see [Search for files
+        and folders](https://developers.google.com/workspace/drive/api/guides/search-files). If you provide
+        the URL parameter `alt=media`, then the response includes the file contents in the response body.
+        Downloading content with `alt=media` only works if the file is stored in Drive. To download Google
+        Docs, Sheets, and Slides use [`files.export`](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/export)
+        instead. For more information, see [Download and export files](https://developers.google.com/workspace/drive/api/guides/manage-downloads).
+      tags:
+      - files
+      parameters:
+      - name: fileId
+        in: path
+        description: The ID of the file.
+        schema:
+          type: string
+        required: true
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/File'
+    patch:
+      operationId: updateFile
+      summary: Update File
+      description: 'Updates a file''s metadata, content, or both. When calling this method, only populate
+        fields in the request that you want to modify. When updating fields, some fields might be changed
+        automatically, such as `modifiedDate`. This method supports patch semantics. This method supports
+        an */upload* URI and accepts uploaded media with the following characteristics: - *Maximum file
+        size:* 5,120 GB - *Accepted Media MIME types:* `*/*` (Specify a valid MIME type, rather than the
+        literal `*/*` value. The literal `*/*` is only used to indicate that any valid MIME type can be
+        uploaded. For more information, see [Google Workspace and Google Drive supported MIME types](https://developers.google.com/workspace/drive/api/guides/mime-types).)
+        For more information on uploading files, see [Upload file data](https://developers.google.com/workspace/drive/api/guides/manage-uploads).'
+      tags:
+      - files
+      parameters:
+      - name: fileId
+        in: path
+        description: The ID of the file.
+        schema:
+          type: string
+        required: true
+      - name: addParents
+        in: query
+        description: A comma-separated list of parent IDs to add.
+        schema:
+          type: string
+      - name: removeParents
+        in: query
+        description: A comma-separated list of parent IDs to remove.
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FileUpdate'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/File'
+    delete:
+      operationId: deleteFile
+      summary: Delete File Permanently
+      description: Permanently deletes a file or folder (a folder with everything in it), skipping the
+        trash. To trash instead, use `update-file` with `trashed` true.
+      tags:
+      - files
+      parameters:
+      - name: fileId
+        in: path
+        description: The ID of the file.
+        schema:
+          type: string
+        required: true
+      responses:
+        '204':
+          description: Successful response
+  /drive/v3/files/{fileId}/copy:
+    post:
+      operationId: copyFile
+      summary: Copy File
+      description: Creates a copy of a file and applies any requested updates with patch semantics. For
+        more information, see [Create and manage files](https://developers.google.com/workspace/drive/api/guides/create-file).
+      tags:
+      - files
+      parameters:
+      - name: fileId
+        in: path
+        description: The ID of the file.
+        schema:
+          type: string
+        required: true
+      - name: copyComments
+        in: query
+        description: Whether to copy the open (unresolved) comments associated with the file.
+        schema:
+          type: boolean
+          default: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FileCopy'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/File'
+  /drive/v3/files/{fileId}/permissions:
+    get:
+      operationId: listPermissions
+      summary: List Permissions
+      description: Lists a file's or shared drive's permissions. For more information, see [Share files,
+        folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing).
+      tags:
+      - permissions
+      parameters:
+      - name: fileId
+        in: path
+        description: The ID of the file or shared drive.
+        schema:
+          type: string
+        required: true
+      - name: pageSize
+        in: query
+        description: The maximum number of permissions to return. The service may return fewer than this
+          value. If unspecified, at most 100 permissions will be returned for shared drives, and the entire
+          list of permissions for non-shared drives. The maximum value is 100; values above 100 will be
+          coerced to 100.
+        schema:
+          type: integer
+          format: int32
+      - name: pageToken
+        in: query
+        description: The token for continuing a previous list request on the next page. This should be
+          set to the value of `nextPageToken` from the previous response.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PermissionList'
+    post:
+      operationId: createPermission
+      summary: Share File
+      description: Creates a permission for a file or shared drive. For more information, see [Share files,
+        folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing).
+        **Warning:** Concurrent permission modifications (such as update or delete) on the same file,
+        folder, or shared drive aren't supported across any users or clients; only the last update is
+        applied.
+      tags:
+      - permissions
+      parameters:
+      - name: fileId
+        in: path
+        description: The ID of the file or shared drive.
+        schema:
+          type: string
+        required: true
+      - name: emailMessage
+        in: query
+        description: A plain text custom message to include in the notification email.
+        schema:
+          type: string
+      - name: sendNotificationEmail
+        in: query
+        description: Whether to send a notification email when sharing to users or groups. This defaults
+          to `true` for users and groups, and is not allowed for other requests. It must not be disabled
+          for ownership transfers.
+        schema:
+          type: boolean
+      - name: transferOwnership
+        in: query
+        description: Whether to transfer ownership to the specified user and downgrade the current owner
+          to a writer. This parameter is required as an acknowledgement of the side effect. For more information,
+          see [Transfer file ownership](https://developers.google.com/workspace/drive/api/guides/transfer-file).
+        schema:
+          type: boolean
+          default: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PermissionCreate'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Permission'
+  /drive/v3/files/{fileId}/permissions/{permissionId}:
+    get:
+      operationId: getPermission
+      summary: Get Permission
+      description: Gets a permission by ID. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing).
+      tags:
+      - permissions
+      parameters:
+      - name: fileId
+        in: path
+        description: The ID of the file.
+        schema:
+          type: string
+        required: true
+      - name: permissionId
+        in: path
+        description: The ID of the permission.
+        schema:
+          type: string
+        required: true
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Permission'
+    patch:
+      operationId: updatePermission
+      summary: Update Permission
+      description: Updates a permission with patch semantics. For more information, see [Share files,
+        folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing).
+        **Warning:** Concurrent permission modifications (such as update or delete) on the same file,
+        folder, or shared drive aren't supported across any users or clients; only the last update is
+        applied.
+      tags:
+      - permissions
+      parameters:
+      - name: fileId
+        in: path
+        description: The ID of the file or shared drive.
+        schema:
+          type: string
+        required: true
+      - name: permissionId
+        in: path
+        description: The ID of the permission.
+        schema:
+          type: string
+        required: true
+      - name: removeExpiration
+        in: query
+        description: Whether to remove the expiration date.
+        schema:
+          type: boolean
+          default: false
+      - name: transferOwnership
+        in: query
+        description: Whether to transfer ownership to the specified user and downgrade the current owner
+          to a writer. This parameter is required as an acknowledgement of the side effect. For more information,
+          see [Transfer file ownership](https://developers.google.com//workspace/drive/api/guides/transfer-file).
+        schema:
+          type: boolean
+          default: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PermissionUpdate'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Permission'
+    delete:
+      operationId: deletePermission
+      summary: Remove Permission
+      description: Deletes a permission. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing).
+        **Warning:** Concurrent permission modifications (such as update or delete) on the same file,
+        folder, or shared drive aren't supported across any users or clients; only the last update is
+        applied.
+      tags:
+      - permissions
+      parameters:
+      - name: fileId
+        in: path
+        description: The ID of the file or shared drive.
+        schema:
+          type: string
+        required: true
+      - name: permissionId
+        in: path
+        description: The ID of the permission.
+        schema:
+          type: string
+        required: true
+      responses:
+        '204':
+          description: Successful response
+components:
+  schemas:
+    About:
+      type: object
+      properties:
+        appInstalled:
+          type: boolean
+          description: Whether the user has installed the requesting app.
+        canCreateDrives:
+          type: boolean
+          description: Whether the user can create shared drives.
+        canCreateTeamDrives:
+          type: boolean
+          description: 'Deprecated: Use `canCreateDrives` instead.'
+        driveThemes:
+          type: object
+          additionalProperties: true
+          description: A list of themes that are supported for shared drives.
+        exportFormats:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          description: A map of source MIME type to possible targets for all supported exports.
+        folderColorPalette:
+          type: array
+          items:
+            type: string
+          description: The currently supported folder colors as RGB hex strings.
+        importFormats:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          description: A map of source MIME type to possible targets for all supported imports.
+        kind:
+          type: string
+          default: drive#about
+          description: 'Identifies what kind of resource this is. Value: the fixed string `"drive#about"`.'
+        maxImportSizes:
+          type: object
+          additionalProperties:
+            type: string
+          description: A map of maximum import sizes by MIME type, in bytes.
+        maxUploadSize:
+          type: string
+          description: The maximum upload size in bytes.
+        storageQuota:
+          type: object
+          properties:
+            limit:
+              type: string
+              description: The usage limit, if applicable. This will not be present if the user has unlimited
+                storage. For users that are part of an organization with pooled storage, this is the limit
+                for the organization, rather than the individual user.
+            usage:
+              type: string
+              description: The total usage across all services. For users that are part of an organization
+                with pooled storage, this is the usage across all services for the organization, rather
+                than the individual user.
+            usageInDrive:
+              type: string
+              description: The usage by all files in Google Drive.
+            usageInDriveTrash:
+              type: string
+              description: The usage by trashed files in Google Drive.
+          description: The user's storage quota limits and usage. For users that are part of an organization
+            with pooled storage, information about the limit and usage across all services is for the
+            organization, rather than the individual user. All fields are measured in bytes.
+        teamDriveThemes:
+          type: object
+          additionalProperties: true
+          description: 'Deprecated: Use `driveThemes` instead.'
+        user:
+          allOf:
+          - $ref: '#/components/schemas/User'
+          description: The authenticated user.
+      description: Information about the user, the user's Drive, and system capabilities.
+    Drive:
+      type: object
+      properties:
+        backgroundImageFile:
+          type: object
+          additionalProperties: true
+          description: An image file and cropping parameters from which a background image for a shared
+            drive is set.
+        backgroundImageLink:
+          type: string
+          description: Output only. A short-lived link to this shared drive's background image.
+        capabilities:
+          type: object
+          additionalProperties: true
+          description: Capabilities a user has on a shared drive.
+        colorRgb:
+          type: string
+          description: The color of this shared drive as an RGB hex string. It can only be set on a `drive.drives.update`
+            request that does not set `themeId`.
+        createdTime:
+          type: string
+          format: date-time
+          description: The time at which the shared drive was created (RFC 3339 date-time).
+        hidden:
+          type: boolean
+          description: Whether the shared drive is hidden from default view.
+        id:
+          type: string
+          description: Output only. The ID of this shared drive which is also the ID of the top level
+            folder of this shared drive.
+        kind:
+          type: string
+          default: drive#drive
+          description: 'Output only. Identifies what kind of resource this is. Value: the fixed string
+            `"drive#drive"`.'
+        name:
+          type: string
+          description: The name of this shared drive.
+        orgUnitId:
+          type: string
+          description: Output only. The organizational unit of this shared drive. This field is only populated
+            on `drives.list` responses when the `useDomainAdminAccess` parameter is set to `true`.
+        restrictions:
+          type: object
+          additionalProperties: true
+          description: A set of restrictions that apply to a shared drive or items inside a shared drive.
+        themeId:
+          type: string
+          description: The ID of the theme from which the background image and color will be set. The
+            set of possible `driveThemes` can be retrieved from a `drive.about.get` response. When not
+            specified on a `drive.drives.create` request, a random theme is chosen from which the background
+            image and color are set. This is a write-only field; it can only be set on requests that don't
+            set `colorRgb` or `backgroundImageFile`.
+      description: Representation of a shared drive. Some resource methods (such as `drives.update`) require
+        a `driveId`. Use the `drives.list` method to retrieve the ID for a shared drive.
+    DriveList:
+      type: object
+      properties:
+        drives:
+          type: array
+          items:
+            $ref: '#/components/schemas/Drive'
+          description: The list of shared drives. If nextPageToken is populated, then this list may be
+            incomplete and an additional page of results should be fetched.
+        kind:
+          type: string
+          default: drive#driveList
+          description: 'Identifies what kind of resource this is. Value: the fixed string `"drive#driveList"`.'
+        nextPageToken:
+          type: string
+          description: The page token for the next page of shared drives. This will be absent if the end
+            of the list has been reached. If the token is rejected for any reason, it should be discarded,
+            and pagination should be restarted from the first page of results. The page token is typically
+            valid for several hours. However, if new items are added or removed, your expected results
+            might differ.
+      description: A list of shared drives.
+    File:
+      type: object
+      properties:
+        appProperties:
+          type: object
+          additionalProperties:
+            type: string
+          description: 'A collection of arbitrary key-value pairs which are private to the requesting
+            app.
+
+            Entries with null values are cleared in update and copy requests. These properties can only
+            be retrieved using an authenticated request. An authenticated request uses an access token
+            obtained with a OAuth 2 client ID. You cannot use an API key to retrieve private properties.'
+        capabilities:
+          type: object
+          additionalProperties: true
+          description: Output only. Capabilities the current user has on this file. Each capability corresponds
+            to a fine-grained action that a user may take. For more information, see [Understand file
+            capabilities](https://developers.google.com/workspace/drive/api/guides/manage-sharing#capabilities).
+        clientEncryptionDetails:
+          type: object
+          additionalProperties: true
+          description: Client Side Encryption related details. Contains details about the encryption state
+            of the file and details regarding the encryption mechanism that clients need to use when decrypting
+            the contents of this item. This will only be present on files and not on folders or shortcuts.
+        contentHints:
+          type: object
+          additionalProperties: true
+          description: Additional information about the content of the file. These fields are never populated
+            in responses.
+        contentRestrictions:
+          type: object
+          additionalProperties: true
+          description: Restrictions for accessing the content of the file. Only populated if such a restriction
+            exists.
+        copyRequiresWriterPermission:
+          type: boolean
+          description: Whether the options to copy, print, or download this file should be disabled for
+            readers and commenters.
+        createdTime:
+          type: string
+          format: date-time
+          description: The time at which the file was created (RFC 3339 date-time).
+        description:
+          type: string
+          description: A short description of the file.
+        downloadRestrictions:
+          type: object
+          additionalProperties: true
+          description: Download restrictions applied on the file.
+        driveId:
+          type: string
+          description: Output only. ID of the shared drive the file resides in. Only populated for items
+            in shared drives.
+        explicitlyTrashed:
+          type: boolean
+          description: Output only. Whether the file has been explicitly trashed, as opposed to recursively
+            trashed from a parent folder.
+        exportLinks:
+          type: object
+          additionalProperties:
+            type: string
+          description: Output only. Links for exporting Docs Editors files to specific formats.
+        fileExtension:
+          type: string
+          description: Output only. The final component of `fullFileExtension`. This is only available
+            for files with binary content in Google Drive.
+        folderColorRgb:
+          type: string
+          description: The color for a folder or a shortcut to a folder as an RGB hex string. The supported
+            colors are published in the `folderColorPalette` field of the [`about`](/workspace/drive/api/reference/rest/v3/about)
+            resource. If an unsupported color is specified, the closest color in the palette is used instead.
+        fullFileExtension:
+          type: string
+          description: Output only. The full file extension extracted from the `name` field. May contain
+            multiple concatenated extensions, such as "tar.gz". This is only available for files with
+            binary content in Google Drive. This is automatically updated when the `name` field changes,
+            however it's not cleared if the new name doesn't contain a valid extension.
+        hasAugmentedPermissions:
+          type: boolean
+          description: Output only. Whether there are permissions directly on this file. This field is
+            only populated for items in shared drives.
+        hasThumbnail:
+          type: boolean
+          description: Output only. Whether this file has a thumbnail. This doesn't indicate whether the
+            requesting app has access to the thumbnail. To check access, look for the presence of the
+            thumbnailLink field.
+        headRevisionId:
+          type: string
+          description: Output only. The ID of the file's head revision. This is currently only available
+            for files with binary content in Google Drive.
+        iconLink:
+          type: string
+          description: Output only. A static, unauthenticated link to the file's icon.
+        id:
+          type: string
+          description: The ID of the file.
+        imageMediaMetadata:
+          type: object
+          additionalProperties: true
+          description: Output only. Additional metadata about image media, if available.
+        inheritedPermissionsDisabled:
+          type: boolean
+          description: Whether this file has inherited permissions disabled. Inherited permissions are
+            enabled by default.
+        isAppAuthorized:
+          type: boolean
+          description: Output only. Whether the file was created or opened by the requesting app.
+        kind:
+          type: string
+          default: drive#file
+          description: 'Output only. Identifies what kind of resource this is. Value: the fixed string
+            `"drive#file"`.'
+        labelInfo:
+          type: object
+          additionalProperties: true
+          description: Label information on the file.
+        lastModifyingUser:
+          allOf:
+          - $ref: '#/components/schemas/User'
+          description: Output only. The last user to modify the file. This field is only populated when
+            the last modification was performed by a signed-in user.
+        linkShareMetadata:
+          type: object
+          additionalProperties: true
+          description: Contains details about the link URLs that clients are using to refer to this item.
+        md5Checksum:
+          type: string
+          description: Output only. The MD5 checksum for the content of the file. This is only applicable
+            to files with binary content in Google Drive.
+        mimeType:
+          type: string
+          description: The MIME type of the file. Google Drive attempts to automatically detect an appropriate
+            value from uploaded content, if no value is provided. The value cannot be changed unless a
+            new revision is uploaded. If a file is created with a Google Doc MIME type, the uploaded content
+            is imported, if possible. The supported import formats are published in the [`about`](/workspace/drive/api/reference/rest/v3/about)
+            resource.
+        modifiedByMe:
+          type: boolean
+          description: Output only. Whether the file has been modified by this user.
+        modifiedByMeTime:
+          type: string
+          format: date-time
+          description: The last time the file was modified by the user (RFC 3339 date-time).
+        modifiedTime:
+          type: string
+          format: date-time
+          description: he last time the file was modified by anyone (RFC 3339 date-time). Note that setting
+            modifiedTime will also update modifiedByMeTime for the user.
+        name:
+          type: string
+          description: The name of the file. This isn't necessarily unique within a folder. Note that
+            for immutable items such as the top-level folders of shared drives, the My Drive root folder,
+            and the Application Data folder, the name is constant.
+        originalFilename:
+          type: string
+          description: The original filename of the uploaded content if available, or else the original
+            value of the `name` field. This is only available for files with binary content in Google
+            Drive.
+        ownedByMe:
+          type: boolean
+          description: Output only. Whether the user owns the file. Not populated for items in shared
+            drives.
+        owners:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+          description: Output only. The owner of this file. Only certain legacy files may have more than
+            one owner. This field isn't populated for items in shared drives.
+        parents:
+          type: array
+          items:
+            type: string
+          description: The ID of the parent folder containing the file. A file can only have one parent
+            folder; specifying multiple parents isn't supported. If not specified as part of a create
+            request, the file is placed directly in the user's My Drive folder. If not specified as part
+            of a copy request, the file inherits any discoverable parent of the source file. Update requests
+            must use the `addParents` and `removeParents` parameters to modify the parents list.
+        permissionIds:
+          type: array
+          items:
+            type: string
+          description: Output only. List of permission IDs for users with access to this file.
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+          description: Output only. The full list of permissions for the file. This is only available
+            if the requesting user can share the file. Not populated for items in shared drives.
+        properties:
+          type: object
+          additionalProperties:
+            type: string
+          description: 'A collection of arbitrary key-value pairs which are visible to all apps.
+
+            Entries with null values are cleared in update and copy requests.'
+        quotaBytesUsed:
+          type: string
+          description: Output only. The number of storage quota bytes used by the file. This includes
+            the head revision as well as previous revisions with `keepForever` enabled.
+        resourceKey:
+          type: string
+          description: Output only. A key needed to access the item via a shared link.
+        sha1Checksum:
+          type: string
+          description: Output only. The SHA1 checksum associated with this file, if available. This field
+            is only populated for files with content stored in Google Drive; it's not populated for Docs
+            Editors or shortcut files.
+        sha256Checksum:
+          type: string
+          description: Output only. The SHA256 checksum associated with this file, if available. This
+            field is only populated for files with content stored in Google Drive; it's not populated
+            for Docs Editors or shortcut files.
+        shared:
+          type: boolean
+          description: Output only. Whether the file has been shared. Not populated for items in shared
+            drives.
+        sharedWithMeTime:
+          type: string
+          format: date-time
+          description: The time at which the file was shared with the user, if applicable (RFC 3339 date-time).
+        sharingUser:
+          allOf:
+          - $ref: '#/components/schemas/User'
+          description: Output only. The user who shared the file with the requesting user, if applicable.
+        shortcutDetails:
+          type: object
+          properties:
+            targetId:
+              type: string
+              description: The ID of the file that this shortcut points to. Can only be set on `files.create`
+                requests.
+            targetMimeType:
+              type: string
+              description: Output only. The MIME type of the file that this shortcut points to. The value
+                of this field is a snapshot of the target's MIME type, captured when the shortcut is created.
+                For external shortcuts, the MIME type of the linked resource, such as `text/x-url`. You
+                can't search for external shortcuts by `targetMimeType`.
+            targetResourceKey:
+              type: string
+              description: Output only. The `resourceKey` for the target file.
+            targetUrl:
+              type: string
+              description: Output only. The URL that this shortcut points to. Only populated for shortcuts
+                with the MIME type `application/vnd.google-apps.external-shortcut`. Never set together
+                with `targetId`.
+          description: Information about a shortcut file.
+        size:
+          type: string
+          description: Output only. Size in bytes of blobs and Google Workspace editor files. Won't be
+            populated for files that have no size, like shortcuts and folders.
+        spaces:
+          type: array
+          items:
+            type: string
+          description: Output only. The list of spaces which contain the file. The currently supported
+            values are `drive`, `appDataFolder`, and `photos`.
+        starred:
+          type: boolean
+          description: Whether the user has starred the file.
+        teamDriveId:
+          type: string
+          description: 'Deprecated: Output only. Use `driveId` instead.'
+        thumbnailLink:
+          type: string
+          description: Output only. A short-lived link to the file's thumbnail, if available. Typically
+            lasts on the order of hours. Not intended for direct usage on web applications due to [Cross-Origin
+            Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) policies.
+            Consider using a proxy server. Only populated when the requesting app can access the file's
+            content. If the file isn't shared publicly, the URL returned in `files.thumbnailLink` must
+            be fetched using a credentialed request.
+        thumbnailVersion:
+          type: string
+          description: Output only. The thumbnail version for use in thumbnail cache invalidation.
+        trashed:
+          type: boolean
+          description: Whether the file has been trashed, either explicitly or from a trashed parent folder.
+            Only the owner may trash a file, but other users can still access the file in the owner's
+            trash until it's permanently deleted.
+        trashedTime:
+          type: string
+          format: date-time
+          description: The time that the item was trashed (RFC 3339 date-time). Only populated for items
+            in shared drives.
+        trashingUser:
+          allOf:
+          - $ref: '#/components/schemas/User'
+          description: Output only. If the file has been explicitly trashed, the user who trashed it.
+            Only populated for items in shared drives.
+        version:
+          type: string
+          description: Output only. A monotonically increasing version number for the file. This reflects
+            every change made to the file on the server, even those not visible to the user.
+        videoMediaMetadata:
+          type: object
+          additionalProperties: true
+          description: Output only. Additional metadata about video media. This may not be available immediately
+            upon upload.
+        viewedByMe:
+          type: boolean
+          description: Output only. Whether the file has been viewed by this user.
+        viewedByMeTime:
+          type: string
+          format: date-time
+          description: The last time the file was viewed by the user (RFC 3339 date-time).
+        viewersCanCopyContent:
+          type: boolean
+          description: 'Deprecated: Use `copyRequiresWriterPermission` instead.'
+        webContentLink:
+          type: string
+          description: Output only. A link for downloading the content of the file in a browser. This
+            is only available for files with binary content in Google Drive.
+        webViewLink:
+          type: string
+          description: Output only. A link for opening the file in a relevant Google editor or viewer
+            in a browser.
+        writersCanShare:
+          type: boolean
+          description: Whether users with only `writer` permission can modify the file's permissions.
+            Not populated for items in shared drives.
+      description: The metadata for a file. Some resource methods (such as `files.update`) require a `fileId`.
+        Use the `files.list` method to retrieve the ID for a file.
+    FileCopy:
+      type: object
+      description: 'What the copy is: its name and folder (the original''s when left out).'
+      properties:
+        name:
+          type: string
+          description: The copy's name.
+        description:
+          type: string
+          description: The copy's description.
+        parents:
+          type: array
+          items:
+            type: string
+          description: The ID of the folder to put the copy in (one).
+    FileList:
+      type: object
+      properties:
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/File'
+          description: The list of files. If `nextPageToken` is populated, then this list may be incomplete
+            and an additional page of results should be fetched.
+        incompleteSearch:
+          type: boolean
+          description: Whether the search process was incomplete. If true, then some search results might
+            be missing, since all documents were not searched. This can occur when searching multiple
+            drives with the `allDrives` corpora, but all corpora couldn't be searched. When this happens,
+            it's suggested that clients narrow their query by choosing a different corpus such as `user`
+            or `drive`.
+        kind:
+          type: string
+          default: drive#fileList
+          description: 'Identifies what kind of resource this is. Value: the fixed string `"drive#fileList"`.'
+        nextPageToken:
+          type: string
+          description: The page token for the next page of files. This will be absent if the end of the
+            files list has been reached. If the token is rejected for any reason, it should be discarded,
+            and pagination should be restarted from the first page of results. The page token is typically
+            valid for several hours. However, if new items are added or removed, your expected results
+            might differ.
+      description: A list of files.
+    FileUpdate:
+      type: object
+      description: A file's fields to change; to move it, use addParents and removeParents.
+      properties:
+        name:
+          type: string
+          description: The file's new name.
+        description:
+          type: string
+          description: The file's description.
+        starred:
+          type: boolean
+          description: Whether the file is starred.
+        trashed:
+          type: boolean
+          description: 'Whether the file is in the trash: true trashes it (with what a folder holds),
+            false restores it.'
+    Permission:
+      type: object
+      properties:
+        allowFileDiscovery:
+          type: boolean
+          description: Whether the permission allows the file to be discovered through search. This is
+            only applicable for permissions of type `domain` or `anyone`.
+        deleted:
+          type: boolean
+          description: Output only. Whether the account associated with this permission has been deleted.
+            This field only pertains to permissions of type `user` or `group`.
+        displayName:
+          type: string
+          description: 'Output only. The "pretty" name of the value of the permission. The following is
+            a list of examples for each type of permission: * `user` - User''s full name, as defined for
+            their Google Account, such as "Dana A." * `group` - Name of the Google Group, such as "The
+            Company Administrators." * `domain` - String domain name, such as "cymbalgroup.com." * `anyone`
+            - No `displayName` is present.'
+        domain:
+          type: string
+          description: Output only. The domain to which this permission refers.
+        emailAddress:
+          type: string
+          description: Output only. The email address of the user or group to which this permission refers.
+        expirationTime:
+          type: string
+          format: date-time
+          description: 'The time at which this permission will expire (RFC 3339 date-time). Expiration
+            times have the following restrictions: - They can only be set on user and group permissions
+            - The time must be in the future - The time cannot be more than a year in the future'
+        id:
+          type: string
+          description: Output only. The ID of this permission. This is a unique identifier for the grantee,
+            and is published in the [User resource](https://developers.google.com/workspace/drive/api/reference/rest/v3/User)
+            as `permissionId`. IDs should be treated as opaque values.
+        inheritedPermissionsDisabled:
+          type: boolean
+          description: When `true`, only organizers, owners, and users with permissions added directly
+            on the item can access it.
+        kind:
+          type: string
+          default: drive#permission
+          description: 'Output only. Identifies what kind of resource this is. Value: the fixed string
+            `"drive#permission"`.'
+        pendingOwner:
+          type: boolean
+          description: Whether the account associated with this permission is a pending owner. Only populated
+            for permissions of type `user` for files that aren't in a shared drive.
+        permissionDetails:
+          type: object
+          additionalProperties: true
+          description: Output only. Details of whether the permissions on this item are inherited or are
+            directly on this item.
+        photoLink:
+          type: string
+          description: Output only. A link to the user's profile photo, if available.
+        role:
+          type: string
+          description: 'The role granted by this permission. Supported values include: * `owner` * `organizer`
+            * `fileOrganizer` * `writer` * `commenter` * `reader` For more information, see [Roles and
+            permissions](https://developers.google.com/workspace/drive/api/guides/ref-roles).'
+        teamDrivePermissionDetails:
+          type: object
+          additionalProperties: true
+          description: 'Output only. Deprecated: Output only. Use `permissionDetails` instead.'
+        type:
+          type: string
+          description: 'The type of the grantee. Supported values include: * `user` * `group` * `domain`
+            * `anyone` When creating a permission, if `type` is `user` or `group`, you must provide an
+            `emailAddress` for the user or group. If `type` is `domain`, you must provide a `domain`.
+            If `type` is `anyone`, no extra information is required.'
+        view:
+          type: string
+          description: 'Indicates the view for this permission. Only populated for permissions that belong
+            to a view. The only supported values are `published` and `metadata`: * `published`: The permission''s
+            role is `publishedReader`. * `metadata`: The item is only visible to the `metadata` view because
+            the item has limited access and the scope has at least read access to the parent. The `metadata`
+            view is only supported on folders. For more information, see [Views](https://developers.google.com/workspace/drive/api/guides/ref-roles#views).'
+      description: A permission for a file. A permission grants a user, group, domain, or the world access
+        to a file or a folder hierarchy. For more information, see [Share files, folders, and drives](https://developers.google.com/workspace/drive/api/guides/manage-sharing).
+        By default, permission requests only return a subset of fields. Permission `kind`, `ID`, `type`,
+        and `role` are always returned. To retrieve specific fields, see [Return specific fields](https://developers.google.com/workspace/drive/api/guides/fields-parameter).
+        Some resource methods (such as `permissions.update`) require a `permissionId`. Use the `permissions.list`
+        method to retrieve the ID for a file, folder, or shared drive.
+    PermissionCreate:
+      type: object
+      description: Who gets access, and what access.
+      required:
+      - type
+      - role
+      properties:
+        type:
+          type: string
+          enum:
+          - user
+          - group
+          - domain
+          - anyone
+          description: 'Who: a user or group (by `emailAddress`), everyone in a domain, or anyone with
+            the link.'
+        role:
+          type: string
+          enum:
+          - reader
+          - commenter
+          - writer
+          - fileOrganizer
+          - organizer
+          - owner
+          description: What they may do.
+        emailAddress:
+          type: string
+          description: The user's or group's email address.
+        domain:
+          type: string
+          description: The domain, for type `domain`.
+        allowFileDiscovery:
+          type: boolean
+          description: 'For `domain` or `anyone`: whether the file can be found by search rather than
+            only by its link.'
+        expirationTime:
+          type: string
+          format: date-time
+          description: When the access ends (RFC 3339), for a user or group with role reader, commenter
+            or writer.
+    PermissionList:
+      type: object
+      properties:
+        kind:
+          type: string
+          default: drive#permissionList
+          description: 'Identifies what kind of resource this is. Value: the fixed string `"drive#permissionList"`.'
+        nextPageToken:
+          type: string
+          description: The page token for the next page of permissions. This field will be absent if the
+            end of the permissions list has been reached. If the token is rejected for any reason, it
+            should be discarded, and pagination should be restarted from the first page of results. The
+            page token is typically valid for several hours. However, if new items are added or removed,
+            your expected results might differ.
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+          description: The list of permissions. If `nextPageToken` is populated, then this list may be
+            incomplete and an additional page of results should be fetched.
+      description: A list of permissions for a file.
+    PermissionUpdate:
+      type: object
+      description: The access to change.
+      properties:
+        role:
+          type: string
+          enum:
+          - reader
+          - commenter
+          - writer
+          - fileOrganizer
+          - organizer
+          - owner
+          description: What they may do.
+        expirationTime:
+          type: string
+          format: date-time
+          description: When the access ends (RFC 3339).
+    User:
+      type: object
+      properties:
+        displayName:
+          type: string
+          description: Output only. A plain text displayable name for this user.
+        emailAddress:
+          type: string
+          description: Output only. The email address of the user. This may not be present in certain
+            contexts if the user has not made their email address visible to the requester.
+        kind:
+          type: string
+          default: drive#user
+          description: 'Output only. Identifies what kind of resource this is. Value: the fixed string
+            `drive#user`.'
+        me:
+          type: boolean
+          description: Output only. Whether this user is the requesting user.
+        permissionId:
+          type: string
+          description: Output only. The user's ID as visible in Permission resources.
+        photoLink:
+          type: string
+          description: Output only. A link to the user's profile photo, if available.
+      description: Information about a Drive user.

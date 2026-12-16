@@ -82,7 +82,8 @@ enum Command {
         /// The connection's id (`connect`, `connections`).
         #[arg(long)]
         connection: Option<String>,
-        /// The capability's input, JSON.
+        /// The capability's input, JSON; `@path` reads it from a file (an
+        /// input too large for the command line, such as a file's content).
         #[arg(long, default_value = "{}")]
         input: String,
     },
@@ -212,6 +213,12 @@ async fn run_cli(cli: Cli) -> Result<()> {
             connection,
             input,
         } => {
+            let input = match input.strip_prefix('@') {
+                Some(path) => {
+                    std::fs::read_to_string(path).with_context(|| format!("--input {input}"))?
+                }
+                None => input,
+            };
             let input = serde_json::from_str(&input).context("--input is not JSON")?;
             match harness
                 .call(&agent, &capability, input, connection.as_deref())
