@@ -141,6 +141,11 @@ async fn mock(extra: &'static str) -> Mock {
                         "HTTP/1.1 302 Found\r\nlocation: {redirect}?code=vendor-code&state={}{extra}\r\ncontent-length: 0\r\nconnection: close\r\n\r\n",
                         asked["state"]
                     )
+                } else if received
+                    .head
+                    .starts_with("POST /gmail/v1/users/me/messages/send")
+                {
+                    json_answer(json!({"id": "m-sent", "threadId": "t-1", "labelIds": ["SENT"]}))
                 } else if received.head.starts_with("POST ") {
                     json_answer(json!({
                         "access_token": "access-token-CANARY",
@@ -272,6 +277,15 @@ fn cases() -> Vec<Case> {
             stored: &[],
         },
         Case {
+            integration_id: "gmail_oauth",
+            parameters: json!({"client_id": "google-client", "client_secret": CLIENT_SECRET}),
+            extra: "&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fgmail.modify",
+            basic: false,
+            pkce: false,
+            account: None,
+            stored: &[],
+        },
+        Case {
             integration_id: "ebay_oauth",
             parameters: json!({
                 "client_id": "ebay-client",
@@ -345,6 +359,17 @@ fn each_oauth_type_is_authorized_against_a_mock_of_its_provider() {
                 "{id}: the browser goes to the stand-in: {}",
                 authorization.url
             );
+            if id == "gmail_oauth" {
+                // Without these Google gives no refresh token, or only the
+                // first time an account consents.
+                assert!(
+                    authorization
+                        .url
+                        .contains("access_type=offline&prompt=consent"),
+                    "{id}: offline access asked for: {}",
+                    authorization.url
+                );
+            }
             let received = tokio::spawn(runtara_dev::callback::receive(
                 callback,
                 Duration::from_secs(30),
@@ -426,17 +451,55 @@ fn each_oauth_type_is_authorized_against_a_mock_of_its_provider() {
             .iter()
             .position(|case| case.integration_id == "hubspot_oauth")
             .unwrap()];
-        let requests = hubspot.requests.lock().unwrap();
-        let api = requests
+        {
+            let requests = hubspot.requests.lock().unwrap();
+            let api = requests
+                .iter()
+                .find(|r| r.head.starts_with("GET /crm/v3/objects/contacts"))
+                .expect("the contacts request");
+            assert!(
+                api.head
+                    .to_ascii_lowercase()
+                    .contains("authorization: bearer access-token-canary"),
+                "{}",
+                api.head
+            );
+        }
+
+        // The Gmail agent sends through an OAuth connection: the message goes
+        // to Gmail's API as `raw`, with the access token seal attaches.
+        let sent = harness
+            .call(
+                "gmail",
+                "send-email",
+                json!({"to": "ada@example.com", "subject": "Hello", "text": "Hi"}),
+                Some(&connections["gmail_oauth"]),
+            )
+            .await;
+        match &sent {
+            Tested::Returned(output) => assert_eq!(output["id"], "m-sent", "{output}"),
+            other => panic!("{other:?}"),
+        }
+        let gmail = &mocks[cases
             .iter()
-            .find(|r| r.head.starts_with("GET /crm/v3/objects/contacts"))
-            .expect("the contacts request");
+            .position(|case| case.integration_id == "gmail_oauth")
+            .unwrap()];
+        let requests = gmail.requests.lock().unwrap();
+        let send = requests
+            .iter()
+            .find(|r| r.head.starts_with("POST /gmail/v1/users/me/messages/send"))
+            .expect("the send request");
         assert!(
-            api.head
+            send.head
                 .to_ascii_lowercase()
                 .contains("authorization: bearer access-token-canary"),
             "{}",
-            api.head
+            send.head
+        );
+        let body: Value = serde_json::from_str(&send.body).unwrap();
+        assert!(
+            body["raw"].as_str().is_some_and(|raw| raw.len() > 40),
+            "{body}"
         );
     });
 }
