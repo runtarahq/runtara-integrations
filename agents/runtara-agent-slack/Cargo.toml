@@ -20,12 +20,14 @@ base64 = { workspace = true }
 runtara-agent-macro = { workspace = true }
 runtara-dsl = { workspace = true }
 runtara-agent-kit = { workspace = true }
+runtara-workflow-api = { workspace = true }
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 runtara-http = { workspace = true, features = ["native"] }
 
 [target.'cfg(target_family = "wasm")'.dependencies]
 runtara-http = { workspace = true, features = ["wasi"] }
+runtara-workflow-sdk = { workspace = true }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt"] }

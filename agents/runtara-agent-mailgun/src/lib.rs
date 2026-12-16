@@ -254,6 +254,235 @@ pub async fn send_email(input: SendEmailInput) -> Result<SendEmailOutput, AgentE
 }
 
 // ============================================================================
+// Send Email With Blob Attachment
+// ============================================================================
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = "Send Email With Blob Input")]
+pub struct SendEmailWithBlobInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+
+    #[field(
+        display_name = "To",
+        description = "Recipient email address(es), comma-separated for multiple",
+        example = "user@example.com"
+    )]
+    pub to: String,
+
+    #[field(
+        display_name = "Subject",
+        description = "Email subject line",
+        example = "Invoice Attached"
+    )]
+    pub subject: String,
+
+    #[field(
+        display_name = "Attachment Blob",
+        description = "Canonical BlobRef object ({ \"$runtaraBlob\": \"blob_...\" }) or blob ID string to attach via multipart streaming"
+    )]
+    pub blob: Value,
+
+    #[field(
+        display_name = "Attachment Filename",
+        description = "Optional filename override for the attached file (defaults to the blob's filename)"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filename: Option<String>,
+
+    #[field(display_name = "Text Body", description = "Plain text email body")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+
+    #[field(
+        display_name = "HTML Body",
+        description = "HTML email body (takes precedence over text when both provided)"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub html: Option<String>,
+
+    #[field(
+        display_name = "From",
+        description = "Sender email address (defaults to noreply@{domain})"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub from: Option<String>,
+
+    #[field(display_name = "CC", description = "CC recipients, comma-separated")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cc: Option<String>,
+
+    #[field(display_name = "BCC", description = "BCC recipients, comma-separated")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bcc: Option<String>,
+
+    #[field(display_name = "Reply-To", description = "Reply-To email address")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reply_to: Option<String>,
+
+    #[field(
+        display_name = "Tags",
+        description = "Comma-separated tags for tracking"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<String>,
+}
+
+fn parse_blob_id(val: &Value) -> Result<String, AgentError> {
+    let id = val.as_str().or_else(|| {
+        val.as_object()
+            .and_then(|o| o.get(runtara_dsl::blob_ref::BLOB_REF_SENTINEL_KEY))
+            .and_then(Value::as_str)
+    });
+    match id {
+        Some(id) if runtara_dsl::blob_ref::validate_blob_id(id).is_ok() => Ok(id.to_owned()),
+        _ => Err(AgentError::permanent(
+            "INVALID_BLOB_REF",
+            "expected a canonical BlobRef object {\"$runtaraBlob\": \"blob_...\"} or valid blob ID string",
+        )),
+    }
+}
+
+#[capability(
+    id = "send-email-with-blob",
+    module = "mailgun",
+    display_name = "Send Email With Blob Attachment (Mailgun)",
+    description = "Send an email via Mailgun streaming a stored BlobRef directly as a multipart attachment on the host without buffering file bytes in WASM memory.",
+    side_effects = true,
+    rate_limited = true
+)]
+pub async fn send_email_with_blob(
+    input: SendEmailWithBlobInput,
+) -> Result<SendEmailOutput, AgentError> {
+    let connection = input._connection.as_ref().ok_or_else(|| {
+        AgentError::permanent(
+            "MAILGUN_MISSING_CONNECTION",
+            "MAILGUN capability invoked without a connection — add one in the step configuration",
+        )
+        .with_attr("integration", "MAILGUN")
+    })?;
+    let domain = connection.parameters["domain"].as_str().ok_or_else(|| {
+        AgentError::permanent(
+            "MAILGUN_MISSING_FIELD",
+            "MAILGUN connection parameters missing required field: domain",
+        )
+        .with_attr("integration", "MAILGUN")
+        .with_attr("field", "domain")
+    })?;
+    let blob_id = parse_blob_id(&input.blob)?;
+    let from = input
+        .from
+        .clone()
+        .unwrap_or_else(|| format!("noreply@{}", domain));
+
+    let mut extra_fields: Vec<(String, String)> = vec![
+        ("from".to_string(), from),
+        ("to".to_string(), input.to),
+        ("subject".to_string(), input.subject),
+    ];
+    if let Some(text) = input.text {
+        extra_fields.push(("text".to_string(), text));
+    }
+    if let Some(html) = input.html {
+        extra_fields.push(("html".to_string(), html));
+    }
+    if let Some(cc) = input.cc {
+        extra_fields.push(("cc".to_string(), cc));
+    }
+    if let Some(bcc) = input.bcc {
+        extra_fields.push(("bcc".to_string(), bcc));
+    }
+    if let Some(reply_to) = input.reply_to {
+        extra_fields.push(("h:Reply-To".to_string(), reply_to));
+    }
+    for tag in input
+        .tags
+        .as_deref()
+        .unwrap_or("")
+        .split(',')
+        .map(str::trim)
+        .filter(|t| !t.is_empty())
+    {
+        extra_fields.push(("o:tag".to_string(), tag.to_string()));
+    }
+
+    let req = runtara_workflow_api::BlobToHttpRequest {
+        destination: runtara_workflow_api::OutboundDestination::Connection(
+            runtara_workflow_api::ConnectionTarget {
+                connection_id: connection.connection_id.clone(),
+                url: format!("/v3/{domain}/messages"),
+                endpoint: None,
+                ai_provider: None,
+                aws_service: None,
+            },
+        ),
+        method: "POST".to_string(),
+        headers: Vec::new(),
+        body_mode: runtara_workflow_api::BlobUploadBodyMode::Multipart {
+            field_name: "attachment".to_string(),
+            filename: input.filename,
+            extra_fields,
+        },
+        timeout_ms: Some(120_000),
+        max_response_bytes: None,
+    };
+
+    #[cfg(target_arch = "wasm32")]
+    {
+        let resp = runtara_workflow_sdk::blob_to_http(&blob_id, &req)
+            .await
+            .map_err(|e| {
+                AgentError::transient("MAILGUN_BLOB_SEND_FAILED", e.to_string())
+                    .with_attr("integration", "MAILGUN")
+            })?;
+        let status = resp.status;
+        let body_text = resp.body_text.unwrap_or_default();
+        if !(200..300).contains(&status) {
+            let err = if status == 429 || (500..600).contains(&status) {
+                AgentError::transient(
+                    "MAILGUN_UPSTREAM_ERROR",
+                    format!("Mailgun HTTP {status}: {}", truncate(&body_text, 512)),
+                )
+            } else if status == 401 || status == 403 {
+                AgentError::permanent(
+                    "MAILGUN_UNAUTHORIZED",
+                    format!("Mailgun HTTP {status}: {}", truncate(&body_text, 512)),
+                )
+            } else {
+                AgentError::permanent(
+                    "MAILGUN_REQUEST_FAILED",
+                    format!("Mailgun HTTP {status}: {}", truncate(&body_text, 512)),
+                )
+            };
+            return Err(err.with_attr("integration", "MAILGUN"));
+        }
+        let resp_json: Value = serde_json::from_str(&body_text).map_err(|e| {
+            AgentError::permanent(
+                "MAILGUN_RESPONSE_PARSE_ERROR",
+                format!("failed to parse Mailgun response: {e}"),
+            )
+            .with_attr("integration", "MAILGUN")
+        })?;
+        Ok(SendEmailOutput {
+            id: resp_json["id"].as_str().unwrap_or("").to_string(),
+            message: resp_json["message"]
+                .as_str()
+                .unwrap_or("Queued")
+                .to_string(),
+        })
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = (blob_id, req);
+        Err(AgentError::permanent(
+            "HOST_REQUIRED",
+            "send-email-with-blob requires a component host",
+        ))
+    }
+}
+
+// ============================================================================
 // Helpers
 // ============================================================================
 
@@ -311,18 +540,28 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
 
     let caps: &[&'static CapabilityMeta] = &[
         &__CAPABILITY_META_SEND_EMAIL,
+        &__CAPABILITY_META_SEND_EMAIL_WITH_BLOB,
         &__CAPABILITY_META_GET_MESSAGE,
         &__CAPABILITY_META_DOWNLOAD_ATTACHMENT,
+        &__CAPABILITY_META_DOWNLOAD_ATTACHMENT_TO_BLOB,
     ];
     let input_types: HashMap<&'static str, &'static InputTypeMeta> = [
         (
             "SendEmailInput",
             &__INPUT_META_SendEmailInput as &InputTypeMeta,
         ),
+        (
+            "SendEmailWithBlobInput",
+            &__INPUT_META_SendEmailWithBlobInput,
+        ),
         ("GetMessageInput", &__INPUT_META_GetMessageInput),
         (
             "DownloadAttachmentInput",
             &__INPUT_META_DownloadAttachmentInput,
+        ),
+        (
+            "DownloadAttachmentToBlobInput",
+            &__INPUT_META_DownloadAttachmentToBlobInput,
         ),
     ]
     .into_iter()
@@ -336,6 +575,10 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         (
             "DownloadAttachmentOutput",
             &__OUTPUT_META_DownloadAttachmentOutput,
+        ),
+        (
+            "DownloadAttachmentToBlobOutput",
+            &__OUTPUT_META_DownloadAttachmentToBlobOutput,
         ),
     ]
     .into_iter()
@@ -372,7 +615,38 @@ runtara_agent_macro::agent_component!(
     agent = "mailgun",
     capabilities = [
         send_email,
+        send_email_with_blob,
         downloads::get_message,
         downloads::download_attachment,
+        downloads::download_attachment_to_blob,
     ],
 );
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn agent_info_registers_blob_capabilities() {
+        let info = agent_info();
+        let ids: Vec<&str> = info.capabilities.iter().map(|c| c.id.as_str()).collect();
+        assert!(ids.contains(&"download-attachment-to-blob"));
+        assert!(ids.contains(&"send-email-with-blob"));
+    }
+
+    #[test]
+    fn parse_blob_id_accepts_canonical_handle_and_rejects_invalid() {
+        let valid = json!({
+            "$runtaraBlob": "blob_0123456789abcdef0123456789abcdef",
+            "contentType": "application/pdf",
+            "sizeBytes": 42
+        });
+        assert_eq!(
+            parse_blob_id(&valid).unwrap(),
+            "blob_0123456789abcdef0123456789abcdef"
+        );
+        assert!(parse_blob_id(&json!({"$runtaraBlob": "bad"})).is_err());
+        assert!(parse_blob_id(&json!({})).is_err());
+    }
+}

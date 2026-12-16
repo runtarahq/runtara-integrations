@@ -627,3 +627,421 @@ pub async fn list_all_files(input: ListAllFilesInput) -> Result<ListAllFilesOutp
     )
     .await
 }
+
+// ============================================================================
+// download-to-blob & upload-from-blob (host-streamed BlobRef)
+// ============================================================================
+
+fn parse_blob_id(val: &Value) -> Result<String, AgentError> {
+    let id = val.as_str().or_else(|| {
+        val.as_object()
+            .and_then(|o| o.get(runtara_dsl::blob_ref::BLOB_REF_SENTINEL_KEY))
+            .and_then(Value::as_str)
+    });
+    match id {
+        Some(id) if runtara_dsl::blob_ref::validate_blob_id(id).is_ok() => Ok(id.to_owned()),
+        _ => Err(AgentError::permanent(
+            "INVALID_BLOB_REF",
+            "expected a canonical BlobRef object {\"$runtaraBlob\": \"blob_...\"} or valid blob ID string",
+        )),
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = "Download to Blob")]
+pub struct DownloadToBlobInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+
+    #[field(
+        display_name = "Path",
+        description = "Path (starting with `/`), file ID (`id:...`), or revision (`rev:...`) of the file to download.",
+        example = "/Documents/invoice.pdf"
+    )]
+    pub path: String,
+
+    #[field(
+        display_name = "Filename",
+        description = "Optional filename override for the stored BlobRef (defaults to path basename)."
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filename: Option<String>,
+
+    #[field(
+        display_name = "Content Type",
+        description = "Optional MIME type override."
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+
+    #[field(
+        display_name = "Maximum Bytes",
+        description = "Optional maximum download size in bytes."
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_bytes: Option<u64>,
+
+    #[field(
+        display_name = "Idempotency Key",
+        description = "Optional idempotency key for retry deduplication."
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idempotency_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, CapabilityOutput)]
+#[capability_output(display_name = "DownloadToBlobOutput")]
+pub struct DownloadToBlobOutput {
+    #[field(
+        display_name = "Blob",
+        description = "Canonical opaque BlobRef JSON object ({ \"$runtaraBlob\", \"filename\", \"contentType\", \"sizeBytes\", \"sha256\" })."
+    )]
+    pub blob: Value,
+
+    #[field(
+        display_name = "Metadata",
+        description = "Dropbox file metadata parsed from the `Dropbox-API-Result` response header when present."
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<FileMetadata>,
+}
+
+impl DownloadToBlobInput {
+    /// Builds the `BlobFromHttpRequest` targeting `content.dropboxapi.com/2/files/download`.
+    pub fn blob_request(
+        &self,
+        connection_id: &str,
+    ) -> Result<runtara_workflow_api::BlobFromHttpRequest, AgentError> {
+        if self.path.is_empty() {
+            return Err(AgentError::permanent(
+                "DROPBOX_INVALID_PATH",
+                "Download `path` must not be empty",
+            ));
+        }
+        let api_arg = kit::encode_dropbox_api_arg(&json!({ "path": self.path }), PREFIX)?;
+        let filename = self.filename.clone().or_else(|| {
+            self.path
+                .rsplit('/')
+                .next()
+                .filter(|s| !s.is_empty() && !s.starts_with("id:") && !s.starts_with("rev:"))
+                .map(str::to_owned)
+        });
+        Ok(runtara_workflow_api::BlobFromHttpRequest {
+            destination: runtara_workflow_api::OutboundDestination::Connection(
+                runtara_workflow_api::ConnectionTarget {
+                    connection_id: connection_id.to_owned(),
+                    url: "/2/files/download".to_string(),
+                    endpoint: Some("content".to_string()),
+                    ai_provider: None,
+                    aws_service: None,
+                },
+            ),
+            method: "POST".to_string(),
+            headers: vec![("Dropbox-API-Arg".to_string(), api_arg)],
+            body_base64: None,
+            timeout_ms: Some(120_000),
+            max_bytes: self.max_bytes,
+            filename,
+            content_type: self.content_type.clone(),
+            idempotency_key: self.idempotency_key.clone(),
+        })
+    }
+}
+
+#[capability(
+    id = "download-to-blob",
+    module = "dropbox",
+    display_name = "Download to BlobRef",
+    description = "Stream a Dropbox file directly into Runtara BlobStore on the host via `content.dropboxapi.com` without buffering bytes in WASM memory, returning an opaque BlobRef and file metadata.",
+    side_effects = false,
+    rate_limited = true
+)]
+pub async fn download_to_blob(
+    input: DownloadToBlobInput,
+) -> Result<DownloadToBlobOutput, AgentError> {
+    let connection = kit::require_connection(&input._connection, PREFIX)?;
+    let req = input.blob_request(&connection.connection_id)?;
+
+    #[cfg(target_arch = "wasm32")]
+    {
+        let resp = runtara_workflow_sdk::blob_from_http(&req)
+            .await
+            .map_err(|e| AgentError::transient("DROPBOX_BLOB_DOWNLOAD_FAILED", e.to_string()))?;
+        let metadata = resp
+            .headers
+            .iter()
+            .find(|(k, _)| k.eq_ignore_ascii_case("dropbox-api-result"))
+            .and_then(|(_, v)| serde_json::from_str::<FileMetadata>(v).ok());
+        let blob = serde_json::to_value(&resp.blob)
+            .map_err(|e| AgentError::permanent("DROPBOX_BLOB_ENCODE", e.to_string()))?;
+        Ok(DownloadToBlobOutput { blob, metadata })
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = req;
+        Err(AgentError::permanent(
+            "HOST_REQUIRED",
+            "download-to-blob requires a component host",
+        ))
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = "Upload From Blob")]
+pub struct UploadFromBlobInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+
+    #[field(
+        display_name = "Path",
+        description = "Destination file path in Dropbox starting with `/` (e.g. `/Documents/invoice.pdf`), a file ID (`id:...`), or a namespace path (`ns:...`).",
+        example = "/Documents/invoice.pdf"
+    )]
+    pub path: String,
+
+    #[field(
+        display_name = "Blob",
+        description = "Canonical BlobRef object ({ \"$runtaraBlob\": \"blob_...\" }) or blob ID string."
+    )]
+    pub blob: Value,
+
+    #[field(
+        display_name = "Write Mode",
+        description = "Conflict strategy when a file already exists: `add` (default), `overwrite`, or `update`.",
+        default = r#""add""#
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mode: Option<String>,
+
+    #[field(
+        display_name = "Update Revision",
+        description = "Current file revision (`rev`), required when `mode` is `update`."
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub update_rev: Option<String>,
+
+    #[field(
+        display_name = "Autorename",
+        description = "If true, Dropbox automatically renames the file on conflict.",
+        default = "false"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub autorename: Option<bool>,
+
+    #[field(
+        display_name = "Mute",
+        description = "If true, suppress desktop/mobile client notifications for this upload.",
+        default = "false"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mute: Option<bool>,
+
+    #[field(
+        display_name = "Strict Conflict",
+        description = "If true, enforce stricter conflict detection even when file contents are identical.",
+        default = "false"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub strict_conflict: Option<bool>,
+
+    #[field(
+        display_name = "Client Modified",
+        description = "Optional client modification timestamp in ISO-8601 UTC format."
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub client_modified: Option<String>,
+}
+
+impl UploadFromBlobInput {
+    /// Builds `(blob_id, BlobToHttpRequest)` targeting `content.dropboxapi.com/2/files/upload`.
+    pub fn blob_request(
+        &self,
+        connection_id: &str,
+    ) -> Result<(String, runtara_workflow_api::BlobToHttpRequest), AgentError> {
+        let path = self.path.as_str();
+        if !is_valid_upload_path(path) {
+            return Err(AgentError::permanent(
+                "DROPBOX_INVALID_PATH",
+                "Upload `path` must start with `/`, `id:`, or `ns:<namespace_id>` \
+                 (e.g. `/Documents/report.txt`)",
+            ));
+        }
+        let blob_id = parse_blob_id(&self.blob)?;
+        let mode_value = match self.mode.as_deref().unwrap_or("add") {
+            "add" => Value::String("add".to_string()),
+            "overwrite" => Value::String("overwrite".to_string()),
+            "update" => {
+                let rev = self
+                    .update_rev
+                    .as_deref()
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .ok_or_else(|| {
+                        AgentError::permanent(
+                            "DROPBOX_INVALID_REQUEST",
+                            "`update_rev` is required when `mode` is `update`",
+                        )
+                    })?;
+                json!({ ".tag": "update", "update": rev })
+            }
+            other => {
+                return Err(AgentError::permanent(
+                    "DROPBOX_INVALID_REQUEST",
+                    format!(
+                        "Unsupported write `mode` `{other}`; expected `add`, `overwrite`, or \
+                         `update`"
+                    ),
+                ));
+            }
+        };
+
+        let mut arg = Map::new();
+        arg.insert("path".to_string(), Value::String(path.to_string()));
+        arg.insert("mode".to_string(), mode_value);
+        if let Some(autorename) = self.autorename {
+            arg.insert("autorename".to_string(), Value::Bool(autorename));
+        }
+        if let Some(mute) = self.mute {
+            arg.insert("mute".to_string(), Value::Bool(mute));
+        }
+        if let Some(strict_conflict) = self.strict_conflict {
+            arg.insert("strict_conflict".to_string(), Value::Bool(strict_conflict));
+        }
+        if let Some(client_modified) = &self.client_modified {
+            arg.insert(
+                "client_modified".to_string(),
+                Value::String(client_modified.clone()),
+            );
+        }
+
+        let api_arg = kit::encode_dropbox_api_arg(&Value::Object(arg), PREFIX)?;
+        let req = runtara_workflow_api::BlobToHttpRequest {
+            destination: runtara_workflow_api::OutboundDestination::Connection(
+                runtara_workflow_api::ConnectionTarget {
+                    connection_id: connection_id.to_owned(),
+                    url: "/2/files/upload".to_string(),
+                    endpoint: Some("content".to_string()),
+                    ai_provider: None,
+                    aws_service: None,
+                },
+            ),
+            method: "POST".to_string(),
+            headers: vec![
+                ("Dropbox-API-Arg".to_string(), api_arg),
+                (
+                    "Content-Type".to_string(),
+                    "application/octet-stream".to_string(),
+                ),
+            ],
+            body_mode: runtara_workflow_api::BlobUploadBodyMode::Raw,
+            timeout_ms: Some(kit::MAX_CONTENT_TIMEOUT_MS),
+            max_response_bytes: None,
+        };
+        Ok((blob_id, req))
+    }
+}
+
+#[capability(
+    id = "upload-from-blob",
+    module = "dropbox",
+    display_name = "Upload From BlobRef",
+    description = "Stream a stored BlobRef directly to Dropbox via `content.dropboxapi.com` on the host without buffering file bytes in WASM memory.",
+    side_effects = true,
+    rate_limited = true
+)]
+pub async fn upload_from_blob(input: UploadFromBlobInput) -> Result<FileMetadata, AgentError> {
+    let connection = kit::require_connection(&input._connection, PREFIX)?;
+    let (blob_id, req) = input.blob_request(&connection.connection_id)?;
+
+    #[cfg(target_arch = "wasm32")]
+    {
+        let resp = runtara_workflow_sdk::blob_to_http(&blob_id, &req)
+            .await
+            .map_err(|e| AgentError::transient("DROPBOX_BLOB_UPLOAD_FAILED", e.to_string()))?;
+        let body_text = resp.body_text.unwrap_or_default();
+        if !(200..300).contains(&resp.status) {
+            return Err(AgentError::permanent(
+                format!("DROPBOX_HTTP_{}", resp.status),
+                format!("Dropbox upload failed (HTTP {}): {body_text}", resp.status),
+            ));
+        }
+        serde_json::from_str::<FileMetadata>(&body_text).map_err(|e| {
+            AgentError::permanent(
+                "DROPBOX_INVALID_RESPONSE",
+                format!("Could not parse Dropbox upload response as FileMetadata: {e}"),
+            )
+        })
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = (blob_id, req);
+        Err(AgentError::permanent(
+            "HOST_REQUIRED",
+            "upload-from-blob requires a component host",
+        ))
+    }
+}
+
+#[cfg(test)]
+mod blob_tests {
+    use super::*;
+
+    #[test]
+    fn download_to_blob_request_uses_content_endpoint_and_api_arg() {
+        let input = DownloadToBlobInput {
+            _connection: None,
+            path: "/Docs/invoice.pdf".into(),
+            filename: None,
+            content_type: None,
+            max_bytes: Some(1_048_576),
+            idempotency_key: Some("k1".into()),
+        };
+        let req = input.blob_request("conn_dbx").unwrap();
+        assert_eq!(req.method, "POST");
+        assert_eq!(req.filename.as_deref(), Some("invoice.pdf"));
+        assert!(req.headers.iter().any(|(k, _)| k == "Dropbox-API-Arg"));
+        match req.destination {
+            runtara_workflow_api::OutboundDestination::Connection(t) => {
+                assert_eq!(t.connection_id, "conn_dbx");
+                assert_eq!(t.endpoint.as_deref(), Some("content"));
+                assert_eq!(t.url, "/2/files/download");
+            }
+            _ => panic!("expected Connection destination"),
+        }
+    }
+
+    #[test]
+    fn upload_from_blob_validates_path_mode_and_blob_ref() {
+        let valid_blob = json!({
+            "$runtaraBlob": "blob_0123456789abcdef0123456789abcdef",
+            "contentType": "application/pdf",
+            "sizeBytes": 123
+        });
+        let input = UploadFromBlobInput {
+            _connection: None,
+            path: "/Docs/invoice.pdf".into(),
+            blob: valid_blob.clone(),
+            mode: Some("overwrite".into()),
+            update_rev: None,
+            autorename: Some(true),
+            mute: None,
+            strict_conflict: None,
+            client_modified: None,
+        };
+        let (blob_id, req) = input.blob_request("conn_dbx").unwrap();
+        assert_eq!(blob_id, "blob_0123456789abcdef0123456789abcdef");
+        assert_eq!(req.method, "POST");
+        assert!(req.headers.iter().any(|(k, _)| k == "Dropbox-API-Arg"));
+
+        let bad_blob = UploadFromBlobInput {
+            blob: json!("not-a-blob"),
+            ..input
+        };
+        assert_eq!(
+            bad_blob.blob_request("conn_dbx").unwrap_err().code,
+            "INVALID_BLOB_REF"
+        );
+    }
+}

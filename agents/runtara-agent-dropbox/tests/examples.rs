@@ -205,6 +205,7 @@ fn agent_metadata_exposes_all_capabilities_side_effects_and_typed_outputs() {
         "get-current-account",
         "get-space-usage",
         "download-file",
+        "download-to-blob",
         "list-all-files",
     ];
     let expected_writes = [
@@ -216,6 +217,7 @@ fn agent_metadata_exposes_all_capabilities_side_effects_and_typed_outputs() {
         "create-shared-link",
         "revoke-shared-link",
         "upload-file",
+        "upload-from-blob",
     ];
 
     assert_eq!(by_id.len(), expected_reads.len() + expected_writes.len());

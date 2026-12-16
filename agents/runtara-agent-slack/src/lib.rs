@@ -634,6 +634,208 @@ pub async fn upload_file(input: UploadFileInput) -> Result<UploadFileOutput, Age
 }
 
 // ============================================================================
+// Upload File From BlobRef
+// ============================================================================
+
+#[derive(Debug, Serialize, Deserialize, CapabilityInput)]
+#[capability_input(display_name = "Upload File From Blob Input")]
+pub struct UploadFileFromBlobInput {
+    #[field(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub _connection: Option<RawConnection>,
+
+    #[field(
+        display_name = "Channel",
+        description = "Channel ID (e.g. C0123456789) to share the file in",
+        example = "C0123456789"
+    )]
+    pub channel: String,
+
+    #[field(
+        display_name = "Blob",
+        description = "Canonical BlobRef object ({ \"$runtaraBlob\": \"blob_...\" }) or blob ID string"
+    )]
+    pub blob: Value,
+
+    #[field(
+        display_name = "Filename",
+        description = "Optional filename override (defaults to the blob's filename)"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filename: Option<String>,
+
+    #[field(
+        display_name = "Title",
+        description = "Display title for the file in Slack (defaults to filename)"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+
+    #[field(
+        display_name = "Initial Comment",
+        description = "Optional message posted alongside the file"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub initial_comment: Option<String>,
+
+    #[field(
+        display_name = "Content Type",
+        description = "Optional MIME type override (defaults to the blob's contentType)"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+
+    #[field(
+        display_name = "Thread Timestamp",
+        description = "Thread timestamp to upload the file as a threaded reply"
+    )]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thread_ts: Option<String>,
+}
+
+fn parse_blob_id(val: &Value) -> Result<String, AgentError> {
+    let id = val.as_str().or_else(|| {
+        val.as_object()
+            .and_then(|o| o.get(runtara_dsl::blob_ref::BLOB_REF_SENTINEL_KEY))
+            .and_then(Value::as_str)
+    });
+    match id {
+        Some(id) if runtara_dsl::blob_ref::validate_blob_id(id).is_ok() => Ok(id.to_owned()),
+        _ => Err(AgentError::permanent(
+            "INVALID_BLOB_REF",
+            "expected a canonical BlobRef object {\"$runtaraBlob\": \"blob_...\"} or valid blob ID string",
+        )),
+    }
+}
+
+#[capability(
+    id = "upload-file-from-blob",
+    module = "slack",
+    display_name = "Upload File From BlobRef",
+    description = "Upload a stored BlobRef to a Slack channel using Slack V2 upload API, streaming file bytes directly from Runtara BlobStore on the host without loading bytes into WASM memory.",
+    side_effects = true,
+    rate_limited = true
+)]
+pub async fn upload_file_from_blob(
+    input: UploadFileFromBlobInput,
+) -> Result<UploadFileOutput, AgentError> {
+    let connection = input._connection.as_ref().ok_or_else(|| {
+        AgentError::permanent(
+            "SLACK_MISSING_CONNECTION",
+            "SLACK capability invoked without a connection — add one in the step configuration",
+        )
+        .with_attr("integration", "SLACK")
+    })?;
+    let blob_id = parse_blob_id(&input.blob)?;
+
+    #[cfg(target_arch = "wasm32")]
+    {
+        let meta = runtara_workflow_sdk::blob_meta(&blob_id)
+            .await
+            .map_err(|e| {
+                AgentError::transient("SLACK_BLOB_META_FAILED", e.to_string())
+                    .with_attr("integration", "SLACK")
+            })?;
+        let filename = input
+            .filename
+            .clone()
+            .or(meta.filename)
+            .unwrap_or_else(|| format!("{blob_id}.bin"));
+        let content_type = input.content_type.clone().unwrap_or(meta.content_type);
+
+        // Step 1: Request presigned upload URL from Slack using exact byte length from blob_meta.
+        let get_url_body = json!({
+            "filename": filename,
+            "length": meta.size_bytes,
+        });
+        let url_resp =
+            slack_api_call("files.getUploadURLExternal", connection, &get_url_body).await?;
+        let upload_url = url_resp["upload_url"].as_str().ok_or_else(|| {
+            AgentError::permanent(
+                "SLACK_MISSING_UPLOAD_URL",
+                "Slack did not return an upload_url",
+            )
+            .with_attr("integration", "SLACK")
+        })?;
+        let file_id = url_resp["file_id"].as_str().ok_or_else(|| {
+            AgentError::permanent("SLACK_MISSING_FILE_ID", "Slack did not return a file_id")
+                .with_attr("integration", "SLACK")
+        })?;
+
+        // Step 2: Stream blob bytes directly from host BlobStore to Slack's presigned URL.
+        let req = runtara_workflow_api::BlobToHttpRequest {
+            destination: runtara_workflow_api::OutboundDestination::Public(upload_url.to_owned()),
+            method: "POST".to_string(),
+            headers: vec![("Content-Type".to_string(), content_type)],
+            body_mode: runtara_workflow_api::BlobUploadBodyMode::Raw,
+            timeout_ms: Some(UPLOAD_TIMEOUT_MS),
+            max_response_bytes: None,
+        };
+        let upload_resp = runtara_workflow_sdk::blob_to_http(&blob_id, &req)
+            .await
+            .map_err(|e| {
+                AgentError::transient("SLACK_BLOB_UPLOAD_FAILED", e.to_string())
+                    .with_attr("integration", "SLACK")
+            })?;
+        if !(200..300).contains(&upload_resp.status) {
+            let body_str = upload_resp.body_text.unwrap_or_default();
+            let err = if upload_resp.status == 429 || (500..600).contains(&upload_resp.status) {
+                AgentError::transient(
+                    "SLACK_UPLOAD_SERVER_ERROR",
+                    format!("HTTP {}: {}", upload_resp.status, truncate(&body_str, 512)),
+                )
+            } else {
+                AgentError::permanent(
+                    format!("SLACK_UPLOAD_HTTP_{}", upload_resp.status),
+                    format!("HTTP {}: {}", upload_resp.status, truncate(&body_str, 512)),
+                )
+            };
+            return Err(err.with_attr("integration", "SLACK"));
+        }
+
+        // Step 3: Complete the upload and share to channel.
+        let title = input.title.clone().unwrap_or_else(|| filename.clone());
+        let mut complete_body = json!({
+            "files": [{"id": file_id, "title": title}],
+            "channel_id": input.channel,
+        });
+        if let Some(ref comment) = input.initial_comment {
+            complete_body["initial_comment"] = json!(comment);
+        }
+        if let Some(ref thread_ts) = input.thread_ts {
+            complete_body["thread_ts"] = json!(thread_ts);
+        }
+        let complete_resp =
+            slack_api_call("files.completeUploadExternal", connection, &complete_body).await?;
+        let files = complete_resp["files"].as_array();
+        let returned_id = files
+            .and_then(|f| f.first())
+            .and_then(|f| f["id"].as_str())
+            .unwrap_or(file_id)
+            .to_string();
+        let returned_title = files
+            .and_then(|f| f.first())
+            .and_then(|f| f["title"].as_str())
+            .unwrap_or(&title)
+            .to_string();
+
+        Ok(UploadFileOutput {
+            ok: true,
+            file_id: returned_id,
+            title: returned_title,
+        })
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = (connection, blob_id);
+        Err(AgentError::permanent(
+            "HOST_REQUIRED",
+            "upload-file-from-blob requires a component host",
+        ))
+    }
+}
+
+// ============================================================================
 // Helpers
 // ============================================================================
 
@@ -667,8 +869,10 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         &__CAPABILITY_META_SEND_MESSAGE,
         &__CAPABILITY_META_ADD_REACTION,
         &__CAPABILITY_META_UPLOAD_FILE,
+        &__CAPABILITY_META_UPLOAD_FILE_FROM_BLOB,
         &__CAPABILITY_META_GET_FILE_INFO,
         &__CAPABILITY_META_DOWNLOAD_FILE,
+        &__CAPABILITY_META_DOWNLOAD_FILE_TO_BLOB,
     ];
     let input_types: HashMap<&'static str, &'static InputTypeMeta> = [
         (
@@ -677,8 +881,16 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         ),
         ("AddReactionInput", &__INPUT_META_AddReactionInput),
         ("UploadFileInput", &__INPUT_META_UploadFileInput),
+        (
+            "UploadFileFromBlobInput",
+            &__INPUT_META_UploadFileFromBlobInput,
+        ),
         ("GetFileInfoInput", &__INPUT_META_GetFileInfoInput),
         ("DownloadFileInput", &__INPUT_META_DownloadFileInput),
+        (
+            "DownloadFileToBlobInput",
+            &__INPUT_META_DownloadFileToBlobInput,
+        ),
     ]
     .into_iter()
     .collect();
@@ -691,6 +903,10 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         ("UploadFileOutput", &__OUTPUT_META_UploadFileOutput),
         ("GetFileInfoOutput", &__OUTPUT_META_GetFileInfoOutput),
         ("DownloadFileOutput", &__OUTPUT_META_DownloadFileOutput),
+        (
+            "DownloadFileToBlobOutput",
+            &__OUTPUT_META_DownloadFileToBlobOutput,
+        ),
     ]
     .into_iter()
     .collect();
@@ -728,8 +944,10 @@ runtara_agent_macro::agent_component!(
         send_message,
         add_reaction,
         upload_file,
+        upload_file_from_blob,
         downloads::get_file_info,
         downloads::download_file,
+        downloads::download_file_to_blob,
     ],
 );
 
@@ -746,7 +964,17 @@ mod tests {
             .find(|capability| capability.id == "add-reaction")
             .expect("add-reaction capability should be registered");
 
-        assert_eq!(info.capabilities.len(), 5);
+        assert_eq!(info.capabilities.len(), 7);
+        assert!(
+            info.capabilities
+                .iter()
+                .any(|c| c.id == "download-file-to-blob")
+        );
+        assert!(
+            info.capabilities
+                .iter()
+                .any(|c| c.id == "upload-file-from-blob")
+        );
         assert_eq!(
             capability
                 .inputs

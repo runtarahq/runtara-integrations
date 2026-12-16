@@ -3190,6 +3190,8 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         &__CAPABILITY_META_GET_SPACE_USAGE,
         &crate::custom::__CAPABILITY_META_UPLOAD_FILE,
         &crate::custom::__CAPABILITY_META_DOWNLOAD_FILE,
+        &crate::custom::__CAPABILITY_META_DOWNLOAD_TO_BLOB,
+        &crate::custom::__CAPABILITY_META_UPLOAD_FROM_BLOB,
         &crate::custom::__CAPABILITY_META_LIST_ALL_FILES,
     ];
 
@@ -3270,6 +3272,14 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         (
             "DownloadFileInput",
             &crate::custom::__INPUT_META_DownloadFileInput as &InputTypeMeta,
+        ),
+        (
+            "DownloadToBlobInput",
+            &crate::custom::__INPUT_META_DownloadToBlobInput as &InputTypeMeta,
+        ),
+        (
+            "UploadFromBlobInput",
+            &crate::custom::__INPUT_META_UploadFromBlobInput as &InputTypeMeta,
         ),
         (
             "ListAllFilesInput",
@@ -3451,6 +3461,10 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
             &crate::custom::__OUTPUT_META_DownloadFileOutput as &OutputTypeMeta,
         ),
         (
+            "DownloadToBlobOutput",
+            &crate::custom::__OUTPUT_META_DownloadToBlobOutput as &OutputTypeMeta,
+        ),
+        (
             "ListAllFilesOutput",
             &crate::custom::__OUTPUT_META_ListAllFilesOutput as &OutputTypeMeta,
         ),
@@ -3504,6 +3518,8 @@ runtara_agent_macro::agent_component!(
         get_space_usage,
         crate::custom::upload_file,
         crate::custom::download_file,
+        crate::custom::download_to_blob,
+        crate::custom::upload_from_blob,
         crate::custom::list_all_files,
     ],
 );

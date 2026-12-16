@@ -46,6 +46,12 @@ custom_capabilities:
   - function: download_file
     input: DownloadFileInput
     outputs: [DownloadFileOutput]
+  - function: download_to_blob
+    input: DownloadToBlobInput
+    outputs: [DownloadToBlobOutput]
+  - function: upload_from_blob
+    input: UploadFromBlobInput
+    outputs: []
   - function: list_all_files
     input: ListAllFilesInput
     outputs: [ListAllFilesOutput]
