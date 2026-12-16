@@ -28,6 +28,7 @@ runtara-agent-espocrm = { path = "../../agents/runtara-agent-espocrm" }
 runtara-agent-freshbooks = { path = "../../agents/runtara-agent-freshbooks" }
 runtara-agent-freshdesk = { path = "../../agents/runtara-agent-freshdesk" }
 runtara-agent-gmail = { path = "../../agents/runtara-agent-gmail" }
+runtara-agent-google-sheets = { path = "../../agents/runtara-agent-google-sheets" }
 runtara-agent-hubspot = { path = "../../agents/runtara-agent-hubspot" }
 runtara-agent-invoiceninja = { path = "../../agents/runtara-agent-invoiceninja" }
 runtara-agent-jira = { path = "../../agents/runtara-agent-jira" }

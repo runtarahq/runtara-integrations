@@ -36,7 +36,7 @@ fn send_input(value: Value) -> SendEmailInput {
 fn the_agent_lists_its_capabilities_for_the_connection_type() {
     let info = runtara_agent_gmail::agent_info();
     assert_eq!(info.id, "gmail");
-    assert_eq!(info.integration_ids, ["gmail_oauth"]);
+    assert_eq!(info.integration_ids, ["google_oauth"]);
     let ids: Vec<&str> = info.capabilities.iter().map(|c| c.id.as_str()).collect();
     for id in [
         "send-email",
@@ -88,6 +88,7 @@ fn a_plain_message_is_one_text_part() {
     let request = input.request().unwrap();
     assert_eq!(request.method(), "POST");
     assert_eq!(request.path(), "/gmail/v1/users/me/messages/send");
+    assert_eq!(request.selected_endpoint(), Some("gmail"));
     let (body, mime) = decoded_raw(&request);
     assert!(body.get("threadId").is_none());
     assert!(mime.contains("To: ada@example.com, \"Babbage, Charles\" <charles@example.com>\r\n"));
@@ -237,6 +238,14 @@ fn a_reply_answers_the_sender_in_the_thread() {
         serde_json::from_value(json!({"message_id": "m1", "text": "Thanks"})).unwrap();
     let original_request = input.original_request().unwrap();
     assert_eq!(original_request.path(), "/gmail/v1/users/me/messages/m1");
+    assert_eq!(original_request.selected_endpoint(), Some("gmail"));
+    assert_eq!(
+        runtara_agent_gmail::profile_request().selected_endpoint(),
+        Some("gmail")
+    );
+    // The generated operations go to Gmail's endpoint too.
+    let listed: runtara_agent_gmail::ListMessagesInput = serde_json::from_value(json!({})).unwrap();
+    assert_eq!(listed.request().unwrap().selected_endpoint(), Some("gmail"));
     assert!(
         original_request
             .query_pairs()

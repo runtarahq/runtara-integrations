@@ -141,6 +141,14 @@ async fn mock(extra: &'static str) -> Mock {
                         "HTTP/1.1 302 Found\r\nlocation: {redirect}?code=vendor-code&state={}{extra}\r\ncontent-length: 0\r\nconnection: close\r\n\r\n",
                         asked["state"]
                     )
+                } else if received.head.starts_with("GET /v4/spreadsheets/") {
+                    json_answer(json!({"values": [["SKU", "Qty"]]}))
+                } else if received.head.starts_with("POST /v4/spreadsheets/")
+                    && target.contains(":append")
+                {
+                    json_answer(
+                        json!({"updates": {"updatedRange": "'Orders'!A2:B2", "updatedRows": 1}}),
+                    )
                 } else if received
                     .head
                     .starts_with("POST /gmail/v1/users/me/messages/send")
@@ -277,7 +285,7 @@ fn cases() -> Vec<Case> {
             stored: &[],
         },
         Case {
-            integration_id: "gmail_oauth",
+            integration_id: "google_oauth",
             parameters: json!({"client_id": "google-client", "client_secret": CLIENT_SECRET}),
             extra: "&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fgmail.modify",
             basic: false,
@@ -359,7 +367,7 @@ fn each_oauth_type_is_authorized_against_a_mock_of_its_provider() {
                 "{id}: the browser goes to the stand-in: {}",
                 authorization.url
             );
-            if id == "gmail_oauth" {
+            if id == "google_oauth" {
                 // Without these Google gives no refresh token, or only the
                 // first time an account consents.
                 assert!(
@@ -473,7 +481,7 @@ fn each_oauth_type_is_authorized_against_a_mock_of_its_provider() {
                 "gmail",
                 "send-email",
                 json!({"to": "ada@example.com", "subject": "Hello", "text": "Hi"}),
-                Some(&connections["gmail_oauth"]),
+                Some(&connections["google_oauth"]),
             )
             .await;
         match &sent {
@@ -482,24 +490,54 @@ fn each_oauth_type_is_authorized_against_a_mock_of_its_provider() {
         }
         let gmail = &mocks[cases
             .iter()
-            .position(|case| case.integration_id == "gmail_oauth")
+            .position(|case| case.integration_id == "google_oauth")
             .unwrap()];
+        {
+            let requests = gmail.requests.lock().unwrap();
+            let send = requests
+                .iter()
+                .find(|r| r.head.starts_with("POST /gmail/v1/users/me/messages/send"))
+                .expect("the send request");
+            assert!(
+                send.head
+                    .to_ascii_lowercase()
+                    .contains("authorization: bearer access-token-canary"),
+                "{}",
+                send.head
+            );
+            let body: Value = serde_json::from_str(&send.body).unwrap();
+            assert!(
+                body["raw"].as_str().is_some_and(|raw| raw.len() > 40),
+                "{body}"
+            );
+        }
+
+        // The Sheets agent uses the same connection, on its `sheets` endpoint:
+        // the token reaches Sheets' host too.
+        let appended = harness
+            .call(
+                "google-sheets",
+                "append-rows",
+                json!({"spreadsheet_id": "abc", "sheet": "Orders", "rows": [{"SKU": "A-1", "Qty": 3}]}),
+                Some(&connections["google_oauth"]),
+            )
+            .await;
+        match &appended {
+            Tested::Returned(output) => assert_eq!(output["first_row"], 2, "{output}"),
+            other => panic!("{other:?}"),
+        }
         let requests = gmail.requests.lock().unwrap();
-        let send = requests
+        let append = requests
             .iter()
-            .find(|r| r.head.starts_with("POST /gmail/v1/users/me/messages/send"))
-            .expect("the send request");
+            .find(|r| r.head.starts_with("POST /v4/spreadsheets/abc/values/"))
+            .expect("the append request");
         assert!(
-            send.head
+            append
+                .head
                 .to_ascii_lowercase()
                 .contains("authorization: bearer access-token-canary"),
             "{}",
-            send.head
-        );
-        let body: Value = serde_json::from_str(&send.body).unwrap();
-        assert!(
-            body["raw"].as_str().is_some_and(|raw| raw.len() > 40),
-            "{body}"
+            append.head
         );
     });
 }

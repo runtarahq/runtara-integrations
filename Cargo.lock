@@ -995,6 +995,7 @@ dependencies = [
  "runtara-agent-freshbooks",
  "runtara-agent-freshdesk",
  "runtara-agent-gmail",
+ "runtara-agent-google-sheets",
  "runtara-agent-hubspot",
  "runtara-agent-invoiceninja",
  "runtara-agent-jira",
@@ -3529,6 +3530,20 @@ dependencies = [
 
 [[package]]
 name = "runtara-agent-gmail"
+version = "0.0.0"
+dependencies = [
+ "base64 0.22.1",
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
+name = "runtara-agent-google-sheets"
 version = "0.0.0"
 dependencies = [
  "base64 0.22.1",

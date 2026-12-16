@@ -284,7 +284,7 @@ impl SendEmailInput {
     /// The request `send-email` sends.
     pub fn request(&self) -> Result<kit::Request, AgentError> {
         let raw = raw_message(&self.email()?, true)?;
-        kit::Request::new("POST", "/gmail/v1/users/me/messages/send".into())
+        kit::gmail("POST", "/gmail/v1/users/me/messages/send")
             .timeout_ms(SEND_TIMEOUT_MS)
             .json(&message_body(raw, self.thread_id.as_deref()), PREFIX)
     }
@@ -294,7 +294,7 @@ impl CreateDraftInput {
     /// The request `create-draft` sends.
     pub fn request(&self) -> Result<kit::Request, AgentError> {
         let raw = raw_message(&self.email()?, false)?;
-        kit::Request::new("POST", "/gmail/v1/users/me/drafts".into())
+        kit::gmail("POST", "/gmail/v1/users/me/drafts")
             .timeout_ms(SEND_TIMEOUT_MS)
             .json(
                 &json!({ "message": message_body(raw, self.thread_id.as_deref()) }),
@@ -416,7 +416,7 @@ impl ReplyToMessageInput {
             return Err(invalid("`message_id` is empty"));
         }
         let headers: Vec<String> = REPLY_HEADERS.iter().map(|h| h.to_string()).collect();
-        Ok(kit::Request::new(
+        Ok(kit::gmail(
             "GET",
             format!("/gmail/v1/users/me/messages/{}", kit::encode_path(id)),
         )
@@ -505,7 +505,7 @@ impl ReplyToMessageInput {
     ) -> Result<kit::Request, AgentError> {
         let (email, thread_id) = self.reply(original, own_address)?;
         let raw = raw_message(&email, true)?;
-        kit::Request::new("POST", "/gmail/v1/users/me/messages/send".into())
+        kit::gmail("POST", "/gmail/v1/users/me/messages/send")
             .timeout_ms(SEND_TIMEOUT_MS)
             .json(&message_body(raw, thread_id.as_deref()), PREFIX)
     }
@@ -513,7 +513,7 @@ impl ReplyToMessageInput {
 
 /// The request reading the mailbox's own address.
 pub fn profile_request() -> kit::Request {
-    kit::Request::new("GET", "/gmail/v1/users/me/profile".into())
+    kit::gmail("GET", "/gmail/v1/users/me/profile")
 }
 
 #[capability(
@@ -699,7 +699,7 @@ impl GetMessageContentInput {
         if id.is_empty() {
             return Err(invalid("`message_id` is empty"));
         }
-        Ok(kit::Request::new(
+        Ok(kit::gmail(
             "GET",
             format!("/gmail/v1/users/me/messages/{}", kit::encode_path(id)),
         )
