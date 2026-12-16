@@ -1,0 +1,75 @@
+# Input to scripts/connector_gen/connector_gen.py; see its README.md.
+agent:
+  id: google-drive
+  name: Google Drive
+  description: >-
+    Google Drive through the Drive API — find, upload, download and export
+    files (Google Docs, Sheets and Slides as PDF, DOCX, XLSX, CSV…), folders,
+    copy, move, rename and trash, sharing, shared drives, and the account's
+    storage.
+  integration_id: google_oauth
+  error_prefix: GOOGLE_DRIVE
+  rate_limited: true
+labels:
+  fileId: File ID
+  permissionId: Permission ID
+  driveId: Drive ID
+  pageSize: Page Size
+  pageToken: Page Token
+  nextPageToken: Next Page Token
+  incompleteSearch: Incomplete Search
+  orderBy: Order By
+  q: Query
+  addParents: Add Parents
+  removeParents: Remove Parents
+  includeItemsFromAllDrives: Include Shared Drives
+  mimeType: MIME Type
+  webViewLink: Web View Link
+  webContentLink: Web Content Link
+  md5Checksum: MD5 Checksum
+  emailAddress: Email Address
+  sendNotificationEmail: Send Notification Email
+  emailMessage: Email Message
+  transferOwnership: Transfer Ownership
+  allowFileDiscovery: Allow File Discovery
+  expirationTime: Expiration Time
+# Finding files, folders, moving, and file content are written by hand; see
+# src/custom.rs.
+custom_capabilities:
+  - function: find_files
+    input: FindFilesInput
+    outputs: []
+  - function: create_folder
+    input: CreateFolderInput
+    outputs: []
+  - function: move_file
+    input: MoveFileInput
+    outputs: []
+  - function: upload_file
+    input: UploadFileInput
+    outputs: []
+  - function: download_file
+    input: DownloadFileInput
+    outputs: [FileContent]
+  - function: export_file
+    input: ExportFileInput
+    outputs: []
+# Google publishes Drive as a Discovery document, not OpenAPI; `openapi.yaml`
+# is derived from it by `discovery_to_openapi.py`. The google_oauth
+# connection's base URL is Drive's.
+spec:
+  path: openapi.yaml
+  sha256: a422db0dbe78262ff14d73f706f032af617d432637c905c48deab277ce9eb5ee
+operations:
+  - listFiles
+  - getFile
+  - copyFile
+  - updateFile
+  - deleteFile
+  - listPermissions
+  - getPermission
+  - createPermission
+  - updatePermission
+  - deletePermission
+  - listSharedDrives
+  - getAbout
