@@ -6,15 +6,9 @@ agent:
     Gmail through the Gmail API — send, reply and draft (with attachments),
     search and read messages and threads, labels, trash, attachments, and the
     mailbox's history of changes for polling.
-  integration_id: gmail_oauth
+  integration_id: google_oauth
   error_prefix: GMAIL
   rate_limited: true
-# Google publishes Gmail as a Discovery document, not OpenAPI; `openapi.yaml`
-# is derived from it by `discovery_to_openapi.py` (the methods used, as the
-# authenticated user, `me`).
-spec:
-  path: openapi.yaml
-  sha256: 34c1de0bd34f80d4323227fb92248e6dce8ca227c40036d9308d7058dab2743f
 labels:
   id: ID
   threadId: Thread ID
@@ -51,27 +45,36 @@ custom_capabilities:
   - function: get_message_content
     input: GetMessageContentInput
     outputs: [MessageContent, MessageContentAttachment]
-operations:
-  - listMessages
-  - getMessage
-  - modifyMessage
-  - batchModifyMessages
-  - trashMessage
-  - untrashMessage
-  - getAttachment
-  - listThreads
-  - getThread
-  - modifyThread
-  - trashThread
-  - untrashThread
-  - listLabels
-  - getLabel
-  - createLabel
-  - updateLabel
-  - deleteLabel
-  - listDrafts
-  - getDraft
-  - sendDraft
-  - deleteDraft
-  - listHistory
-  - getProfile
+# Google publishes Gmail as a Discovery document, not OpenAPI; `openapi.yaml`
+# is derived from it by `discovery_to_openapi.py` (the methods used, as the
+# authenticated user, `me`). The google_oauth connection serves Gmail, Sheets
+# and Drive; Gmail's requests go to its `gmail` endpoint.
+specs:
+  - name: Gmail
+    path: openapi.yaml
+    sha256: 34c1de0bd34f80d4323227fb92248e6dce8ca227c40036d9308d7058dab2743f
+    endpoint: gmail
+    operations:
+      - listMessages
+      - getMessage
+      - modifyMessage
+      - batchModifyMessages
+      - trashMessage
+      - untrashMessage
+      - getAttachment
+      - listThreads
+      - getThread
+      - modifyThread
+      - trashThread
+      - untrashThread
+      - listLabels
+      - getLabel
+      - createLabel
+      - updateLabel
+      - deleteLabel
+      - listDrafts
+      - getDraft
+      - sendDraft
+      - deleteDraft
+      - listHistory
+      - getProfile

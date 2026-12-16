@@ -1,10 +1,21 @@
 {
   "samples": [
     {
-      "baseUrl": "https://gmail.googleapis.com",
+      "baseUrl": "https://www.googleapis.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://gmail.googleapis.com",
+          "headers": [],
+          "name": "gmail"
+        },
+        {
+          "baseUrl": "https://sheets.googleapis.com",
+          "headers": [],
+          "name": "sheets"
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.google.com/o/oauth2/v2/auth",
         "revocation": "",
@@ -22,7 +33,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -69,7 +104,31 @@
           "rules": [
             {
               "destination": {
+                "host": "www.googleapis.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "gmail.googleapis.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "sheets.googleapis.com",
                 "scheme": "https"
               },
               "inject": {
@@ -87,7 +146,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -167,7 +250,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -248,10 +355,21 @@
       ]
     },
     {
-      "baseUrl": "https://gmail.googleapis.com",
+      "baseUrl": "https://www.googleapis.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://gmail.googleapis.com",
+          "headers": [],
+          "name": "gmail"
+        },
+        {
+          "baseUrl": "https://sheets.googleapis.com",
+          "headers": [],
+          "name": "sheets"
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.google.com/o/oauth2/v2/auth",
         "revocation": "",
@@ -268,7 +386,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -315,7 +457,31 @@
           "rules": [
             {
               "destination": {
+                "host": "www.googleapis.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "gmail.googleapis.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "sheets.googleapis.com",
                 "scheme": "https"
               },
               "inject": {
@@ -333,7 +499,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -413,7 +603,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -494,10 +708,21 @@
       ]
     },
     {
-      "baseUrl": "https://gmail.googleapis.com",
+      "baseUrl": "https://www.googleapis.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://gmail.googleapis.com",
+          "headers": [],
+          "name": "gmail"
+        },
+        {
+          "baseUrl": "https://sheets.googleapis.com",
+          "headers": [],
+          "name": "sheets"
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.google.com/o/oauth2/v2/auth",
         "revocation": "",
@@ -513,7 +738,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -560,7 +809,31 @@
           "rules": [
             {
               "destination": {
+                "host": "www.googleapis.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "gmail.googleapis.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "sheets.googleapis.com",
                 "scheme": "https"
               },
               "inject": {
@@ -578,7 +851,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -657,10 +954,21 @@
       "readable": []
     },
     {
-      "baseUrl": "https://gmail.googleapis.com",
+      "baseUrl": "https://www.googleapis.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://gmail.googleapis.com",
+          "headers": [],
+          "name": "gmail"
+        },
+        {
+          "baseUrl": "https://sheets.googleapis.com",
+          "headers": [],
+          "name": "sheets"
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.google.com/o/oauth2/v2/auth",
         "revocation": "",
@@ -676,7 +984,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -723,7 +1055,31 @@
           "rules": [
             {
               "destination": {
+                "host": "www.googleapis.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "gmail.googleapis.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "sheets.googleapis.com",
                 "scheme": "https"
               },
               "inject": {
@@ -741,7 +1097,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -820,10 +1200,21 @@
       "readable": []
     },
     {
-      "baseUrl": "https://gmail.googleapis.com",
+      "baseUrl": "https://www.googleapis.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://gmail.googleapis.com",
+          "headers": [],
+          "name": "gmail"
+        },
+        {
+          "baseUrl": "https://sheets.googleapis.com",
+          "headers": [],
+          "name": "sheets"
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.google.com/o/oauth2/v2/auth",
         "revocation": "",
@@ -837,7 +1228,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -884,7 +1299,31 @@
           "rules": [
             {
               "destination": {
+                "host": "www.googleapis.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "gmail.googleapis.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "sheets.googleapis.com",
                 "scheme": "https"
               },
               "inject": {
@@ -902,7 +1341,31 @@
               "rules": [
                 {
                   "destination": {
+                    "host": "www.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "gmail.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sheets.googleapis.com",
                     "scheme": "https"
                   },
                   "inject": {
@@ -984,16 +1447,16 @@
   "type": {
     "clientSecretField": null,
     "dto": {
-      "category": "email",
+      "category": "file_storage",
       "defaultRateLimitConfig": {
-        "burstSize": 20,
+        "burstSize": 10,
         "maxRetries": 3,
         "maxWaitMs": 60000,
-        "requestsPerSecond": 10,
+        "requestsPerSecond": 5,
         "retryOnLimit": true
       },
-      "description": "Connect to a Gmail mailbox with OAuth 2.0, through a Google Cloud OAuth client of your own",
-      "displayName": "Gmail",
+      "description": "Connect to Gmail, Google Sheets and Google Drive with OAuth 2.0, through a Google Cloud OAuth client of your own: one authorization, the scopes you choose",
+      "displayName": "Google (Gmail, Sheets, Drive)",
       "fieldBehaviors": {
         "client_id": {
           "clearable": false,
@@ -1013,7 +1476,7 @@
         "fields": {
           "client_id": {
             "access": "read_write",
-            "description": "Client ID of your OAuth client in Google Cloud Console (APIs & Services → Credentials; a Web application client with the redirect URI shown here, in a project with the Gmail API enabled). On the OAuth consent screen choose Internal for a Google Workspace account; for a personal Gmail account choose External and publish the app, since one left in Testing has its authorization expire after 7 days.",
+            "description": "Client ID of your OAuth client in Google Cloud Console (APIs & Services → Credentials; a Web application client with the redirect URI shown here). Enable in the same project each API you use: Gmail API, Google Sheets API, Google Drive API. On the OAuth consent screen choose Internal for a Google Workspace account; for a personal Google account choose External and publish the app, since one left in Testing has its authorization expire after 7 days.",
             "label": "Client ID",
             "order": 0,
             "required": true,
@@ -1035,8 +1498,8 @@
           },
           "scopes": {
             "access": "read_write",
-            "default": "https://www.googleapis.com/auth/gmail.modify",
-            "description": "Space-separated OAuth scopes. The default, gmail.modify, reads, sends, labels and trashes mail (not deleting it for good); https://www.googleapis.com/auth/gmail.send alone only sends.",
+            "default": "https://www.googleapis.com/auth/gmail.modify https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive",
+            "description": "Space-separated OAuth scopes: what this connection may do. The default covers Gmail (gmail.modify: read, send, label and trash mail), Sheets (spreadsheets) and Drive (drive). Keep only what you use, e.g. https://www.googleapis.com/auth/gmail.send alone to only send mail, or https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive.metadata.readonly for Sheets with spreadsheets found by name.",
             "label": "Scopes",
             "order": 2,
             "required": false,
@@ -1061,7 +1524,7 @@
       "integrationId": "{id}",
       "oauthConfig": {
         "authUrl": "https://accounts.google.com/o/oauth2/v2/auth",
-        "defaultScopes": "https://www.googleapis.com/auth/gmail.modify",
+        "defaultScopes": "https://www.googleapis.com/auth/gmail.modify https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive",
         "tokenUrl": "https://oauth2.googleapis.com/token"
       },
       "sealedFields": [
@@ -1076,7 +1539,7 @@
       "fields": {
         "client_id": {
           "access": "read_write",
-          "description": "Client ID of your OAuth client in Google Cloud Console (APIs & Services → Credentials; a Web application client with the redirect URI shown here, in a project with the Gmail API enabled). On the OAuth consent screen choose Internal for a Google Workspace account; for a personal Gmail account choose External and publish the app, since one left in Testing has its authorization expire after 7 days.",
+          "description": "Client ID of your OAuth client in Google Cloud Console (APIs & Services → Credentials; a Web application client with the redirect URI shown here). Enable in the same project each API you use: Gmail API, Google Sheets API, Google Drive API. On the OAuth consent screen choose Internal for a Google Workspace account; for a personal Google account choose External and publish the app, since one left in Testing has its authorization expire after 7 days.",
           "label": "Client ID",
           "order": 0,
           "required": true,
@@ -1098,8 +1561,8 @@
         },
         "scopes": {
           "access": "read_write",
-          "default": "https://www.googleapis.com/auth/gmail.modify",
-          "description": "Space-separated OAuth scopes. The default, gmail.modify, reads, sends, labels and trashes mail (not deleting it for good); https://www.googleapis.com/auth/gmail.send alone only sends.",
+          "default": "https://www.googleapis.com/auth/gmail.modify https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive",
+          "description": "Space-separated OAuth scopes: what this connection may do. The default covers Gmail (gmail.modify: read, send, label and trash mail), Sheets (spreadsheets) and Drive (drive). Keep only what you use, e.g. https://www.googleapis.com/auth/gmail.send alone to only send mail, or https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive.metadata.readonly for Sheets with spreadsheets found by name.",
           "label": "Scopes",
           "order": 2,
           "required": false,
@@ -1121,10 +1584,13 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "gmail",
+      "sheets"
+    ],
     "oauth": {
       "authorizeParams": "access_type=offline&prompt=consent",
-      "defaultScopes": "https://www.googleapis.com/auth/gmail.modify",
+      "defaultScopes": "https://www.googleapis.com/auth/gmail.modify https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive",
       "extraCallbackParams": [],
       "pkceRequired": false,
       "reauthOnErrorCodes": [
@@ -1136,10 +1602,10 @@
       "tokenHeaderPrefix": ""
     },
     "rateLimit": {
-      "burstSize": 20,
+      "burstSize": 10,
       "maxRetries": 3,
       "maxWaitMs": 60000,
-      "requestsPerSecond": 10,
+      "requestsPerSecond": 5,
       "retryOnLimit": true
     },
     "sealable": true,

@@ -814,6 +814,7 @@
         "tags": [
           "drafts"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-summary": "List Drafts"
       }
     },
@@ -847,6 +848,7 @@
         "tags": [
           "drafts"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Send Draft"
       }
@@ -876,6 +878,7 @@
         "tags": [
           "drafts"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Delete Draft"
       },
@@ -927,6 +930,7 @@
         "tags": [
           "drafts"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-summary": "Get Draft"
       }
     },
@@ -1011,6 +1015,7 @@
         "tags": [
           "history"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-summary": "List History"
       }
     },
@@ -1034,6 +1039,7 @@
         "tags": [
           "labels"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-summary": "List Labels"
       },
       "post": {
@@ -1065,6 +1071,7 @@
         "tags": [
           "labels"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Create Label"
       }
@@ -1094,6 +1101,7 @@
         "tags": [
           "labels"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Delete Label"
       },
@@ -1128,6 +1136,7 @@
         "tags": [
           "labels"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-summary": "Get Label"
       },
       "patch": {
@@ -1171,6 +1180,7 @@
         "tags": [
           "labels"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Update Label"
       }
@@ -1252,6 +1262,7 @@
         "tags": [
           "messages"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-first": true,
         "x-runtara-summary": "List Messages"
       }
@@ -1279,6 +1290,7 @@
         "tags": [
           "messages"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Modify Labels of Messages"
       }
@@ -1346,6 +1358,7 @@
         "tags": [
           "messages"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-summary": "Get Message"
       }
     },
@@ -1391,6 +1404,7 @@
         "tags": [
           "messages"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Modify Message Labels"
       }
@@ -1427,6 +1441,7 @@
         "tags": [
           "messages"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Trash Message"
       }
@@ -1463,6 +1478,7 @@
         "tags": [
           "messages"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Untrash Message"
       }
@@ -1509,6 +1525,7 @@
         "tags": [
           "messages"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-summary": "Get Attachment"
       }
     },
@@ -1532,6 +1549,7 @@
         "tags": [
           "users"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-summary": "Get Profile"
       }
     },
@@ -1612,6 +1630,7 @@
         "tags": [
           "threads"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-summary": "List Threads"
       }
     },
@@ -1677,6 +1696,7 @@
         "tags": [
           "threads"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-summary": "Get Thread"
       }
     },
@@ -1722,6 +1742,7 @@
         "tags": [
           "threads"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Modify Thread Labels"
       }
@@ -1758,6 +1779,7 @@
         "tags": [
           "threads"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Trash Thread"
       }
@@ -1794,6 +1816,7 @@
         "tags": [
           "threads"
         ],
+        "x-runtara-endpoint": "gmail",
         "x-runtara-side-effects": true,
         "x-runtara-summary": "Untrash Thread"
       }

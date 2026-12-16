@@ -950,7 +950,7 @@ impl DeleteDraftInput {
             "/gmail/v1/users/me/drafts/{id}",
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("DELETE", path);
+        let request = kit::Request::new("DELETE", path).endpoint("gmail");
         Ok(request)
     }
 }
@@ -995,7 +995,9 @@ impl GetDraftInput {
             "/gmail/v1/users/me/drafts/{id}",
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("GET", path).query_opt("format", &self.format);
+        let request = kit::Request::new("GET", path)
+            .endpoint("gmail")
+            .query_opt("format", &self.format);
         Ok(request)
     }
 }
@@ -1059,6 +1061,7 @@ impl ListDraftsInput {
     pub fn request(&self) -> Result<kit::Request, AgentError> {
         let path = String::from("/gmail/v1/users/me/drafts");
         let request = kit::Request::new("GET", path)
+            .endpoint("gmail")
             .query_opt("includeSpamTrash", &self.include_spam_trash)
             .query_opt("maxResults", &self.max_results)
             .query_opt("pageToken", &self.page_token)
@@ -1098,7 +1101,7 @@ impl SendDraftInput {
     /// The request this capability sends; the connection supplies host and credentials.
     pub fn request(&self) -> Result<kit::Request, AgentError> {
         let path = String::from("/gmail/v1/users/me/drafts/send");
-        let request = kit::Request::new("POST", path);
+        let request = kit::Request::new("POST", path).endpoint("gmail");
         request.json_body(kit::Body::new().field("id", &self.id), "GMAIL")
     }
 }
@@ -1171,6 +1174,7 @@ impl ListHistoryInput {
     pub fn request(&self) -> Result<kit::Request, AgentError> {
         let path = String::from("/gmail/v1/users/me/history");
         let request = kit::Request::new("GET", path)
+            .endpoint("gmail")
             .query_each_opt("historyTypes", &self.history_types)
             .query_opt("labelId", &self.label_id)
             .query_opt("maxResults", &self.max_results)
@@ -1234,7 +1238,7 @@ impl CreateLabelInput {
     /// The request this capability sends; the connection supplies host and credentials.
     pub fn request(&self) -> Result<kit::Request, AgentError> {
         let path = String::from("/gmail/v1/users/me/labels");
-        let request = kit::Request::new("POST", path);
+        let request = kit::Request::new("POST", path).endpoint("gmail");
         request.json_body(
             kit::Body::new()
                 .field_opt("color", &self.color)
@@ -1280,7 +1284,7 @@ impl DeleteLabelInput {
             "/gmail/v1/users/me/labels/{id}",
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("DELETE", path);
+        let request = kit::Request::new("DELETE", path).endpoint("gmail");
         Ok(request)
     }
 }
@@ -1318,7 +1322,7 @@ impl GetLabelInput {
             "/gmail/v1/users/me/labels/{id}",
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("GET", path);
+        let request = kit::Request::new("GET", path).endpoint("gmail");
         Ok(request)
     }
 }
@@ -1347,7 +1351,7 @@ impl ListLabelsInput {
     /// The request this capability sends; the connection supplies host and credentials.
     pub fn request(&self) -> Result<kit::Request, AgentError> {
         let path = String::from("/gmail/v1/users/me/labels");
-        let request = kit::Request::new("GET", path);
+        let request = kit::Request::new("GET", path).endpoint("gmail");
         Ok(request)
     }
 }
@@ -1415,7 +1419,7 @@ impl UpdateLabelInput {
             "/gmail/v1/users/me/labels/{id}",
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("PATCH", path);
+        let request = kit::Request::new("PATCH", path).endpoint("gmail");
         request.json_body(
             kit::Body::new()
                 .field_opt("color", &self.color)
@@ -1498,7 +1502,7 @@ impl BatchModifyMessagesInput {
     /// The request this capability sends; the connection supplies host and credentials.
     pub fn request(&self) -> Result<kit::Request, AgentError> {
         let path = String::from("/gmail/v1/users/me/messages/batchModify");
-        let request = kit::Request::new("POST", path);
+        let request = kit::Request::new("POST", path).endpoint("gmail");
         request.json_body(
             kit::Body::new()
                 .field_opt("addClassificationLabels", &self.add_classification_labels)
@@ -1554,7 +1558,7 @@ impl GetAttachmentInput {
             messageId = kit::encode_path(&self.message_id),
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("GET", path);
+        let request = kit::Request::new("GET", path).endpoint("gmail");
         Ok(request)
     }
 }
@@ -1610,6 +1614,7 @@ impl GetMessageInput {
             id = kit::encode_path(&self.id)
         );
         let request = kit::Request::new("GET", path)
+            .endpoint("gmail")
             .query_opt("format", &self.format)
             .query_each_opt("metadataHeaders", &self.metadata_headers);
         Ok(request)
@@ -1681,6 +1686,7 @@ impl ListMessagesInput {
     pub fn request(&self) -> Result<kit::Request, AgentError> {
         let path = String::from("/gmail/v1/users/me/messages");
         let request = kit::Request::new("GET", path)
+            .endpoint("gmail")
             .query_opt("includeSpamTrash", &self.include_spam_trash)
             .query_each_opt("labelIds", &self.label_ids)
             .query_opt("maxResults", &self.max_results)
@@ -1764,7 +1770,7 @@ impl ModifyMessageInput {
             "/gmail/v1/users/me/messages/{id}/modify",
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("POST", path);
+        let request = kit::Request::new("POST", path).endpoint("gmail");
         request.json_body(
             kit::Body::new()
                 .field_opt("addClassificationLabels", &self.add_classification_labels)
@@ -1813,7 +1819,7 @@ impl TrashMessageInput {
             "/gmail/v1/users/me/messages/{id}/trash",
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("POST", path);
+        let request = kit::Request::new("POST", path).endpoint("gmail");
         Ok(request)
     }
 }
@@ -1852,7 +1858,7 @@ impl UntrashMessageInput {
             "/gmail/v1/users/me/messages/{id}/untrash",
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("POST", path);
+        let request = kit::Request::new("POST", path).endpoint("gmail");
         Ok(request)
     }
 }
@@ -1908,6 +1914,7 @@ impl GetThreadInput {
             id = kit::encode_path(&self.id)
         );
         let request = kit::Request::new("GET", path)
+            .endpoint("gmail")
             .query_opt("format", &self.format)
             .query_each_opt("metadataHeaders", &self.metadata_headers);
         Ok(request)
@@ -1979,6 +1986,7 @@ impl ListThreadsInput {
     pub fn request(&self) -> Result<kit::Request, AgentError> {
         let path = String::from("/gmail/v1/users/me/threads");
         let request = kit::Request::new("GET", path)
+            .endpoint("gmail")
             .query_opt("includeSpamTrash", &self.include_spam_trash)
             .query_each_opt("labelIds", &self.label_ids)
             .query_opt("maxResults", &self.max_results)
@@ -2042,7 +2050,7 @@ impl ModifyThreadInput {
             "/gmail/v1/users/me/threads/{id}/modify",
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("POST", path);
+        let request = kit::Request::new("POST", path).endpoint("gmail");
         request.json_body(
             kit::Body::new()
                 .field_opt("addLabelIds", &self.add_label_ids)
@@ -2086,7 +2094,7 @@ impl TrashThreadInput {
             "/gmail/v1/users/me/threads/{id}/trash",
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("POST", path);
+        let request = kit::Request::new("POST", path).endpoint("gmail");
         Ok(request)
     }
 }
@@ -2125,7 +2133,7 @@ impl UntrashThreadInput {
             "/gmail/v1/users/me/threads/{id}/untrash",
             id = kit::encode_path(&self.id)
         );
-        let request = kit::Request::new("POST", path);
+        let request = kit::Request::new("POST", path).endpoint("gmail");
         Ok(request)
     }
 }
@@ -2154,7 +2162,7 @@ impl GetProfileInput {
     /// The request this capability sends; the connection supplies host and credentials.
     pub fn request(&self) -> Result<kit::Request, AgentError> {
         let path = String::from("/gmail/v1/users/me/profile");
-        let request = kit::Request::new("GET", path);
+        let request = kit::Request::new("GET", path).endpoint("gmail");
         Ok(request)
     }
 }
@@ -2423,7 +2431,7 @@ pub fn agent_info() -> runtara_dsl::agent_meta::AgentInfo {
         description: r##"Gmail through the Gmail API — send, reply and draft (with attachments), search and read messages and threads, labels, trash, attachments, and the mailbox's history of changes for polling."##.into(),
         has_side_effects: true,
         supports_connections: true,
-        integration_ids: vec!["gmail_oauth".to_string()],
+        integration_ids: vec!["google_oauth".to_string()],
         capabilities,
     }
 }

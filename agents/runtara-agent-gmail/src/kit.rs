@@ -38,6 +38,14 @@ const PROXY_HINTS: ProxyErrorHints = ProxyErrorHints {
 pub struct Gmail;
 pub type Request = runtara_agent_kit::Request<Gmail>;
 
+/// The google_oauth connection's endpoint for Gmail's API.
+pub const ENDPOINT: &str = "gmail";
+
+/// A request to Gmail's API, through the connection's `gmail` endpoint.
+pub fn gmail(method: &'static str, path: impl Into<String>) -> Request {
+    Request::new(method, path.into()).endpoint(ENDPOINT)
+}
+
 /// Whether sending `method` to `path` again gives the same result.
 pub fn is_repeatable(method: &str, path: &str) -> bool {
     if method.eq_ignore_ascii_case("GET") {
@@ -124,12 +132,13 @@ impl Protocol for Gmail {
         let status = response.status;
         let google = parse_google_error(&response.body).unwrap_or_default();
         let has = |reason: &str| google.reasons.iter().any(|r| r == reason);
+        // Google's message ends in a period; a hint after it adds its own.
         let message = || {
             format_http_message(
                 prefix,
                 status,
                 path,
-                &Self::format_error_body(status, &response.body),
+                Self::format_error_body(status, &response.body).trim_end_matches('.'),
             )
         };
         let err = match status {
