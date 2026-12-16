@@ -1,0 +1,77 @@
+# Input to scripts/connector_gen/connector_gen.py; see its README.md.
+agent:
+  id: gmail
+  name: Gmail
+  description: >-
+    Gmail through the Gmail API — send, reply and draft (with attachments),
+    search and read messages and threads, labels, trash, attachments, and the
+    mailbox's history of changes for polling.
+  integration_id: gmail_oauth
+  error_prefix: GMAIL
+  rate_limited: true
+# Google publishes Gmail as a Discovery document, not OpenAPI; `openapi.yaml`
+# is derived from it by `discovery_to_openapi.py` (the methods used, as the
+# authenticated user, `me`).
+spec:
+  path: openapi.yaml
+  sha256: 34c1de0bd34f80d4323227fb92248e6dce8ca227c40036d9308d7058dab2743f
+labels:
+  id: ID
+  threadId: Thread ID
+  messageId: Message ID
+  labelIds: Label IDs
+  addLabelIds: Add Label IDs
+  removeLabelIds: Remove Label IDs
+  historyId: History ID
+  startHistoryId: Start History ID
+  labelId: Label ID
+  q: Query
+  includeSpamTrash: Include Spam and Trash
+  pageToken: Page Token
+  nextPageToken: Next Page Token
+  maxResults: Max Results
+  resultSizeEstimate: Result Size Estimate
+  sizeEstimate: Size Estimate
+  internalDate: Internal Date
+  emailAddress: Email Address
+  messagesTotal: Messages Total
+  threadsTotal: Threads Total
+# A message is composed as MIME and sent base64url-encoded (`raw`), and read
+# back from a tree of MIME parts; see src/custom.rs.
+custom_capabilities:
+  - function: send_email
+    input: SendEmailInput
+    outputs: [EmailAttachment]
+  - function: reply_to_message
+    input: ReplyToMessageInput
+    outputs: []
+  - function: create_draft
+    input: CreateDraftInput
+    outputs: []
+  - function: get_message_content
+    input: GetMessageContentInput
+    outputs: [MessageContent, MessageContentAttachment]
+operations:
+  - listMessages
+  - getMessage
+  - modifyMessage
+  - batchModifyMessages
+  - trashMessage
+  - untrashMessage
+  - getAttachment
+  - listThreads
+  - getThread
+  - modifyThread
+  - trashThread
+  - untrashThread
+  - listLabels
+  - getLabel
+  - createLabel
+  - updateLabel
+  - deleteLabel
+  - listDrafts
+  - getDraft
+  - sendDraft
+  - deleteDraft
+  - listHistory
+  - getProfile
