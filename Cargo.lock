@@ -1241,6 +1241,7 @@ dependencies = [
  "runtara-agent-ebay",
  "runtara-agent-erpnext",
  "runtara-agent-espocrm",
+ "runtara-agent-exa",
  "runtara-agent-freshbooks",
  "runtara-agent-freshdesk",
  "runtara-agent-gmail",
@@ -4214,6 +4215,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "runtara-agent-exa"
+version = "0.0.0"
+dependencies = [
+ "runtara-agent-kit",
+ "runtara-agent-macro",
+ "runtara-dsl",
+ "runtara-http",
+ "serde",
+ "serde_json",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
 name = "runtara-agent-freshbooks"
 version = "0.0.0"
 dependencies = [
@@ -4824,6 +4838,7 @@ dependencies = [
  "anyhow",
  "async-trait",
  "axum",
+ "base64 0.22.1",
  "bytes",
  "flate2",
  "http",

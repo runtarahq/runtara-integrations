@@ -25,6 +25,7 @@ runtara-agent-dropbox = { path = "../../agents/runtara-agent-dropbox" }
 runtara-agent-ebay = { path = "../../agents/runtara-agent-ebay" }
 runtara-agent-erpnext = { path = "../../agents/runtara-agent-erpnext" }
 runtara-agent-espocrm = { path = "../../agents/runtara-agent-espocrm" }
+runtara-agent-exa = { path = "../../agents/runtara-agent-exa" }
 runtara-agent-freshbooks = { path = "../../agents/runtara-agent-freshbooks" }
 runtara-agent-freshdesk = { path = "../../agents/runtara-agent-freshdesk" }
 runtara-agent-gmail = { path = "../../agents/runtara-agent-gmail" }
