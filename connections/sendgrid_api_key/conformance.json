@@ -4,7 +4,13 @@
       "baseUrl": "https://api.sendgrid.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.sendgrid.com/v3/scopes",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "SG.x"
@@ -139,7 +145,13 @@
       "baseUrl": "https://api.sendgrid.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.sendgrid.com/v3/scopes",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "SG.x",
@@ -275,7 +287,13 @@
       "baseUrl": "https://api.eu.sendgrid.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.eu.sendgrid.com/v3/scopes",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "region": "eu"
@@ -408,7 +426,13 @@
       "baseUrl": "https://api.eu.sendgrid.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.eu.sendgrid.com/v3/scopes",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "region": " EU "
@@ -541,7 +565,13 @@
       "baseUrl": "https://api.sendgrid.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.sendgrid.com/v3/scopes",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "region": ""
@@ -674,7 +704,13 @@
       "baseUrl": "https://api.sendgrid.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.sendgrid.com/v3/scopes",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "region": "  "
@@ -807,7 +843,13 @@
       "baseUrl": "https://api.sendgrid.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.sendgrid.com/v3/scopes",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "region": null
@@ -940,7 +982,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "region": "us"
@@ -964,7 +1011,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "region": 5
@@ -988,7 +1040,13 @@
       "baseUrl": "https://api.sendgrid.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.sendgrid.com/v3/scopes",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "default_from": "a@b.com",
@@ -1233,12 +1291,12 @@
       "sealedFields": [
         "api_key"
       ],
+      "summary": "Send email and manage contacts with your SendGrid account.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "api_key"
-      ],
-      "summary": "Send email and manage contacts with your SendGrid account.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -1319,7 +1377,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 10,

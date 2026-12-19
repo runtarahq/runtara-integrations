@@ -4,7 +4,13 @@
       "baseUrl": "https://api.hubapi.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.hubapi.com/account-info/v3/details",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://app.hubspot.com/oauth/authorize",
         "revocation": "",
@@ -31,6 +37,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.hubapi.com",
+                    "path_prefix": "/account-info/v3/details",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -78,6 +97,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.hubapi.com",
+                "path_prefix": "/account-info/v3/details",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -88,6 +120,19 @@
                 {
                   "destination": {
                     "host": "api.hubapi.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.hubapi.com",
+                    "path_prefix": "/account-info/v3/details",
                     "scheme": "https"
                   },
                   "inject": {
@@ -168,6 +213,19 @@
                 {
                   "destination": {
                     "host": "api.hubapi.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.hubapi.com",
+                    "path_prefix": "/account-info/v3/details",
                     "scheme": "https"
                   },
                   "inject": {
@@ -262,7 +320,13 @@
       "baseUrl": "https://api.hubapi.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.hubapi.com/account-info/v3/details",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://app.hubspot.com/oauth/authorize",
         "revocation": "",
@@ -288,6 +352,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.hubapi.com",
+                    "path_prefix": "/account-info/v3/details",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -335,6 +412,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.hubapi.com",
+                "path_prefix": "/account-info/v3/details",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -345,6 +435,19 @@
                 {
                   "destination": {
                     "host": "api.hubapi.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.hubapi.com",
+                    "path_prefix": "/account-info/v3/details",
                     "scheme": "https"
                   },
                   "inject": {
@@ -425,6 +528,19 @@
                 {
                   "destination": {
                     "host": "api.hubapi.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.hubapi.com",
+                    "path_prefix": "/account-info/v3/details",
                     "scheme": "https"
                   },
                   "inject": {
@@ -519,7 +635,13 @@
       "baseUrl": "https://api.hubapi.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.hubapi.com/account-info/v3/details",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://app.hubspot.com/oauth/authorize",
         "revocation": "",
@@ -536,6 +658,19 @@
                 {
                   "destination": {
                     "host": "api.hubapi.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.hubapi.com",
+                    "path_prefix": "/account-info/v3/details",
                     "scheme": "https"
                   },
                   "inject": {
@@ -591,6 +726,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.hubapi.com",
+                "path_prefix": "/account-info/v3/details",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -601,6 +749,19 @@
                 {
                   "destination": {
                     "host": "api.hubapi.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.hubapi.com",
+                    "path_prefix": "/account-info/v3/details",
                     "scheme": "https"
                   },
                   "inject": {
@@ -693,7 +854,13 @@
       "baseUrl": "https://api.hubapi.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.hubapi.com/account-info/v3/details",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://app.hubspot.com/oauth/authorize",
         "revocation": "",
@@ -708,6 +875,19 @@
                 {
                   "destination": {
                     "host": "api.hubapi.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.hubapi.com",
+                    "path_prefix": "/account-info/v3/details",
                     "scheme": "https"
                   },
                   "inject": {
@@ -763,6 +943,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.hubapi.com",
+                "path_prefix": "/account-info/v3/details",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -773,6 +966,19 @@
                 {
                   "destination": {
                     "host": "api.hubapi.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.hubapi.com",
+                    "path_prefix": "/account-info/v3/details",
                     "scheme": "https"
                   },
                   "inject": {
@@ -948,12 +1154,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Work with your HubSpot CRM after signing in to HubSpot.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Work with your HubSpot CRM after signing in to HubSpot.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -1005,7 +1211,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": {
       "authorizeParams": "",
       "defaultScopes": "oauth crm.objects.contacts.read crm.objects.contacts.write crm.objects.companies.read crm.objects.companies.write crm.objects.deals.read crm.objects.deals.write",

@@ -259,5 +259,9 @@
   "rateLimit": {
     "requestsPerSecond": 1,
     "burstSize": 5
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "https://{account}.freshdesk.com/api/v2/agents/me"}
+  ],
+  "probe": "test"
 }

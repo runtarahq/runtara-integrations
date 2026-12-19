@@ -111,6 +111,7 @@
     }
   ],
   "namedEndpoints": [
+    {"name": "test", "url": "https://api.twilio.com/2010-04-01/Accounts/{sid}.json"},
     {
       "name": "lookups",
       "url": "https://lookups.twilio.com"
@@ -123,5 +124,6 @@
   "rateLimit": {
     "burstSize": 20,
     "requestsPerSecond": 10
-  }
+  },
+  "probe": "test"
 }

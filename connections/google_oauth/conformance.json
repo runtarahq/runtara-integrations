@@ -6,6 +6,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://gmail.googleapis.com",
           "headers": [],
           "name": "gmail"
@@ -66,6 +71,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -137,6 +155,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "gmail.googleapis.com",
+                "path_prefix": "/gmail/v1/users/me/profile",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -171,6 +202,19 @@
                 {
                   "destination": {
                     "host": "sheets.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
                     "scheme": "https"
                   },
                   "inject": {
@@ -283,6 +327,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -359,6 +416,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://gmail.googleapis.com",
           "headers": [],
@@ -419,6 +481,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -490,6 +565,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "gmail.googleapis.com",
+                "path_prefix": "/gmail/v1/users/me/profile",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -524,6 +612,19 @@
                 {
                   "destination": {
                     "host": "sheets.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
                     "scheme": "https"
                   },
                   "inject": {
@@ -636,6 +737,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -713,6 +827,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://gmail.googleapis.com",
           "headers": [],
           "name": "gmail"
@@ -763,6 +882,19 @@
                 {
                   "destination": {
                     "host": "sheets.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
                     "scheme": "https"
                   },
                   "inject": {
@@ -842,6 +974,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "gmail.googleapis.com",
+                "path_prefix": "/gmail/v1/users/me/profile",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -876,6 +1021,19 @@
                 {
                   "destination": {
                     "host": "sheets.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
                     "scheme": "https"
                   },
                   "inject": {
@@ -958,6 +1116,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://gmail.googleapis.com",
           "headers": [],
@@ -1017,6 +1180,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -1088,6 +1264,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "gmail.googleapis.com",
+                "path_prefix": "/gmail/v1/users/me/profile",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -1122,6 +1311,19 @@
                 {
                   "destination": {
                     "host": "sheets.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1205,6 +1407,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://gmail.googleapis.com",
           "headers": [],
           "name": "gmail"
@@ -1253,6 +1460,19 @@
                 {
                   "destination": {
                     "host": "sheets.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1332,6 +1552,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "gmail.googleapis.com",
+                "path_prefix": "/gmail/v1/users/me/profile",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -1366,6 +1599,19 @@
                 {
                   "destination": {
                     "host": "sheets.googleapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "gmail.googleapis.com",
+                    "path_prefix": "/gmail/v1/users/me/profile",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1530,12 +1776,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Use Gmail, Google Sheets and Google Drive after signing in to Google.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Use Gmail, Google Sheets and Google Drive after signing in to Google.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -1588,6 +1834,7 @@
       ]
     },
     "namedEndpoints": [
+      "test",
       "gmail",
       "sheets"
     ],

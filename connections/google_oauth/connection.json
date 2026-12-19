@@ -54,6 +54,7 @@
     ]
   },
   "namedEndpoints": [
+    {"name": "test", "url": "https://gmail.googleapis.com/gmail/v1/users/me/profile"},
     {
       "name": "gmail",
       "url": "https://gmail.googleapis.com"
@@ -66,5 +67,6 @@
   "rateLimit": {
     "requestsPerSecond": 5,
     "burstSize": 10
-  }
+  },
+  "probe": "test"
 }

@@ -21,7 +21,13 @@
         "tokenUrl": "https://api-m.paypal.com/v1/oauth2/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api-m.paypal.com/v1/notifications/webhooks",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -108,7 +114,13 @@
         "tokenUrl": "https://api-m.sandbox.paypal.com/v1/oauth2/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api-m.sandbox.paypal.com/v1/notifications/webhooks",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -195,7 +207,13 @@
         "tokenUrl": "https://api-m.paypal.com/v1/oauth2/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api-m.paypal.com/v1/notifications/webhooks",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -281,7 +299,13 @@
         "tokenUrl": "https://api-m.paypal.com/v1/oauth2/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api-m.paypal.com/v1/notifications/webhooks",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -368,7 +392,13 @@
         "tokenUrl": "https://api-m.sandbox.paypal.com/v1/oauth2/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api-m.sandbox.paypal.com/v1/notifications/webhooks",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -455,7 +485,13 @@
         "tokenUrl": "https://api-m.paypal.com/v1/oauth2/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api-m.paypal.com/v1/notifications/webhooks",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -525,7 +561,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -548,7 +589,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -571,7 +617,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -594,7 +645,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -617,7 +673,13 @@
       "baseUrl": "https://api-m.sandbox.paypal.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api-m.sandbox.paypal.com/v1/notifications/webhooks",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_secret": "s3cret",
@@ -656,7 +718,13 @@
         "tokenUrl": "https://api-m.sandbox.paypal.com/v1/oauth2/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api-m.sandbox.paypal.com/v1/notifications/webhooks",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "",
@@ -696,7 +764,13 @@
         "tokenUrl": "https://api-m.sandbox.paypal.com/v1/oauth2/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api-m.sandbox.paypal.com/v1/notifications/webhooks",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -861,12 +935,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Take payments, send payouts and handle orders with PayPal.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Take payments, send payouts and handle orders with PayPal.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -935,7 +1009,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 10,

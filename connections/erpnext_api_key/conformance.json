@@ -4,7 +4,13 @@
       "baseUrl": "https://mycompany.frappe.cloud",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://mycompany.frappe.cloud/api/method/frappe.auth.get_logged_user",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "e4ada7a780b856e",
@@ -17,6 +23,20 @@
             {
               "destination": {
                 "host": "mycompany.frappe.cloud",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "e4ada7a780b856e"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "mycompany.frappe.cloud",
+                "path_prefix": "/api/method/frappe.auth.get_logged_user",
                 "scheme": "https"
               },
               "inject": {
@@ -57,7 +77,13 @@
       "baseUrl": "https://mycompany.frappe.cloud",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://mycompany.frappe.cloud/api/method/frappe.auth.get_logged_user",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": " e4ada7a780b856e ",
@@ -71,6 +97,20 @@
             {
               "destination": {
                 "host": "mycompany.frappe.cloud",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "e4ada7a780b856e"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "mycompany.frappe.cloud",
+                "path_prefix": "/api/method/frappe.auth.get_logged_user",
                 "scheme": "https"
               },
               "inject": {
@@ -112,7 +152,13 @@
       "baseUrl": "https://erp.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://erp.example.com/api/method/frappe.auth.get_logged_user",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "bad key!",
@@ -140,7 +186,13 @@
       "baseUrl": "https://erp.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://erp.example.com/api/method/frappe.auth.get_logged_user",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "url": "https://erp.example.com"
@@ -164,7 +216,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {},
       "policies": null,
@@ -277,13 +334,13 @@
         "api_secret",
         "webhook_secret"
       ],
+      "summary": "Read and update records on your ERPNext site.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "api_secret",
         "webhook_secret"
-      ],
-      "summary": "Read and update records on your ERPNext site.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -350,7 +407,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": null,
     "sealable": true,

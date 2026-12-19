@@ -38,5 +38,9 @@
   "secrets": [
     {"field": "secret_key", "send": {"inject": {"header": {"name": "Authorization", "format": "Basic {}"}}}}
   ],
-  "rateLimit": {"requestsPerSecond": 10, "burstSize": 20}
+  "rateLimit": {"requestsPerSecond": 10, "burstSize": 20},
+  "namedEndpoints": [
+    {"name": "test", "url": "{server}/admin/users/me"}
+  ],
+  "probe": "test"
 }

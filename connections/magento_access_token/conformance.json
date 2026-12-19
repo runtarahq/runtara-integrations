@@ -4,7 +4,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/rest/V1/store/storeConfigs",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": "https://shop.example.com"
@@ -15,6 +21,19 @@
             {
               "destination": {
                 "host": "shop.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "shop.example.com",
+                "path_prefix": "/rest/V1/store/storeConfigs",
                 "scheme": "https"
               },
               "inject": {
@@ -40,7 +59,13 @@
       "baseUrl": "https://shop.example.com/store",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/store/rest/V1/store/storeConfigs",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": " HTTPS://Shop.Example.com/store/ "
@@ -52,6 +77,19 @@
               "destination": {
                 "host": "shop.example.com",
                 "path_prefix": "/store",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "shop.example.com",
+                "path_prefix": "/store/rest/V1/store/storeConfigs",
                 "scheme": "https"
               },
               "inject": {
@@ -77,7 +115,13 @@
       "baseUrl": "https://example.com/shop",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://example.com/shop/rest/V1/store/storeConfigs",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": "https://example.com/shop/rest/x/y"
@@ -89,6 +133,19 @@
               "destination": {
                 "host": "example.com",
                 "path_prefix": "/shop",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "example.com",
+                "path_prefix": "/shop/rest/V1/store/storeConfigs",
                 "scheme": "https"
               },
               "inject": {
@@ -114,7 +171,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/rest/V1/store/storeConfigs",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": "https://shop.example.com/rest"
@@ -125,6 +188,19 @@
             {
               "destination": {
                 "host": "shop.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "shop.example.com",
+                "path_prefix": "/rest/V1/store/storeConfigs",
                 "scheme": "https"
               },
               "inject": {
@@ -150,7 +226,13 @@
       "baseUrl": "http://shop.example.com:8080/a",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "http://shop.example.com:8080/a/rest/V1/store/storeConfigs",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": "http://shop.example.com:8080/a"
@@ -169,7 +251,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": "https://shop.example.com:99999"
@@ -188,7 +275,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": "ftp://shop.example.com"
@@ -207,7 +299,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": "shop.example.com"
@@ -226,7 +323,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": "https://user@shop.example.com"
@@ -245,7 +347,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": "https://shop.example.com/a/../b"
@@ -264,7 +371,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": ""
@@ -283,7 +395,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {},
       "policies": null,
@@ -366,12 +483,12 @@
       "sealedFields": [
         "access_token"
       ],
+      "summary": "Manage your Magento or Adobe Commerce store's catalog and orders.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "access_token"
-      ],
-      "summary": "Manage your Magento or Adobe Commerce store's catalog and orders.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -415,7 +532,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 10,

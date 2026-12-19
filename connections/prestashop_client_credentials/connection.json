@@ -131,5 +131,9 @@
     "maxWaitMs": 60000,
     "requestsPerSecond": 5,
     "retryOnLimit": true
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "{store}/admin-api/languages"}
+  ],
+  "probe": "test"
 }

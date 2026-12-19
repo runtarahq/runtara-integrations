@@ -6,6 +6,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
           "name": "lookups"
@@ -109,6 +114,20 @@
             },
             {
               "destination": {
+                "host": "api.twilio.com",
+                "path_prefix": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "lookups.twilio.com",
                 "scheme": "https"
               },
@@ -160,6 +179,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
@@ -264,6 +288,20 @@
             },
             {
               "destination": {
+                "host": "api.twilio.com",
+                "path_prefix": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "lookups.twilio.com",
                 "scheme": "https"
               },
@@ -315,6 +353,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
@@ -420,6 +463,20 @@
             },
             {
               "destination": {
+                "host": "api.twilio.com",
+                "path_prefix": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "SKBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "lookups.twilio.com",
                 "scheme": "https"
               },
@@ -471,6 +528,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
@@ -576,6 +638,20 @@
             },
             {
               "destination": {
+                "host": "api.twilio.com",
+                "path_prefix": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "SKBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "lookups.twilio.com",
                 "scheme": "https"
               },
@@ -627,6 +703,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
@@ -732,6 +813,20 @@
             },
             {
               "destination": {
+                "host": "api.twilio.com",
+                "path_prefix": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "lookups.twilio.com",
                 "scheme": "https"
               },
@@ -783,6 +878,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
@@ -888,6 +988,20 @@
             },
             {
               "destination": {
+                "host": "api.twilio.com",
+                "path_prefix": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "lookups.twilio.com",
                 "scheme": "https"
               },
@@ -939,6 +1053,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
@@ -1044,6 +1163,20 @@
             },
             {
               "destination": {
+                "host": "api.twilio.com",
+                "path_prefix": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "lookups.twilio.com",
                 "scheme": "https"
               },
@@ -1096,6 +1229,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
           "name": "lookups"
@@ -1136,6 +1274,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
@@ -1178,6 +1321,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
           "name": "lookups"
@@ -1218,6 +1366,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
@@ -1260,6 +1413,10 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "name": "test",
+          "unresolved": true
+        },
+        {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
           "name": "lookups"
@@ -1301,6 +1458,10 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "name": "test",
+          "unresolved": true
+        },
+        {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
           "name": "lookups"
@@ -1340,6 +1501,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://api.twilio.com/2010-04-01/Accounts/ACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.json",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
@@ -1444,6 +1610,20 @@
             },
             {
               "destination": {
+                "host": "api.twilio.com",
+                "path_prefix": "/2010-04-01/Accounts/ACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.json",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "ACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "lookups.twilio.com",
                 "scheme": "https"
               },
@@ -1496,6 +1676,10 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "name": "test",
+          "unresolved": true
+        },
+        {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
           "name": "lookups"
@@ -1535,6 +1719,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://lookups.twilio.com",
           "headers": [],
@@ -1651,12 +1839,12 @@
       "sealedFields": [
         "auth_token"
       ],
+      "summary": "Send text messages and WhatsApp messages, and make calls, with Twilio.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "auth_token"
-      ],
-      "summary": "Send text messages and WhatsApp messages, and make calls, with Twilio.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -1710,6 +1898,7 @@
       ]
     },
     "namedEndpoints": [
+      "test",
       "lookups",
       "verify"
     ],

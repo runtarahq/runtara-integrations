@@ -76,5 +76,9 @@
     "timestamp": "{header:x-chatwoot-timestamp}",
     "maxAgeSecs": 300
   },
-  "rateLimit": {"requestsPerSecond": 20, "burstSize": 40}
+  "rateLimit": {"requestsPerSecond": 20, "burstSize": 40},
+  "namedEndpoints": [
+    {"name": "test", "url": "{instance}/api/v1/profile"}
+  ],
+  "probe": "test"
 }

@@ -32,5 +32,9 @@
   "rateLimit": {
     "burstSize": 10,
     "requestsPerSecond": 5
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "https://api.pipedrive.com/v1/users/me"}
+  ],
+  "probe": "test"
 }

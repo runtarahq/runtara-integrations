@@ -6,6 +6,10 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "name": "test",
+          "unresolved": true
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -422,6 +426,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/9130350000000001/companyinfo/9130350000000001",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -445,6 +454,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -540,6 +562,19 @@
             },
             {
               "destination": {
+                "host": "quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -572,6 +607,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -716,6 +764,19 @@
                 },
                 {
                   "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "qb.api.intuit.com",
                     "path_prefix": "/graphql",
                     "scheme": "https"
@@ -838,6 +899,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -1255,6 +1320,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -1673,6 +1742,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://sandbox-quickbooks.api.intuit.com/v3/company/9130350000000001/companyinfo/9130350000000001",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -1697,6 +1771,19 @@
                 {
                   "destination": {
                     "host": "sandbox-quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox-quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1792,6 +1879,19 @@
             },
             {
               "destination": {
+                "host": "sandbox-quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -1824,6 +1924,19 @@
                 {
                   "destination": {
                     "host": "sandbox-quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox-quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1968,6 +2081,19 @@
                 },
                 {
                   "destination": {
+                    "host": "sandbox-quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "qb.api.intuit.com",
                     "path_prefix": "/graphql",
                     "scheme": "https"
@@ -2090,6 +2216,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -2508,6 +2638,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -2926,6 +3060,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/9130350000000001/companyinfo/9130350000000001",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -2950,6 +3089,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -3045,6 +3197,19 @@
             },
             {
               "destination": {
+                "host": "quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -3077,6 +3242,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -3221,6 +3399,19 @@
                 },
                 {
                   "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "qb.api.intuit.com",
                     "path_prefix": "/graphql",
                     "scheme": "https"
@@ -3343,6 +3534,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -3761,6 +3956,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -4179,6 +4378,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/9130350000000001/companyinfo/9130350000000001",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -4203,6 +4407,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -4298,6 +4515,19 @@
             },
             {
               "destination": {
+                "host": "quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -4330,6 +4560,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -4474,6 +4717,19 @@
                 },
                 {
                   "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "qb.api.intuit.com",
                     "path_prefix": "/graphql",
                     "scheme": "https"
@@ -4596,6 +4852,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -5014,6 +5274,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -5432,6 +5696,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/9130350000000001/companyinfo/9130350000000001",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -5456,6 +5725,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -5551,6 +5833,19 @@
             },
             {
               "destination": {
+                "host": "quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -5583,6 +5878,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -5727,6 +6035,19 @@
                 },
                 {
                   "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "qb.api.intuit.com",
                     "path_prefix": "/graphql",
                     "scheme": "https"
@@ -5849,6 +6170,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -6268,6 +6593,10 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "name": "test",
+          "unresolved": true
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -6685,6 +7014,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/9130350000000001/companyinfo/9130350000000001",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -6709,6 +7043,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -6804,6 +7151,19 @@
             },
             {
               "destination": {
+                "host": "quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -6836,6 +7196,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
                     "scheme": "https"
                   },
                   "inject": {
@@ -6980,6 +7353,19 @@
                 },
                 {
                   "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/9130350000000001/companyinfo/9130350000000001",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "qb.api.intuit.com",
                     "path_prefix": "/graphql",
                     "scheme": "https"
@@ -7102,6 +7488,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -7521,6 +7911,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://sandbox-quickbooks.api.intuit.com/v3/company/123/companyinfo/123",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -7546,6 +7941,19 @@
                 {
                   "destination": {
                     "host": "sandbox-quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox-quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/123/companyinfo/123",
                     "scheme": "https"
                   },
                   "inject": {
@@ -7641,6 +8049,19 @@
             },
             {
               "destination": {
+                "host": "sandbox-quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/123/companyinfo/123",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -7673,6 +8094,19 @@
                 {
                   "destination": {
                     "host": "sandbox-quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox-quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/123/companyinfo/123",
                     "scheme": "https"
                   },
                   "inject": {
@@ -7806,6 +8240,19 @@
                 {
                   "destination": {
                     "host": "sandbox-quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox-quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/123/companyinfo/123",
                     "scheme": "https"
                   },
                   "inject": {
@@ -7940,6 +8387,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/123/companyinfo/123",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -7963,6 +8415,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/123/companyinfo/123",
                     "scheme": "https"
                   },
                   "inject": {
@@ -8058,6 +8523,19 @@
             },
             {
               "destination": {
+                "host": "quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/123/companyinfo/123",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -8090,6 +8568,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/123/companyinfo/123",
                     "scheme": "https"
                   },
                   "inject": {
@@ -8221,6 +8712,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -8538,6 +9033,10 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "name": "test",
+          "unresolved": true
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -8854,6 +9353,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -9172,6 +9675,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/123/companyinfo/123",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -9207,6 +9715,32 @@
                 {
                   "destination": {
                     "host": "sandbox-quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/123/companyinfo/123",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox-quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/123/companyinfo/123",
                     "scheme": "https"
                   },
                   "inject": {
@@ -9314,6 +9848,32 @@
             },
             {
               "destination": {
+                "host": "quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/123/companyinfo/123",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "sandbox-quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/123/companyinfo/123",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -9358,6 +9918,32 @@
                 {
                   "destination": {
                     "host": "sandbox-quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/123/companyinfo/123",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox-quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/123/companyinfo/123",
                     "scheme": "https"
                   },
                   "inject": {
@@ -9489,6 +10075,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -9768,6 +10358,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/../../x/companyinfo/../../x",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -9792,6 +10387,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/x",
                     "scheme": "https"
                   },
                   "inject": {
@@ -9887,6 +10495,19 @@
             },
             {
               "destination": {
+                "host": "quickbooks.api.intuit.com",
+                "path_prefix": "/x",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -9919,6 +10540,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/x",
                     "scheme": "https"
                   },
                   "inject": {
@@ -10052,6 +10686,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/x",
                     "scheme": "https"
                   },
                   "inject": {
@@ -10186,6 +10833,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/1 2/companyinfo/1 2",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -10210,6 +10862,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/1%202/companyinfo/1%202",
                     "scheme": "https"
                   },
                   "inject": {
@@ -10305,6 +10970,19 @@
             },
             {
               "destination": {
+                "host": "quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/1%202/companyinfo/1%202",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -10337,6 +11015,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/1%202/companyinfo/1%202",
                     "scheme": "https"
                   },
                   "inject": {
@@ -10470,6 +11161,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/1%202/companyinfo/1%202",
                     "scheme": "https"
                   },
                   "inject": {
@@ -10604,6 +11308,11 @@
       "headers": [],
       "namedEndpoints": [
         {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/12?x=1/companyinfo/12?x=1",
+          "headers": [],
+          "name": "test"
+        },
+        {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
           "name": "graphql"
@@ -10620,397 +11329,7 @@
         "environment": "production",
         "realm_id": "12?x=1"
       },
-      "policies": {
-        "access_token": {
-          "definitions": {
-            "api": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "quickbooks.api.intuit.com",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "qb.api.intuit.com",
-                    "path_prefix": "/graphql",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            },
-            "refresh": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "oauth.platform.intuit.com",
-                    "path": "/oauth2/v1/tokens/bearer",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "form_field": {
-                      "name": "refresh_token"
-                    }
-                  },
-                  "seal_response": {
-                    "fields": [
-                      {
-                        "as": "access_token",
-                        "at": "/access_token",
-                        "policy": "api"
-                      },
-                      {
-                        "as": "refresh_token",
-                        "at": "/refresh_token",
-                        "policy": "refresh"
-                      }
-                    ],
-                    "format": "json"
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "rules": [
-            {
-              "destination": {
-                "host": "quickbooks.api.intuit.com",
-                "scheme": "https"
-              },
-              "inject": {
-                "header": {
-                  "format": "Bearer {}",
-                  "name": "Authorization"
-                }
-              }
-            },
-            {
-              "destination": {
-                "host": "qb.api.intuit.com",
-                "path_prefix": "/graphql",
-                "scheme": "https"
-              },
-              "inject": {
-                "header": {
-                  "format": "Bearer {}",
-                  "name": "Authorization"
-                }
-              }
-            },
-            {
-              "destination": {
-                "host": "developer.api.intuit.com",
-                "path": "/v2/oauth2/tokens/revoke",
-                "scheme": "https"
-              },
-              "inject": {
-                "json_field": {
-                  "pointer": "/token"
-                }
-              }
-            }
-          ]
-        },
-        "client_secret": {
-          "definitions": {
-            "api": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "quickbooks.api.intuit.com",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "qb.api.intuit.com",
-                    "path_prefix": "/graphql",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            },
-            "refresh": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "oauth.platform.intuit.com",
-                    "path": "/oauth2/v1/tokens/bearer",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "form_field": {
-                      "name": "refresh_token"
-                    }
-                  },
-                  "seal_response": {
-                    "fields": [
-                      {
-                        "as": "access_token",
-                        "at": "/access_token",
-                        "policy": "api"
-                      },
-                      {
-                        "as": "refresh_token",
-                        "at": "/refresh_token",
-                        "policy": "refresh"
-                      }
-                    ],
-                    "format": "json"
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "rules": [
-            {
-              "destination": {
-                "host": "oauth.platform.intuit.com",
-                "path": "/oauth2/v1/tokens/bearer",
-                "scheme": "https"
-              },
-              "inject": {
-                "basic": {
-                  "username": {
-                    "literal": "cid"
-                  }
-                }
-              },
-              "seal_response": {
-                "fields": [
-                  {
-                    "as": "access_token",
-                    "at": "/access_token",
-                    "policy": "api"
-                  },
-                  {
-                    "as": "refresh_token",
-                    "at": "/refresh_token",
-                    "policy": "refresh"
-                  }
-                ],
-                "format": "json"
-              }
-            },
-            {
-              "destination": {
-                "host": "developer.api.intuit.com",
-                "path": "/v2/oauth2/tokens/revoke",
-                "scheme": "https"
-              },
-              "inject": {
-                "basic": {
-                  "username": {
-                    "literal": "cid"
-                  }
-                }
-              }
-            }
-          ]
-        },
-        "refresh_token": {
-          "definitions": {
-            "api": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "quickbooks.api.intuit.com",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "qb.api.intuit.com",
-                    "path_prefix": "/graphql",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            },
-            "refresh": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "oauth.platform.intuit.com",
-                    "path": "/oauth2/v1/tokens/bearer",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "form_field": {
-                      "name": "refresh_token"
-                    }
-                  },
-                  "seal_response": {
-                    "fields": [
-                      {
-                        "as": "access_token",
-                        "at": "/access_token",
-                        "policy": "api"
-                      },
-                      {
-                        "as": "refresh_token",
-                        "at": "/refresh_token",
-                        "policy": "refresh"
-                      }
-                    ],
-                    "format": "json"
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "rules": [
-            {
-              "destination": {
-                "host": "oauth.platform.intuit.com",
-                "path": "/oauth2/v1/tokens/bearer",
-                "scheme": "https"
-              },
-              "inject": {
-                "form_field": {
-                  "name": "refresh_token"
-                }
-              },
-              "seal_response": {
-                "fields": [
-                  {
-                    "as": "access_token",
-                    "at": "/access_token",
-                    "policy": "api"
-                  },
-                  {
-                    "as": "refresh_token",
-                    "at": "/refresh_token",
-                    "policy": "refresh"
-                  }
-                ],
-                "format": "json"
-              }
-            },
-            {
-              "destination": {
-                "host": "developer.api.intuit.com",
-                "path": "/v2/oauth2/tokens/revoke",
-                "scheme": "https"
-              },
-              "inject": {
-                "json_field": {
-                  "pointer": "/token"
-                }
-              }
-            }
-          ]
-        }
-      },
+      "policies": null,
       "probes": [],
       "readable": [
         "client_secret"
@@ -11021,6 +11340,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/12#f/companyinfo/12#f",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -11038,397 +11362,7 @@
         "environment": "production",
         "realm_id": "12#f"
       },
-      "policies": {
-        "access_token": {
-          "definitions": {
-            "api": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "quickbooks.api.intuit.com",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "qb.api.intuit.com",
-                    "path_prefix": "/graphql",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            },
-            "refresh": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "oauth.platform.intuit.com",
-                    "path": "/oauth2/v1/tokens/bearer",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "form_field": {
-                      "name": "refresh_token"
-                    }
-                  },
-                  "seal_response": {
-                    "fields": [
-                      {
-                        "as": "access_token",
-                        "at": "/access_token",
-                        "policy": "api"
-                      },
-                      {
-                        "as": "refresh_token",
-                        "at": "/refresh_token",
-                        "policy": "refresh"
-                      }
-                    ],
-                    "format": "json"
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "rules": [
-            {
-              "destination": {
-                "host": "quickbooks.api.intuit.com",
-                "scheme": "https"
-              },
-              "inject": {
-                "header": {
-                  "format": "Bearer {}",
-                  "name": "Authorization"
-                }
-              }
-            },
-            {
-              "destination": {
-                "host": "qb.api.intuit.com",
-                "path_prefix": "/graphql",
-                "scheme": "https"
-              },
-              "inject": {
-                "header": {
-                  "format": "Bearer {}",
-                  "name": "Authorization"
-                }
-              }
-            },
-            {
-              "destination": {
-                "host": "developer.api.intuit.com",
-                "path": "/v2/oauth2/tokens/revoke",
-                "scheme": "https"
-              },
-              "inject": {
-                "json_field": {
-                  "pointer": "/token"
-                }
-              }
-            }
-          ]
-        },
-        "client_secret": {
-          "definitions": {
-            "api": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "quickbooks.api.intuit.com",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "qb.api.intuit.com",
-                    "path_prefix": "/graphql",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            },
-            "refresh": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "oauth.platform.intuit.com",
-                    "path": "/oauth2/v1/tokens/bearer",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "form_field": {
-                      "name": "refresh_token"
-                    }
-                  },
-                  "seal_response": {
-                    "fields": [
-                      {
-                        "as": "access_token",
-                        "at": "/access_token",
-                        "policy": "api"
-                      },
-                      {
-                        "as": "refresh_token",
-                        "at": "/refresh_token",
-                        "policy": "refresh"
-                      }
-                    ],
-                    "format": "json"
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "rules": [
-            {
-              "destination": {
-                "host": "oauth.platform.intuit.com",
-                "path": "/oauth2/v1/tokens/bearer",
-                "scheme": "https"
-              },
-              "inject": {
-                "basic": {
-                  "username": {
-                    "literal": "cid"
-                  }
-                }
-              },
-              "seal_response": {
-                "fields": [
-                  {
-                    "as": "access_token",
-                    "at": "/access_token",
-                    "policy": "api"
-                  },
-                  {
-                    "as": "refresh_token",
-                    "at": "/refresh_token",
-                    "policy": "refresh"
-                  }
-                ],
-                "format": "json"
-              }
-            },
-            {
-              "destination": {
-                "host": "developer.api.intuit.com",
-                "path": "/v2/oauth2/tokens/revoke",
-                "scheme": "https"
-              },
-              "inject": {
-                "basic": {
-                  "username": {
-                    "literal": "cid"
-                  }
-                }
-              }
-            }
-          ]
-        },
-        "refresh_token": {
-          "definitions": {
-            "api": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "quickbooks.api.intuit.com",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "qb.api.intuit.com",
-                    "path_prefix": "/graphql",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "header": {
-                      "format": "Bearer {}",
-                      "name": "Authorization"
-                    }
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            },
-            "refresh": {
-              "rules": [
-                {
-                  "destination": {
-                    "host": "oauth.platform.intuit.com",
-                    "path": "/oauth2/v1/tokens/bearer",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "form_field": {
-                      "name": "refresh_token"
-                    }
-                  },
-                  "seal_response": {
-                    "fields": [
-                      {
-                        "as": "access_token",
-                        "at": "/access_token",
-                        "policy": "api"
-                      },
-                      {
-                        "as": "refresh_token",
-                        "at": "/refresh_token",
-                        "policy": "refresh"
-                      }
-                    ],
-                    "format": "json"
-                  }
-                },
-                {
-                  "destination": {
-                    "host": "developer.api.intuit.com",
-                    "path": "/v2/oauth2/tokens/revoke",
-                    "scheme": "https"
-                  },
-                  "inject": {
-                    "json_field": {
-                      "pointer": "/token"
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "rules": [
-            {
-              "destination": {
-                "host": "oauth.platform.intuit.com",
-                "path": "/oauth2/v1/tokens/bearer",
-                "scheme": "https"
-              },
-              "inject": {
-                "form_field": {
-                  "name": "refresh_token"
-                }
-              },
-              "seal_response": {
-                "fields": [
-                  {
-                    "as": "access_token",
-                    "at": "/access_token",
-                    "policy": "api"
-                  },
-                  {
-                    "as": "refresh_token",
-                    "at": "/refresh_token",
-                    "policy": "refresh"
-                  }
-                ],
-                "format": "json"
-              }
-            },
-            {
-              "destination": {
-                "host": "developer.api.intuit.com",
-                "path": "/v2/oauth2/tokens/revoke",
-                "scheme": "https"
-              },
-              "inject": {
-                "json_field": {
-                  "pointer": "/token"
-                }
-              }
-            }
-          ]
-        }
-      },
+      "policies": null,
       "probes": [],
       "readable": [
         "client_secret"
@@ -11439,6 +11373,11 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "baseUrl": "https://quickbooks.api.intuit.com/v3/company/a/b/companyinfo/a/b",
+          "headers": [],
+          "name": "test"
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -11475,6 +11414,19 @@
                 },
                 {
                   "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/a/b/companyinfo/a/b",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
                     "host": "qb.api.intuit.com",
                     "path_prefix": "/graphql",
                     "scheme": "https"
@@ -11559,6 +11511,19 @@
             },
             {
               "destination": {
+                "host": "quickbooks.api.intuit.com",
+                "path_prefix": "/v3/company/a/b/companyinfo/a/b",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
                 "host": "qb.api.intuit.com",
                 "path_prefix": "/graphql",
                 "scheme": "https"
@@ -11591,6 +11556,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/a/b/companyinfo/a/b",
                     "scheme": "https"
                   },
                   "inject": {
@@ -11724,6 +11702,19 @@
                 {
                   "destination": {
                     "host": "quickbooks.api.intuit.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "quickbooks.api.intuit.com",
+                    "path_prefix": "/v3/company/a/b/companyinfo/a/b",
                     "scheme": "https"
                   },
                   "inject": {
@@ -11857,6 +11848,10 @@
       "deferred": null,
       "headers": [],
       "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        },
         {
           "baseUrl": "https://qb.api.intuit.com/graphql",
           "headers": [],
@@ -12401,12 +12396,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Manage invoices, customers and accounts in QuickBooks Online.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Manage invoices, customers and accounts in QuickBooks Online.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -12495,6 +12490,7 @@
       ]
     },
     "namedEndpoints": [
+      "test",
       "graphql"
     ],
     "oauth": {

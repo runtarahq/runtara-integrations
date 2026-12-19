@@ -4,7 +4,13 @@
       "baseUrl": "https://app.asana.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://app.asana.com/api/1.0/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://app.asana.com/-/oauth_authorize",
         "revocation": "",
@@ -110,6 +116,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -236,6 +255,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "app.asana.com",
+                "path_prefix": "/api/1.0/users/me",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -325,6 +357,19 @@
                   "destination": {
                     "host": "app.asana.com",
                     "path_prefix": "/api/1.0/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -484,6 +529,19 @@
                   "destination": {
                     "host": "app.asana.com",
                     "path_prefix": "/api/1.0/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1753,7 +1811,13 @@
       "baseUrl": "https://app.asana.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://app.asana.com/api/1.0/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://app.asana.com/-/oauth_authorize",
         "revocation": "",
@@ -1858,6 +1922,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -1984,6 +2061,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "app.asana.com",
+                "path_prefix": "/api/1.0/users/me",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -2073,6 +2163,19 @@
                   "destination": {
                     "host": "app.asana.com",
                     "path_prefix": "/api/1.0/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -2232,6 +2335,19 @@
                   "destination": {
                     "host": "app.asana.com",
                     "path_prefix": "/api/1.0/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -3501,7 +3617,13 @@
       "baseUrl": "https://app.asana.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://app.asana.com/api/1.0/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://app.asana.com/-/oauth_authorize",
         "revocation": "",
@@ -3605,6 +3727,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -3731,6 +3866,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "app.asana.com",
+                "path_prefix": "/api/1.0/users/me",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -3820,6 +3968,19 @@
                   "destination": {
                     "host": "app.asana.com",
                     "path_prefix": "/api/1.0/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -5087,7 +5248,13 @@
       "baseUrl": "https://app.asana.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://app.asana.com/api/1.0/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://app.asana.com/-/oauth_authorize",
         "revocation": "",
@@ -5191,6 +5358,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -5317,6 +5497,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "app.asana.com",
+                "path_prefix": "/api/1.0/users/me",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -5406,6 +5599,19 @@
                   "destination": {
                     "host": "app.asana.com",
                     "path_prefix": "/api/1.0/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -6673,7 +6879,13 @@
       "baseUrl": "https://app.asana.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://app.asana.com/api/1.0/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://app.asana.com/-/oauth_authorize",
         "revocation": "",
@@ -6767,6 +6979,19 @@
                   "destination": {
                     "host": "app.asana.com",
                     "path_prefix": "/api/1.0/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -6901,6 +7126,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "app.asana.com",
+                "path_prefix": "/api/1.0/users/me",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -6990,6 +7228,19 @@
                   "destination": {
                     "host": "app.asana.com",
                     "path_prefix": "/api/1.0/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "app.asana.com",
+                    "path_prefix": "/api/1.0/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -8340,12 +8591,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Work with Asana tasks and projects after signing in to Asana.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Work with Asana tasks and projects after signing in to Asana.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -8397,7 +8648,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": {
       "authorizeParams": "",
       "defaultScopes": "workspaces:read users:read teams:read projects:read projects:write projects:delete tasks:read tasks:write tasks:delete stories:read stories:write tags:read tags:write",

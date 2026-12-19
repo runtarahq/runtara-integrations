@@ -115,5 +115,9 @@
     "maxWaitMs": 60000,
     "requestsPerSecond": 3,
     "retryOnLimit": true
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "https://{account}.zendesk.com/api/v2/users/me"}
+  ],
+  "probe": "test"
 }

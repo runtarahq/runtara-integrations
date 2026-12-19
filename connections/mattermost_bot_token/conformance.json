@@ -4,7 +4,13 @@
       "baseUrl": "https://chat.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://chat.example.com/api/v4/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "bot_token": "token",
@@ -16,6 +22,19 @@
             {
               "destination": {
                 "host": "chat.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "chat.example.com",
+                "path_prefix": "/api/v4/users/me",
                 "scheme": "https"
               },
               "inject": {
@@ -48,7 +67,13 @@
       "baseUrl": "https://example.com/mattermost",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://example.com/mattermost/api/v4/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "bot_token": "token",
@@ -61,6 +86,19 @@
               "destination": {
                 "host": "example.com",
                 "path_prefix": "/mattermost",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "example.com",
+                "path_prefix": "/mattermost/api/v4/users/me",
                 "scheme": "https"
               },
               "inject": {
@@ -93,7 +131,13 @@
       "baseUrl": "https://chat.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://chat.example.com/api/v4/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "bot_token": "token",
@@ -105,6 +149,19 @@
             {
               "destination": {
                 "host": "chat.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "chat.example.com",
+                "path_prefix": "/api/v4/users/me",
                 "scheme": "https"
               },
               "inject": {
@@ -137,7 +194,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "bot_token": "token"
@@ -163,7 +225,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {},
       "policies": null,
@@ -251,12 +318,12 @@
       "sealedFields": [
         "bot_token"
       ],
+      "summary": "Post and read messages in Mattermost as your bot.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "bot_token"
-      ],
-      "summary": "Post and read messages in Mattermost as your bot.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -300,7 +367,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 20,

@@ -54,5 +54,9 @@
     "kind": "token",
     "header": "x-webhook-token"
   },
-  "rateLimit": {"requestsPerSecond": 5, "burstSize": 10}
+  "rateLimit": {"requestsPerSecond": 5, "burstSize": 10},
+  "namedEndpoints": [
+    {"name": "test", "url": "{server}/api/v1/ping"}
+  ],
+  "probe": "test"
 }

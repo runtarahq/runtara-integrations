@@ -19,7 +19,13 @@
         "tokenUrl": "https://acme.zendesk.com/oauth/tokens"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -108,7 +114,13 @@
         "tokenUrl": "https://acme.zendesk.com/oauth/tokens"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -196,7 +208,13 @@
         "tokenUrl": "https://acme.zendesk.com/oauth/tokens"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -285,7 +303,13 @@
         "tokenUrl": "https://acme.zendesk.com/oauth/tokens"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -374,7 +398,13 @@
         "tokenUrl": "https://acme.zendesk.com/oauth/tokens"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -463,7 +493,13 @@
         "tokenUrl": "https://acme.zendesk.com/oauth/tokens"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -551,7 +587,13 @@
         "tokenUrl": "https://acme-2.zendesk.com/oauth/tokens"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme-2.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -639,7 +681,13 @@
         "tokenUrl": "https://a.zendesk.com/oauth/tokens"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://a.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -712,7 +760,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -740,7 +793,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -768,7 +826,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -796,7 +859,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -824,7 +892,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -852,7 +925,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -879,7 +957,13 @@
       "baseUrl": "https://acme.zendesk.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_secret": "s3cret",
@@ -921,7 +1005,13 @@
         "tokenUrl": "https://acme.zendesk.com/oauth/tokens"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "",
@@ -1009,7 +1099,13 @@
         "tokenUrl": "https://acme.zendesk.com/oauth/tokens"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": " cid ",
@@ -1097,7 +1193,13 @@
         "tokenUrl": "https://acme.zendesk.com/oauth/tokens"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.zendesk.com/api/v2/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -1263,12 +1365,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Handle tickets and users in Zendesk Support.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Handle tickets and users in Zendesk Support.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -1330,7 +1432,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 10,

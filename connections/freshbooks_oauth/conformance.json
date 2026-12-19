@@ -4,7 +4,13 @@
       "baseUrl": "https://api.freshbooks.com/accounting/account/Ab12C",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.freshbooks.com/auth/api/v1/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://auth.freshbooks.com/oauth/authorize",
         "revocation": "https://api.freshbooks.com/auth/oauth/revoke",
@@ -36,6 +42,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
                     "path": "/auth/oauth/revoke",
                     "scheme": "https"
                   },
@@ -107,6 +126,19 @@
             {
               "destination": {
                 "host": "api.freshbooks.com",
+                "path_prefix": "/auth/api/v1/users/me",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.freshbooks.com",
                 "path": "/auth/oauth/revoke",
                 "scheme": "https"
               },
@@ -125,6 +157,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -257,6 +302,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
                     "path": "/auth/oauth/revoke",
                     "scheme": "https"
                   },
@@ -364,7 +422,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.freshbooks.com/auth/api/v1/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://auth.freshbooks.com/oauth/authorize",
         "revocation": "https://api.freshbooks.com/auth/oauth/revoke",
@@ -394,6 +458,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
                     "path": "/auth/oauth/revoke",
                     "scheme": "https"
                   },
@@ -465,6 +542,19 @@
             {
               "destination": {
                 "host": "api.freshbooks.com",
+                "path_prefix": "/auth/api/v1/users/me",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.freshbooks.com",
                 "path": "/auth/oauth/revoke",
                 "scheme": "https"
               },
@@ -483,6 +573,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -615,6 +718,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
                     "path": "/auth/oauth/revoke",
                     "scheme": "https"
                   },
@@ -722,7 +838,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.freshbooks.com/auth/api/v1/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://auth.freshbooks.com/oauth/authorize",
         "revocation": "https://api.freshbooks.com/auth/oauth/revoke",
@@ -753,6 +875,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
                     "path": "/auth/oauth/revoke",
                     "scheme": "https"
                   },
@@ -824,6 +959,19 @@
             {
               "destination": {
                 "host": "api.freshbooks.com",
+                "path_prefix": "/auth/api/v1/users/me",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.freshbooks.com",
                 "path": "/auth/oauth/revoke",
                 "scheme": "https"
               },
@@ -842,6 +990,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -962,6 +1123,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1081,7 +1255,13 @@
       "baseUrl": "https://api.freshbooks.com/accounting/account/Ab12C",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.freshbooks.com/auth/api/v1/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://auth.freshbooks.com/oauth/authorize",
         "revocation": "https://api.freshbooks.com/auth/oauth/revoke",
@@ -1099,6 +1279,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1182,6 +1375,19 @@
             {
               "destination": {
                 "host": "api.freshbooks.com",
+                "path_prefix": "/auth/api/v1/users/me",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.freshbooks.com",
                 "path": "/auth/oauth/revoke",
                 "scheme": "https"
               },
@@ -1200,6 +1406,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1317,7 +1536,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.freshbooks.com/auth/api/v1/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://auth.freshbooks.com/oauth/authorize",
         "revocation": "https://api.freshbooks.com/auth/oauth/revoke",
@@ -1332,6 +1557,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1415,6 +1653,19 @@
             {
               "destination": {
                 "host": "api.freshbooks.com",
+                "path_prefix": "/auth/api/v1/users/me",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.freshbooks.com",
                 "path": "/auth/oauth/revoke",
                 "scheme": "https"
               },
@@ -1433,6 +1684,19 @@
                 {
                   "destination": {
                     "host": "api.freshbooks.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.freshbooks.com",
+                    "path_prefix": "/auth/api/v1/users/me",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1659,12 +1923,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Manage invoices, clients and expenses in FreshBooks.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Manage invoices, clients and expenses in FreshBooks.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -1734,7 +1998,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": {
       "authorizeParams": "",
       "defaultScopes": "user:profile:read user:clients:read user:clients:write user:invoices:read user:invoices:write user:payments:read user:payments:write user:billable_items:read user:billable_items:write user:taxes:read user:taxes:write user:expenses:read user:expenses:write user:estimates:read user:estimates:write user:credit_notes:read user:credit_notes:write",

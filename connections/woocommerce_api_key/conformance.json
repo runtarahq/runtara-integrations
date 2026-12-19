@@ -4,7 +4,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/wp-json/wc/v3/products",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc",
@@ -16,6 +22,20 @@
             {
               "destination": {
                 "host": "shop.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "ck_abc"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "shop.example.com",
+                "path_prefix": "/wp-json/wc/v3/products",
                 "scheme": "https"
               },
               "inject": {
@@ -42,7 +62,13 @@
       "baseUrl": "https://shop.example.com/store",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/store/wp-json/wc/v3/products",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc",
@@ -55,6 +81,20 @@
               "destination": {
                 "host": "shop.example.com",
                 "path_prefix": "/store",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "ck_abc"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "shop.example.com",
+                "path_prefix": "/store/wp-json/wc/v3/products",
                 "scheme": "https"
               },
               "inject": {
@@ -81,7 +121,13 @@
       "baseUrl": "https://example.com/shop",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://example.com/shop/wp-json/wc/v3/products",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc",
@@ -94,6 +140,20 @@
               "destination": {
                 "host": "example.com",
                 "path_prefix": "/shop",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "ck_abc"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "example.com",
+                "path_prefix": "/shop/wp-json/wc/v3/products",
                 "scheme": "https"
               },
               "inject": {
@@ -120,7 +180,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/wp-json/wc/v3/products",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc",
@@ -132,6 +198,20 @@
             {
               "destination": {
                 "host": "shop.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "ck_abc"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "shop.example.com",
+                "path_prefix": "/wp-json/wc/v3/products",
                 "scheme": "https"
               },
               "inject": {
@@ -158,7 +238,13 @@
       "baseUrl": "http://shop.example.com:8080/a",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "http://shop.example.com:8080/a/wp-json/wc/v3/products",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc",
@@ -178,7 +264,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc",
@@ -198,7 +289,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc",
@@ -218,7 +314,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc",
@@ -238,7 +339,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc",
@@ -258,7 +364,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc",
@@ -278,7 +389,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc",
@@ -298,7 +414,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck_abc"
@@ -317,7 +438,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/wp-json/wc/v3/products",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "  ck_abc \n",
@@ -329,6 +456,20 @@
             {
               "destination": {
                 "host": "shop.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "ck_abc"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "shop.example.com",
+                "path_prefix": "/wp-json/wc/v3/products",
                 "scheme": "https"
               },
               "inject": {
@@ -355,7 +496,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/wp-json/wc/v3/products",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck:abc",
@@ -375,7 +522,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/wp-json/wc/v3/products",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "ck abc",
@@ -395,7 +548,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/wp-json/wc/v3/products",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "consumer_key": "  ",
@@ -415,7 +574,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/wp-json/wc/v3/products",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "store_url": "https://shop.example.com"
@@ -514,12 +679,12 @@
       "sealedFields": [
         "consumer_secret"
       ],
+      "summary": "Manage your WooCommerce store's products, orders and customers.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "consumer_secret"
-      ],
-      "summary": "Manage your WooCommerce store's products, orders and customers.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -573,7 +738,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 10,

@@ -72,5 +72,9 @@
     "signature": "{header:x-frappe-webhook-signature}",
     "encoding": "base64"
   },
-  "rateLimitOptOut": "A site's limits are its own (Frappe's rate_limit in site_config, off by default)"
+  "rateLimitOptOut": "A site's limits are its own (Frappe's rate_limit in site_config, off by default)",
+  "namedEndpoints": [
+    {"name": "test", "url": "{site}/api/method/frappe.auth.get_logged_user"}
+  ],
+  "probe": "test"
 }

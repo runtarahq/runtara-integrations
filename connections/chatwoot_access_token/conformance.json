@@ -4,7 +4,13 @@
       "baseUrl": "https://app.chatwoot.com/api/v1/accounts/42",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://app.chatwoot.com/api/v1/profile",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "access_token": "token",
@@ -18,6 +24,19 @@
               "destination": {
                 "host": "app.chatwoot.com",
                 "path_prefix": "/api/v1/accounts/42",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "app.chatwoot.com",
+                "path_prefix": "/api/v1/profile",
                 "scheme": "https"
               },
               "inject": {
@@ -57,7 +76,13 @@
       "baseUrl": "https://app.chatwoot.com/api/v1/accounts/42",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://app.chatwoot.com/api/v1/profile",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "access_token": "token",
@@ -71,6 +96,19 @@
               "destination": {
                 "host": "app.chatwoot.com",
                 "path_prefix": "/api/v1/accounts/42",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "app.chatwoot.com",
+                "path_prefix": "/api/v1/profile",
                 "scheme": "https"
               },
               "inject": {
@@ -111,7 +149,13 @@
       "baseUrl": "https://support.example.com/api/v1/accounts/3",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://support.example.com/api/v1/profile",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "access_token": "token",
@@ -125,6 +169,19 @@
               "destination": {
                 "host": "support.example.com",
                 "path_prefix": "/api/v1/accounts/3",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "support.example.com",
+                "path_prefix": "/api/v1/profile",
                 "scheme": "https"
               },
               "inject": {
@@ -164,7 +221,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://support.example.com/api/v1/profile",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "access_token": "token",
@@ -192,7 +255,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://app.chatwoot.com/api/v1/profile",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {},
       "policies": null,
@@ -313,13 +382,13 @@
         "access_token",
         "webhook_secret"
       ],
+      "summary": "Handle conversations and contacts in your Chatwoot inbox.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "access_token",
         "webhook_secret"
-      ],
-      "summary": "Handle conversations and contacts in your Chatwoot inbox.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -387,7 +456,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 40,

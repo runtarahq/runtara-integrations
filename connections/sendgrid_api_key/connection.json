@@ -87,5 +87,9 @@
   "guestFields": [
     "default_from",
     "default_from_name"
-  ]
+  ],
+  "namedEndpoints": [
+    {"name": "test", "url": "{host}/v3/scopes"}
+  ],
+  "probe": "test"
 }

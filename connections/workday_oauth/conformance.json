@@ -4,7 +4,13 @@
       "baseUrl": "https://api.us.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.us.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.us.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -114,6 +120,19 @@
                   "destination": {
                     "host": "api.us.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -261,6 +280,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.us.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -363,6 +395,19 @@
                   "destination": {
                     "host": "api.us.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -545,6 +590,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -620,7 +678,13 @@
       "baseUrl": "https://api.us.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.us.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.us.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -739,6 +803,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -878,6 +955,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.us.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -980,6 +1070,19 @@
                   "destination": {
                     "host": "api.us.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1162,6 +1265,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -1237,7 +1353,13 @@
       "baseUrl": "https://api.us.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.us.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.us.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -1356,6 +1478,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -1495,6 +1630,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.us.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -1597,6 +1745,19 @@
                   "destination": {
                     "host": "api.us.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1779,6 +1940,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -1854,7 +2028,13 @@
       "baseUrl": "https://api.us.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.us.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.us.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -1973,6 +2153,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -2112,6 +2305,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.us.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -2214,6 +2420,19 @@
                   "destination": {
                     "host": "api.us.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -2396,6 +2615,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -2471,7 +2703,13 @@
       "baseUrl": "https://api.eu.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.eu.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.eu.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -2590,6 +2828,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.eu.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -2729,6 +2980,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.eu.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -2831,6 +3095,19 @@
                   "destination": {
                     "host": "api.eu.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.eu.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -3013,6 +3290,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.eu.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -3088,7 +3378,13 @@
       "baseUrl": "https://api.uk.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.uk.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.uk.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -3207,6 +3503,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.uk.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -3346,6 +3655,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.uk.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -3448,6 +3770,19 @@
                   "destination": {
                     "host": "api.uk.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.uk.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -3630,6 +3965,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.uk.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -3705,7 +4053,13 @@
       "baseUrl": "https://api.sg.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.sg.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.sg.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -3824,6 +4178,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.sg.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -3963,6 +4330,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.sg.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -4065,6 +4445,19 @@
                   "destination": {
                     "host": "api.sg.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.sg.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -4247,6 +4640,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.sg.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -4322,7 +4728,13 @@
       "baseUrl": "https://api.odp.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.odp.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.odp.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -4441,6 +4853,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.odp.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -4580,6 +5005,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.odp.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -4682,6 +5120,19 @@
                   "destination": {
                     "host": "api.odp.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.odp.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -4864,6 +5315,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.odp.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -4939,7 +5403,13 @@
       "baseUrl": "https://api.odp.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.odp.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.odp.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -5058,6 +5528,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.odp.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -5197,6 +5680,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.odp.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -5299,6 +5795,19 @@
                   "destination": {
                     "host": "api.odp.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.odp.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -5481,6 +5990,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.odp.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -5556,7 +6078,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": {
         "authUrl": "",
         "revocation": "",
@@ -5577,7 +6104,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": {
         "authUrl": "",
         "revocation": "",
@@ -5598,7 +6130,13 @@
       "baseUrl": "https://api.odp.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.odp.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.odp.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -5708,6 +6246,19 @@
                   "destination": {
                     "host": "api.odp.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.odp.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -5855,6 +6406,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.odp.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -5965,6 +6529,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.odp.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -6038,7 +6615,13 @@
       "baseUrl": "https://api.odp.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.odp.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.odp.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -6156,6 +6739,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.odp.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -6295,6 +6891,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.odp.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -6405,6 +7014,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.odp.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -6478,7 +7100,13 @@
       "baseUrl": "https://api.us.wcp.workday.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.us.wcp.workday.com/staffing/v7/workers",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://api.us.wcp.workday.com/auth/v1/authorize",
         "revocation": "",
@@ -6593,6 +7221,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -6732,6 +7373,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.us.wcp.workday.com",
+                "path_prefix": "/staffing/v7/workers",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -6834,6 +7488,19 @@
                   "destination": {
                     "host": "api.us.wcp.workday.com",
                     "path_prefix": "/procurement/v5",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.us.wcp.workday.com",
+                    "path_prefix": "/staffing/v7/workers",
                     "scheme": "https"
                   },
                   "inject": {
@@ -7030,12 +7697,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Read and update workers and other records in Workday.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Read and update workers and other records in Workday.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -7119,7 +7786,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": {
       "authorizeParams": "",
       "defaultScopes": "",

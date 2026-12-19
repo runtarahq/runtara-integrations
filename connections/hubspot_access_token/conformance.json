@@ -4,7 +4,13 @@
       "baseUrl": "https://api.hubapi.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.hubapi.com/account-info/v3/details",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "access_token": "pat-eu1-abc"
@@ -15,6 +21,19 @@
             {
               "destination": {
                 "host": "api.hubapi.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.hubapi.com",
+                "path_prefix": "/account-info/v3/details",
                 "scheme": "https"
               },
               "inject": {
@@ -42,7 +61,13 @@
       "baseUrl": "https://api.hubapi.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.hubapi.com/account-info/v3/details",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {},
       "policies": {
@@ -51,6 +76,19 @@
             {
               "destination": {
                 "host": "api.hubapi.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.hubapi.com",
+                "path_prefix": "/account-info/v3/details",
                 "scheme": "https"
               },
               "inject": {
@@ -123,12 +161,12 @@
       "sealedFields": [
         "access_token"
       ],
+      "summary": "Work with your HubSpot CRM using an app's access token.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "access_token"
-      ],
-      "summary": "Work with your HubSpot CRM using an app's access token.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -157,7 +195,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 15,

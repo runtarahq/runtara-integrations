@@ -4,7 +4,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.atlassian.net/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -26,38 +32,11 @@
                   }
                 }
               }
-            }
-          ]
-        }
-      },
-      "probes": [
-        {
-          "allowed": true,
-          "method": "GET",
-          "path": "/rest/api/3/myself"
-        }
-      ],
-      "readable": [
-        "api_token"
-      ]
-    },
-    {
-      "baseUrl": null,
-      "deferred": null,
-      "headers": [],
-      "namedEndpoints": [],
-      "oauth": null,
-      "params": {
-        "api_token": "t",
-        "email": "u@example.com",
-        "site": " HTTPS://Acme.atlassian.net/jira/your-work "
-      },
-      "policies": {
-        "api_token": {
-          "rules": [
+            },
             {
               "destination": {
                 "host": "acme.atlassian.net",
+                "path_prefix": "/rest/api/3/myself",
                 "scheme": "https"
               },
               "inject": {
@@ -86,7 +65,74 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.atlassian.net/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
+      "oauth": null,
+      "params": {
+        "api_token": "t",
+        "email": "u@example.com",
+        "site": " HTTPS://Acme.atlassian.net/jira/your-work "
+      },
+      "policies": {
+        "api_token": {
+          "rules": [
+            {
+              "destination": {
+                "host": "acme.atlassian.net",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u@example.com"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "acme.atlassian.net",
+                "path_prefix": "/rest/api/3/myself",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u@example.com"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "probes": [
+        {
+          "allowed": true,
+          "method": "GET",
+          "path": "/rest/api/3/myself"
+        }
+      ],
+      "readable": [
+        "api_token"
+      ]
+    },
+    {
+      "baseUrl": null,
+      "deferred": null,
+      "headers": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.atlassian.com/ex/jira/1234-abcd/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -110,39 +156,11 @@
                   }
                 }
               }
-            }
-          ]
-        }
-      },
-      "probes": [
-        {
-          "allowed": true,
-          "method": "GET",
-          "path": "/rest/api/3/myself"
-        }
-      ],
-      "readable": [
-        "api_token"
-      ]
-    },
-    {
-      "baseUrl": null,
-      "deferred": null,
-      "headers": [],
-      "namedEndpoints": [],
-      "oauth": null,
-      "params": {
-        "api_token": "t",
-        "cloud_id": "",
-        "email": "u@example.com",
-        "site": "acme"
-      },
-      "policies": {
-        "api_token": {
-          "rules": [
+            },
             {
               "destination": {
-                "host": "acme.atlassian.net",
+                "host": "api.atlassian.com",
+                "path_prefix": "/ex/jira/1234-abcd/rest/api/3/myself",
                 "scheme": "https"
               },
               "inject": {
@@ -171,7 +189,74 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.atlassian.net/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
+      "oauth": null,
+      "params": {
+        "api_token": "t",
+        "cloud_id": "",
+        "email": "u@example.com",
+        "site": "acme"
+      },
+      "policies": {
+        "api_token": {
+          "rules": [
+            {
+              "destination": {
+                "host": "acme.atlassian.net",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u@example.com"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "acme.atlassian.net",
+                "path_prefix": "/rest/api/3/myself",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u@example.com"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "probes": [
+        {
+          "allowed": true,
+          "method": "GET",
+          "path": "/rest/api/3/myself"
+        }
+      ],
+      "readable": [
+        "api_token"
+      ]
+    },
+    {
+      "baseUrl": null,
+      "deferred": null,
+      "headers": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -195,7 +280,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.atlassian.com/ex/jira/abcd/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -219,39 +310,11 @@
                   }
                 }
               }
-            }
-          ]
-        }
-      },
-      "probes": [
-        {
-          "allowed": true,
-          "method": "GET",
-          "path": "/rest/api/3/myself"
-        }
-      ],
-      "readable": [
-        "api_token"
-      ]
-    },
-    {
-      "baseUrl": null,
-      "deferred": null,
-      "headers": [],
-      "namedEndpoints": [],
-      "oauth": null,
-      "params": {
-        "api_token": "t",
-        "cloud_id": 5,
-        "email": "u@example.com",
-        "site": "acme"
-      },
-      "policies": {
-        "api_token": {
-          "rules": [
+            },
             {
               "destination": {
-                "host": "acme.atlassian.net",
+                "host": "api.atlassian.com",
+                "path_prefix": "/ex/jira/abcd/rest/api/3/myself",
                 "scheme": "https"
               },
               "inject": {
@@ -280,7 +343,74 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.atlassian.net/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
+      "oauth": null,
+      "params": {
+        "api_token": "t",
+        "cloud_id": 5,
+        "email": "u@example.com",
+        "site": "acme"
+      },
+      "policies": {
+        "api_token": {
+          "rules": [
+            {
+              "destination": {
+                "host": "acme.atlassian.net",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u@example.com"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "acme.atlassian.net",
+                "path_prefix": "/rest/api/3/myself",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u@example.com"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "probes": [
+        {
+          "allowed": true,
+          "method": "GET",
+          "path": "/rest/api/3/myself"
+        }
+      ],
+      "readable": [
+        "api_token"
+      ]
+    },
+    {
+      "baseUrl": null,
+      "deferred": null,
+      "headers": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -303,7 +433,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -326,7 +461,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -349,7 +489,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.atlassian.net/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -371,7 +517,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.atlassian.net/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -394,7 +546,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.atlassian.net/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "email": "u@example.com",
@@ -406,6 +564,20 @@
             {
               "destination": {
                 "host": "acme.atlassian.net",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u@example.com"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "acme.atlassian.net",
+                "path_prefix": "/rest/api/3/myself",
                 "scheme": "https"
               },
               "inject": {
@@ -432,7 +604,13 @@
       "baseUrl": "https://acme.atlassian.net",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.atlassian.net/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": {
@@ -459,6 +637,20 @@
                   }
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "acme.atlassian.net",
+                "path_prefix": "/rest/api/3/myself",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u@example.com"
+                  }
+                }
+              }
             }
           ]
         }
@@ -476,7 +668,13 @@
       "baseUrl": "https://api.atlassian.com/ex/jira/abcd-12",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.atlassian.com/ex/jira/abcd-12/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": {
@@ -505,6 +703,20 @@
                   }
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.atlassian.com",
+                "path_prefix": "/ex/jira/abcd-12/rest/api/3/myself",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u@example.com"
+                  }
+                }
+              }
             }
           ]
         }
@@ -522,7 +734,13 @@
       "baseUrl": "https://api.atlassian.com/ex/jira/abcd",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.atlassian.com/ex/jira/abcd/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": {
@@ -551,6 +769,20 @@
                   }
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.atlassian.com",
+                "path_prefix": "/ex/jira/abcd/rest/api/3/myself",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u@example.com"
+                  }
+                }
+              }
             }
           ]
         }
@@ -568,7 +800,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": {
@@ -595,7 +832,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": {
@@ -621,7 +863,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.atlassian.net/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": {
@@ -647,7 +895,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.atlassian.com/ex/jira/abcd/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": {
@@ -673,7 +927,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.atlassian.com/ex/jira/abcd/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -696,7 +956,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.atlassian.com/ex/jira/abcd/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -711,6 +977,20 @@
               "destination": {
                 "host": "api.atlassian.com",
                 "path_prefix": "/ex/jira/abcd",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u@example.com"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.atlassian.com",
+                "path_prefix": "/ex/jira/abcd/rest/api/3/myself",
                 "scheme": "https"
               },
               "inject": {
@@ -739,7 +1019,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.atlassian.net/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -752,6 +1038,20 @@
             {
               "destination": {
                 "host": "acme.atlassian.net",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": " u@example.com "
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "acme.atlassian.net",
+                "path_prefix": "/rest/api/3/myself",
                 "scheme": "https"
               },
               "inject": {
@@ -780,7 +1080,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.atlassian.net/rest/api/3/myself",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_token": "t",
@@ -793,6 +1099,20 @@
             {
               "destination": {
                 "host": "acme.atlassian.net",
+                "scheme": "https"
+              },
+              "inject": {
+                "basic": {
+                  "username": {
+                    "literal": "u:x@example.com"
+                  }
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "acme.atlassian.net",
+                "path_prefix": "/rest/api/3/myself",
                 "scheme": "https"
               },
               "inject": {
@@ -913,12 +1233,12 @@
       "sealedFields": [
         "api_token"
       ],
+      "summary": "Create and update Jira issues with your Atlassian API token.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "api_token"
-      ],
-      "summary": "Create and update Jira issues with your Atlassian API token.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -980,7 +1300,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 10,

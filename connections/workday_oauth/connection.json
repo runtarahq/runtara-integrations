@@ -103,5 +103,9 @@
   "rateLimit": {
     "requestsPerSecond": 5,
     "burstSize": 10
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "{gateway}/staffing/v7/workers"}
+  ],
+  "probe": "test"
 }
