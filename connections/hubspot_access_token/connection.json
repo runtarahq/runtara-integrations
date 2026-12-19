@@ -2,6 +2,7 @@
   "integrationId": "hubspot_access_token",
   "displayName": "HubSpot (Access Token)",
   "description": "Connect to HubSpot CRM using a static access token from a developer project app",
+  "summary": "Work with your HubSpot CRM using an app's access token.",
   "category": "crm",
   "authType": "api_key",
   "fields": [

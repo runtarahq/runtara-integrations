@@ -2,6 +2,7 @@
   "integrationId": "google_oauth",
   "displayName": "Google (Gmail, Sheets, Drive)",
   "description": "Connect to Gmail, Google Sheets and Google Drive with OAuth 2.0, through a Google Cloud OAuth client of your own: one authorization, the scopes you choose",
+  "summary": "Use Gmail, Google Sheets and Google Drive after signing in to Google.",
   "category": "file_storage",
   "authType": "oauth2_authorization_code",
   "fields": [

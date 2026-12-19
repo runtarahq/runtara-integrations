@@ -2,6 +2,7 @@
   "integrationId": "hubspot_private_app",
   "displayName": "HubSpot",
   "description": "Connect to HubSpot CRM using OAuth2 authorization",
+  "summary": "Work with your HubSpot CRM through a private app.",
   "category": "crm",
   "authType": "oauth2_authorization_code",
   "fields": [

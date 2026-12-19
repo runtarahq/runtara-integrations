@@ -2,6 +2,7 @@
   "integrationId": "woocommerce_api_key",
   "displayName": "WooCommerce",
   "description": "Connect to a WooCommerce store with a REST API key (consumer key and secret)",
+  "summary": "Manage your WooCommerce store's products, orders and customers.",
   "category": "ecommerce",
   "authType": "api_key",
   "fields": [

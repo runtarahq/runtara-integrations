@@ -2,6 +2,7 @@
   "integrationId": "prestashop_client_credentials",
   "displayName": "PrestaShop",
   "description": "Connect to a PrestaShop 9 store's Admin API with an OAuth2 API client",
+  "summary": "Manage your PrestaShop store's products, orders and customers.",
   "category": "ecommerce",
   "authType": "oauth2_client_credentials",
   "fields": [

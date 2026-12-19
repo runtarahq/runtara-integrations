@@ -2,6 +2,7 @@
   "integrationId": "magento_access_token",
   "displayName": "Magento / Adobe Commerce",
   "description": "Connect to a Magento Open Source or Adobe Commerce store with the access token of an integration",
+  "summary": "Manage your Magento or Adobe Commerce store's catalog and orders.",
   "category": "ecommerce",
   "authType": "api_key",
   "fields": [

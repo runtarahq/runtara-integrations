@@ -2,6 +2,7 @@
   "integrationId": "zendesk_client_credentials",
   "displayName": "Zendesk (OAuth Client Credentials)",
   "description": "Connect to the Zendesk Support API with a confidential OAuth client",
+  "summary": "Handle tickets and users in Zendesk Support.",
   "category": "crm",
   "authType": "oauth2_client_credentials",
   "fields": [

@@ -2,6 +2,7 @@
   "integrationId": "pipedrive_api_token",
   "displayName": "Pipedrive",
   "description": "Connect to the Pipedrive CRM API with a personal API token",
+  "summary": "Work with deals, people and organizations in Pipedrive.",
   "category": "crm",
   "authType": "api_key",
   "fields": [

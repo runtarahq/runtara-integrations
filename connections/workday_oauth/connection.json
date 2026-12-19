@@ -2,6 +2,7 @@
   "integrationId": "workday_oauth",
   "displayName": "Workday",
   "description": "Connect to the Workday REST APIs via the Workday Cloud Platform API Gateway with OAuth 2.0",
+  "summary": "Read and update workers and other records in Workday.",
   "category": "erp",
   "authType": "oauth2_authorization_code",
   "fields": [

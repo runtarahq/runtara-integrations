@@ -2,6 +2,7 @@
   "integrationId": "shopify_access_token",
   "displayName": "Shopify",
   "description": "Connect to Shopify Admin API using an access token",
+  "summary": "Manage your Shopify store's products, orders and customers.",
   "category": "ecommerce",
   "fields": [
     {

@@ -2,6 +2,7 @@
   "integrationId": "erpnext_api_key",
   "displayName": "ERPNext",
   "description": "Connect to an ERPNext or Frappe site with a user's API key and secret",
+  "summary": "Read and update records on your ERPNext site.",
   "category": "erp",
   "authType": "api_key",
   "fields": [

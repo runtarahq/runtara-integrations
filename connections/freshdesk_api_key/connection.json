@@ -2,6 +2,7 @@
   "integrationId": "freshdesk_api_key",
   "displayName": "Freshdesk",
   "description": "Connect to the Freshdesk API v2 for tickets, conversations, contacts, companies, and groups",
+  "summary": "Handle tickets, contacts and companies in your Freshdesk help desk.",
   "category": "crm",
   "authType": "api_key",
   "fields": [

@@ -2,6 +2,7 @@
   "integrationId": "paypal_client_credentials",
   "displayName": "PayPal",
   "description": "Connect to the PayPal REST APIs with the Client ID and Secret of a REST app on developer.paypal.com",
+  "summary": "Take payments, send payouts and handle orders with PayPal.",
   "category": "payment",
   "authType": "oauth2_client_credentials",
   "fields": [

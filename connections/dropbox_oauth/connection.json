@@ -2,6 +2,7 @@
   "integrationId": "dropbox_oauth",
   "displayName": "Dropbox",
   "description": "Connect to the Dropbox API with OAuth 2.0 authorization",
+  "summary": "Store and read files in Dropbox after signing in to it.",
   "category": "file_storage",
   "authType": "oauth2_authorization_code",
   "fields": [

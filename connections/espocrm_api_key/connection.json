@@ -2,6 +2,7 @@
   "integrationId": "espocrm_api_key",
   "displayName": "EspoCRM",
   "description": "Connect to an EspoCRM instance with an API user's key",
+  "summary": "Read and update contacts, accounts and deals in your EspoCRM.",
   "category": "crm",
   "authType": "api_key",
   "fields": [

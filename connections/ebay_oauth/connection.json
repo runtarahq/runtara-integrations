@@ -2,6 +2,7 @@
   "integrationId": "ebay_oauth",
   "displayName": "eBay",
   "description": "Connect to eBay's Sell APIs as a seller, with OAuth 2.0 authorization",
+  "summary": "Manage your eBay listings, orders and payouts as a seller.",
   "category": "ecommerce",
   "authType": "oauth2_authorization_code",
   "fields": [

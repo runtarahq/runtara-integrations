@@ -2,6 +2,7 @@
   "integrationId": "freshbooks_oauth",
   "displayName": "FreshBooks",
   "description": "Connect to the FreshBooks accounting API with OAuth 2.0 authorization",
+  "summary": "Manage invoices, clients and expenses in FreshBooks.",
   "category": "erp",
   "authType": "oauth2_authorization_code",
   "fields": [

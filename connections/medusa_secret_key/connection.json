@@ -2,6 +2,7 @@
   "integrationId": "medusa_secret_key",
   "displayName": "Medusa",
   "description": "Connect to a Medusa store's Admin API with a secret API key",
+  "summary": "Manage your Medusa store's products, orders and customers.",
   "category": "ecommerce",
   "authType": "api_key",
   "fields": [

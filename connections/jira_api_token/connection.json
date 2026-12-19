@@ -2,6 +2,7 @@
   "integrationId": "jira_api_token",
   "displayName": "Jira (API Token)",
   "description": "Connect to Jira Cloud with an Atlassian account's email and API token",
+  "summary": "Create and update Jira issues with your Atlassian API token.",
   "category": "api",
   "authType": "api_key",
   "fields": [
