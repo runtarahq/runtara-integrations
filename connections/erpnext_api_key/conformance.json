@@ -280,7 +280,10 @@
       "trimmedFields": [
         "api_secret",
         "webhook_secret"
-      ]
+      ],
+      "summary": "Read and update records on your ERPNext site.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

@@ -915,7 +915,10 @@
       ],
       "trimmedFields": [
         "api_token"
-      ]
+      ],
+      "summary": "Create and update Jira issues with your Atlassian API token.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

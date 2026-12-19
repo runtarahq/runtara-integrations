@@ -7032,7 +7032,10 @@
       ],
       "trimmedFields": [
         "client_secret"
-      ]
+      ],
+      "summary": "Read and update workers and other records in Workday.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

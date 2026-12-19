@@ -823,7 +823,10 @@
       ],
       "trimmedFields": [
         "client_secret"
-      ]
+      ],
+      "summary": "Use Zapier Tables and stored actions from your workflows.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

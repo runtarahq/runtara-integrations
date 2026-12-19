@@ -469,7 +469,10 @@
       ],
       "trimmedFields": [
         "private_key"
-      ]
+      ],
+      "summary": "Take payments and manage customers in your Braintree account.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

@@ -319,7 +319,10 @@
       "trimmedFields": [
         "api_key",
         "webhook_secret"
-      ]
+      ],
+      "summary": "Work with people, companies and deals in your Twenty CRM.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

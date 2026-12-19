@@ -897,7 +897,10 @@
       ],
       "trimmedFields": [
         "api_key"
-      ]
+      ],
+      "summary": "Search the web and read pages, with cited answers, using Exa.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

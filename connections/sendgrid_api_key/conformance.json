@@ -1235,7 +1235,10 @@
       ],
       "trimmedFields": [
         "api_key"
-      ]
+      ],
+      "summary": "Send email and manage contacts with your SendGrid account.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

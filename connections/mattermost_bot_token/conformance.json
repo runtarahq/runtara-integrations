@@ -253,7 +253,10 @@
       ],
       "trimmedFields": [
         "bot_token"
-      ]
+      ],
+      "summary": "Post and read messages in Mattermost as your bot.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

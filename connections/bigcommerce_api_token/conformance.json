@@ -408,7 +408,10 @@
       ],
       "trimmedFields": [
         "access_token"
-      ]
+      ],
+      "summary": "Manage your BigCommerce store's products, orders and customers.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

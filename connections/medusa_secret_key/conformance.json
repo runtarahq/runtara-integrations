@@ -252,7 +252,10 @@
       ],
       "trimmedFields": [
         "secret_key"
-      ]
+      ],
+      "summary": "Manage your Medusa store's products, orders and customers.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

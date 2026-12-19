@@ -125,7 +125,10 @@
       ],
       "trimmedFields": [
         "access_token"
-      ]
+      ],
+      "summary": "Work with your HubSpot CRM using an app's access token.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

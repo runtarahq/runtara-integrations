@@ -344,7 +344,10 @@
       "trimmedFields": [
         "api_token",
         "webhook_token"
-      ]
+      ],
+      "summary": "Manage invoices, clients and payments in Invoice Ninja.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,
