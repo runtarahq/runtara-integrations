@@ -107,3 +107,33 @@ custom_capabilities:
   - function: bulk_update_variants
     input: BulkUpdateVariantsInput
     outputs: [BulkUpdateVariantsOutput, BulkUpdateVariantsResult, BulkError]
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  createDraftOrder: "Create a draft order to send to a customer or finish later."
+  createFulfillment: "Mark the items of an order as fulfilled, ready to ship."
+  deleteProduct: "Permanently remove a product and its variants from your store."
+  deleteVariants: "Remove several variants of a product at once."
+  getFulfillmentOrders: "Get an order with the fulfillment work still to be done for it."
+  getInventoryLevels: "Get how much stock of a product variant you have at each location."
+  getOrder: "Get an order from your store with its items, customer and payments."
+  getProduct: "Get a product from your store with its details."
+  getVariant: "Get one version of a product, such as a size or colour, with its price."
+  listCustomers: "List the customers in your Shopify store."
+  listLocations: "List the places where you keep stock and fulfill orders."
+  listOrders: "List the orders placed in your store."
+  setProduct: "Create or update a product with all its details in one go."
+  updateFiles: "Change the name, alt text or content of files in your store."
+  updateInventoryItem: "Change an item's stock tracking, cost, SKU or shipping need."
+  updateOrder: "Change an order's email, shipping address, tags or notes."
+  addProductsToCollection: "Add products to a collection in your store."
+  addTags: "Add tags to a product, order or customer."
+  createCollection: "Create a collection to group products in your store."
+  createProduct: "Add a new product to your store."
+  createVariants: "Add variants, such as sizes or colors, to a product."
+  removeProductsFromCollection: "Take products out of a collection."
+  removeTags: "Remove tags from a product, order or customer."
+  updateProduct: "Change the details of a product in your store."
+  updateProductOption: "Change a product option, such as size or color, and its values."
+  updateVariants: "Change the price, stock or other details of a product's variants."

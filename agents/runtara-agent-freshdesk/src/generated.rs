@@ -2114,6 +2114,7 @@ pub struct GetCurrentAgentInput {
     id = "get-current-agent",
     display_name = r##"Get Current Agent"##,
     description = r##"Returns the agent profile owning the API key configured on the Freshdesk connection."##,
+    summary = r##"Get the profile of the Freshdesk agent this connection uses."##,
     rate_limited = true
 )]
 pub async fn get_current_agent(input: GetCurrentAgentInput) -> Result<Agent, AgentError> {
@@ -2211,6 +2212,7 @@ pub struct CreateCompanyInput {
     id = "create-company",
     display_name = r##"Create Company"##,
     description = r##"Creates a new customer company in Freshdesk."##,
+    summary = r##"Add a customer company to Freshdesk."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2259,6 +2261,7 @@ pub struct DeleteCompanyInput {
     id = "delete-company",
     display_name = r##"Delete Company"##,
     description = r##"Deletes a Freshdesk company by ID."##,
+    summary = r##"Delete a company from your Freshdesk helpdesk."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2295,6 +2298,7 @@ pub struct GetCompanyInput {
     id = "get-company",
     display_name = r##"Get Company"##,
     description = r##"Fetches a single Freshdesk company by ID."##,
+    summary = r##"Get the details of a company in Freshdesk."##,
     rate_limited = true
 )]
 pub async fn get_company(input: GetCompanyInput) -> Result<Company, AgentError> {
@@ -2383,6 +2387,7 @@ pub struct SearchCompaniesInput {
     id = "search-companies",
     display_name = r##"Search Companies"##,
     description = r##"Searches companies using Freshdesk's filter syntax (e.g. `domain:'example.com'` or `name:'Acme'`). Returns up to 30 results per page and at most 10 pages (300 records)."##,
+    summary = r##"Find Freshdesk companies by name, domain or other details."##,
     rate_limited = true
 )]
 pub async fn search_companies(
@@ -2507,6 +2512,7 @@ pub struct UpdateCompanyInput {
     id = "update-company",
     display_name = r##"Update Company"##,
     description = r##"Updates fields of an existing Freshdesk company."##,
+    summary = r##"Change the details of a Freshdesk company."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2661,6 +2667,7 @@ pub struct CreateContactInput {
     id = "create-contact",
     display_name = r##"Create Contact"##,
     description = r##"Creates a Freshdesk contact. Supply `name` and at least one unique identifier (`email`, `phone`, `mobile`, `twitter_id`, or `unique_external_id`)."##,
+    summary = r##"Add a new contact to Freshdesk."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2752,6 +2759,7 @@ pub struct GetContactInput {
     id = "get-contact",
     display_name = r##"Get Contact"##,
     description = r##"Fetches a single Freshdesk contact by ID."##,
+    summary = r##"Get the details of a contact in Freshdesk."##,
     rate_limited = true
 )]
 pub async fn get_contact(input: GetContactInput) -> Result<Contact, AgentError> {
@@ -2891,6 +2899,7 @@ pub struct SearchContactsInput {
     id = "search-contacts",
     display_name = r##"Search Contacts"##,
     description = r##"Searches contacts using Freshdesk's filter syntax (e.g. `company_id:5001` or `name:'Alice'`). Returns up to 30 results per page and at most 10 pages (300 records)."##,
+    summary = r##"Find Freshdesk contacts by name, company or other details."##,
     rate_limited = true
 )]
 pub async fn search_contacts(
@@ -3075,6 +3084,7 @@ pub struct UpdateContactInput {
     id = "update-contact",
     display_name = r##"Update Contact"##,
     description = r##"Updates fields of an existing Freshdesk contact."##,
+    summary = r##"Change the details of a Freshdesk contact."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3165,6 +3175,7 @@ pub struct AddTicketNoteInput {
     id = "add-ticket-note",
     display_name = r##"Add Ticket Note"##,
     description = r##"Adds a note to a ticket. Notes are private (internal to agents) by default; set `private` to `false` to make a public note."##,
+    summary = r##"Adds a note to a ticket."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3306,6 +3317,7 @@ pub struct ReplyToTicketInput {
     id = "reply-to-ticket",
     display_name = r##"Reply to Ticket"##,
     description = r##"Sends a public reply on a ticket. Freshdesk emails the reply to the ticket requester (and any CC/BCC recipients)."##,
+    summary = r##"Sends a public reply on a ticket."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3402,6 +3414,7 @@ pub struct ListTicketFieldsInput {
     id = "list-ticket-fields",
     display_name = r##"List Ticket Fields"##,
     description = r##"Lists default and custom ticket fields configured on the helpdesk, including `cf_*` API names and choice mappings."##,
+    summary = r##"List the standard and custom fields used on your Freshdesk tickets."##,
     rate_limited = true
 )]
 pub async fn list_ticket_fields(
@@ -3591,6 +3604,7 @@ pub struct CreateTicketInput {
     id = "create-ticket",
     display_name = r##"Create Ticket"##,
     description = r##"Creates a new Freshdesk ticket. Supply `subject`, `description`, `status`, `priority`, and at least one requester identifier (`email`, `requester_id`, `phone`, or `unique_external_id`)."##,
+    summary = r##"Open a new Freshdesk ticket."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3694,6 +3708,7 @@ pub struct GetTicketInput {
     id = "get-ticket",
     display_name = r##"Get Ticket"##,
     description = r##"Fetches a single ticket by ID. Pass `include` to embed `conversations`, `requester`, `company`, or `stats`."##,
+    summary = r##"Get a Freshdesk ticket, optionally with its conversations."##,
     rate_limited = true
 )]
 pub async fn get_ticket(input: GetTicketInput) -> Result<Ticket, AgentError> {
@@ -3813,6 +3828,7 @@ pub struct ListTicketsInput {
     id = "list-tickets",
     display_name = r##"List Tickets"##,
     description = r##"Lists tickets on the helpdesk. By default Freshdesk returns tickets created or updated in the last 30 days; pass `updated_since` to fetch older tickets."##,
+    summary = r##"Lists tickets on the helpdesk."##,
     rate_limited = true
 )]
 pub async fn list_tickets(input: ListTicketsInput) -> Result<Vec<Ticket>, AgentError> {
@@ -3867,6 +3883,7 @@ pub struct SearchTicketsInput {
     id = "search-tickets",
     display_name = r##"Search Tickets"##,
     description = r##"Searches tickets using Freshdesk's filter syntax (e.g. `status:2 AND priority:3` or `tag:'billing'`). Returns up to 30 results per page and at most 10 pages (300 records)."##,
+    summary = r##"Find Freshdesk tickets by status, priority, tag and more."##,
     rate_limited = true
 )]
 pub async fn search_tickets(input: SearchTicketsInput) -> Result<TicketSearchResponse, AgentError> {
@@ -4043,6 +4060,7 @@ pub struct UpdateTicketInput {
     id = "update-ticket",
     display_name = r##"Update Ticket"##,
     description = r##"Updates fields of an existing Freshdesk ticket."##,
+    summary = r##"Change a ticket's status, priority or other details."##,
     side_effects = true,
     rate_limited = true
 )]

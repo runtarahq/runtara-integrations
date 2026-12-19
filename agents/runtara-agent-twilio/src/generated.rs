@@ -3836,6 +3836,7 @@ pub struct DeleteCallInput {
     id = "delete-call",
     display_name = r##"Delete Call"##,
     description = r##"Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and Account Portal logs."##,
+    summary = r##"Delete a Call record from your account."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3872,6 +3873,7 @@ pub struct GetCallInput {
     id = "get-call",
     display_name = r##"Get Call"##,
     description = r##"Fetch the call specified by the provided Call SID"##,
+    summary = r##"Get the details of a call."##,
     rate_limited = true
 )]
 pub async fn get_call(input: GetCallInput) -> Result<ApiV2010AccountCall, AgentError> {
@@ -4157,6 +4159,7 @@ pub struct GetIncomingPhoneNumberInput {
     id = "get-incoming-phone-number",
     display_name = r##"Get Incoming Phone Number"##,
     description = r##"Fetch an incoming-phone-number belonging to the account used to make the request."##,
+    summary = r##"Get the details of one of your Twilio phone numbers."##,
     rate_limited = true
 )]
 pub async fn get_incoming_phone_number(
@@ -4241,6 +4244,7 @@ pub struct ListIncomingPhoneNumbersInput {
     id = "list-incoming-phone-numbers",
     display_name = r##"List Incoming Phone Numbers"##,
     description = r##"Retrieve a list of incoming-phone-numbers belonging to the account used to make the request."##,
+    summary = r##"List the phone numbers in your Twilio account."##,
     rate_limited = true
 )]
 pub async fn list_incoming_phone_numbers(
@@ -4285,6 +4289,7 @@ pub struct DeleteMessageInput {
     id = "delete-message",
     display_name = r##"Delete Message"##,
     description = r##"Deletes a Message resource from your account"##,
+    summary = r##"Delete a text message from your Twilio account."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4398,6 +4403,7 @@ pub struct ListMessagesInput {
     id = "list-messages",
     display_name = r##"List Messages"##,
     description = r##"Retrieve a list of Message resources associated with a Twilio Account"##,
+    summary = r##"List the text messages your Twilio account sent and received."##,
     rate_limited = true
 )]
 pub async fn list_messages(input: ListMessagesInput) -> Result<ListMessageResponse, AgentError> {
@@ -4727,6 +4733,7 @@ pub struct UpdateMessageInput {
     id = "update-message",
     display_name = r##"Update Message"##,
     description = r##"Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages)"##,
+    summary = r##"Remove the text of a message or cancel one not yet sent."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4900,6 +4907,7 @@ pub struct LookupPhoneNumberInput {
     id = "lookup-phone-number",
     display_name = r##"Lookup Phone Number"##,
     description = r##"The Lookup API allows you to query information on a phone number so that you can make a trusted interaction with your user"##,
+    summary = r##"Look up details about a phone number before you trust it."##,
     rate_limited = true
 )]
 pub async fn lookup_phone_number(
@@ -5371,6 +5379,7 @@ pub struct ListVerifyServicesInput {
     id = "list-verify-services",
     display_name = r##"List Verify Services"##,
     description = r##"Retrieve a list of all Verification Services for an account."##,
+    summary = r##"List your Twilio Verify services."##,
     rate_limited = true
 )]
 pub async fn list_verify_services(
@@ -5775,6 +5784,7 @@ pub struct CheckVerificationInput {
     id = "check-verification",
     display_name = r##"Check Verification"##,
     description = r##"challenge a specific Verification Check."##,
+    summary = r##"Check the code someone entered to confirm they are who they say."##,
     side_effects = true,
     rate_limited = true
 )]

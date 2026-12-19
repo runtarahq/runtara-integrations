@@ -8948,6 +8948,7 @@ Allows updating certain columns on the client model in bulk. the current list of
 - custom_value3
 - custom_value4
 "##,
+    summary = r##"Archive, restore, delete or update many clients at once."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -9282,6 +9283,7 @@ The per_page and page variables allow pagination of the list of clients. The fol
 
 The default per_page value is 20.
 "##,
+    summary = r##"List the clients in your Invoice Ninja account, with filters."##,
     rate_limited = true
 )]
 pub async fn get_clients(input: GetClientsInput) -> Result<GetClients200Response, AgentError> {
@@ -9365,6 +9367,7 @@ Usage:
 
 Displays a client by id
 "##,
+    summary = r##"Get a client's details from Invoice Ninja."##,
     rate_limited = true
 )]
 pub async fn show_client(input: ShowClientInput) -> Result<StoreClient200Response, AgentError> {
@@ -9736,6 +9739,7 @@ Adds a client to a company
 > 🚨 Important    
 When creating (or updating) a client you must include the child contacts with all mutating requests. Client contacts cannot be modified in isolation.
 "##,
+    summary = r##"Add a new client, with their contacts, to Invoice Ninja."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -10151,6 +10155,7 @@ Handles the updating of a client by id
 > 🚨 Important    
 When creating (or updating) a client you must include the child contacts with all mutating requests. Client contacts cannot be modified in isolation.
 "##,
+    summary = r##"Change a client's details and contacts."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -10254,6 +10259,7 @@ Credits accept credit table columns plus `client.name`, `client_id`, `documents`
     description = r##"Lists credits, search and filters allow fine grained lists to be generated.
      *
      *      Query parameters can be added to performed more fine grained filtering of the credits, these are handled by the CreditFilters class which defines the methods available"##,
+    summary = r##"Lists credits, search and filters allow fine grained lists to be generated."##,
     rate_limited = true
 )]
 pub async fn get_credits(input: GetCreditsInput) -> Result<GetCredits200Response, AgentError> {
@@ -10301,6 +10307,7 @@ pub struct ShowCreditInput {
     id = "show-credit",
     display_name = r##"Show credit"##,
     description = r##"Displays an credit by id"##,
+    summary = r##"Get the details of a credit note."##,
     rate_limited = true
 )]
 pub async fn show_credit(input: ShowCreditInput) -> Result<StoreCredit200Response, AgentError> {
@@ -10822,6 +10829,7 @@ pub struct BulkInvoicesInput {
 
 There are multiple actions that are available including:  
 "##,
+    summary = r##"Apply one action to several invoices at once."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -11129,6 +11137,7 @@ Returns only purchases for the specified vendor
 
 Lists invoices with the option to chain multiple query parameters allowing fine grained filtering of the list.  
 "##,
+    summary = r##"List your invoices, with filters to narrow them down."##,
     rate_limited = true
 )]
 pub async fn get_invoices(input: GetInvoicesInput) -> Result<GetInvoices200Response, AgentError> {
@@ -11196,6 +11205,7 @@ pub struct ShowInvoiceInput {
 
 Displays an invoice by id
 "##,
+    summary = r##"Get the details of an invoice."##,
     rate_limited = true
 )]
 pub async fn show_invoice(input: ShowInvoiceInput) -> Result<StoreInvoice200Response, AgentError> {
@@ -11608,6 +11618,7 @@ These are query parameters that can be chained in order to perform additional ac
   ?redirect=https://example.com [Saves and redirects to the given url]
   ```
 "##,
+    summary = r##"Create a new invoice for a client."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -12071,6 +12082,7 @@ These are query parameters that can be chained in order to perform additional ac
   ?redirect=https://example.com [Saves and redirects to the given url]
   ```
 "##,
+    summary = r##"Change the details of an existing invoice."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -12314,6 +12326,7 @@ Returns only purchases for the specified vendor
     description = r##"Lists payments, search and filters allow fine grained lists to be generated.
 
         Query parameters can be added to performed more fine grained filtering of the payments, these are handled by the PaymentFilters class which defines the methods available"##,
+    summary = r##"Lists payments, search and filters allow fine grained lists to be generated."##,
     rate_limited = true
 )]
 pub async fn get_payments(input: GetPaymentsInput) -> Result<GetPayments200Response, AgentError> {
@@ -12370,6 +12383,7 @@ pub struct ShowPaymentInput {
     id = "show-payment",
     display_name = r##"Show payment"##,
     description = r##"Displays an Payment by id"##,
+    summary = r##"Get the details of a payment."##,
     rate_limited = true
 )]
 pub async fn show_payment(input: ShowPaymentInput) -> Result<StorePayment200Response, AgentError> {
@@ -13137,6 +13151,7 @@ Lists products within your company.
 
 You can search and filter the result set using query parameters. These can be chained together allowing fine grained lists to be generated.    
 "##,
+    summary = r##"List the products in your company, with optional filters."##,
     rate_limited = true
 )]
 pub async fn get_products(input: GetProductsInput) -> Result<GetProducts200Response, AgentError> {
@@ -13195,6 +13210,7 @@ pub struct ShowProductInput {
     description = r##"##  GET /api/v1/products/{id}
 Displays a product by id
 "##,
+    summary = r##"Get the details of a product."##,
     rate_limited = true
 )]
 pub async fn show_product(input: ShowProductInput) -> Result<StoreProduct200Response, AgentError> {
@@ -13486,6 +13502,7 @@ PRODUCT_TYPE_REVERSE_TAX = '9'
     description = r##"##  POST /api/v1/products
 Adds a product to a company
 "##,
+    summary = r##"Add a new product to your company."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -13819,6 +13836,7 @@ PRODUCT_TYPE_REVERSE_TAX = '9'
     description = r##"##  PUT /api/v1/products/{id}
 Handles the updating of a product by id
 "##,
+    summary = r##"Change the details of a product."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -13910,6 +13928,7 @@ pub struct BulkQuotesInput {
 
 Performs bulk actions on an array of quotes
 "##,
+    summary = r##"Apply one action to several quotes at once."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -14134,6 +14153,7 @@ Lists quotes, search and filters allow fine grained lists to be generated.
 
 Query parameters can be added to performed more fine grained filtering of the quotes, these are handled by the QuoteFilters class which defines the methods available
 "##,
+    summary = r##"List your quotes, with filters to narrow them down."##,
     rate_limited = true
 )]
 pub async fn get_quotes(input: GetQuotesInput) -> Result<GetQuotes200Response, AgentError> {
@@ -14194,6 +14214,7 @@ pub struct ShowQuoteInput {
 
 Displays an Quote by id
 "##,
+    summary = r##"Get the details of a quote."##,
     rate_limited = true
 )]
 pub async fn show_quote(input: ShowQuoteInput) -> Result<StoreQuote200Response, AgentError> {
@@ -14349,6 +14370,7 @@ These are query parameters that can be chained in order to perform additional ac
 
 ```
 "##,
+    summary = r##"Create a new quote for a client."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -14527,6 +14549,7 @@ These are query parameters that can be chained in order to perform additional ac
 
 ```
 "##,
+    summary = r##"Change the details of an existing quote."##,
     side_effects = true,
     rate_limited = true
 )]

@@ -935,6 +935,7 @@ pub struct DeleteDraftInput {
     id = "delete-draft",
     display_name = r##"Delete Draft"##,
     description = r##"Immediately and permanently deletes the specified draft. Does not simply trash it. For more information, see [Create and send draft emails](https://developers.google.com/workspace/gmail/api/guides/drafts)."##,
+    summary = r##"Permanently delete a Gmail draft."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -981,6 +982,7 @@ pub struct GetDraftInput {
     id = "get-draft",
     display_name = r##"Get Draft"##,
     description = r##"Gets the specified draft. For more information, see [Create and send draft emails](https://developers.google.com/workspace/gmail/api/guides/drafts)."##,
+    summary = r##"Get a Gmail draft with its contents."##,
     rate_limited = true
 )]
 pub async fn get_draft(input: GetDraftInput) -> Result<Draft, AgentError> {
@@ -1049,6 +1051,7 @@ pub struct ListDraftsInput {
     id = "list-drafts",
     display_name = r##"List Drafts"##,
     description = r##"Lists the drafts in the user's mailbox. For more information, see [Create and send draft emails](https://developers.google.com/workspace/gmail/api/guides/drafts)."##,
+    summary = r##"Lists the drafts in the user's mailbox."##,
     rate_limited = true
 )]
 pub async fn list_drafts(input: ListDraftsInput) -> Result<ListDraftsResponse, AgentError> {
@@ -1089,6 +1092,7 @@ pub struct SendDraftInput {
     id = "send-draft",
     display_name = r##"Send Draft"##,
     description = r##"Sends the specified, existing draft to the recipients in the `To`, `Cc`, and `Bcc` headers. For more information, see [Create and send draft emails](https://developers.google.com/workspace/gmail/api/guides/drafts)."##,
+    summary = r##"Send a saved Gmail draft to its recipients."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1162,6 +1166,7 @@ pub struct ListHistoryInput {
     id = "list-history",
     display_name = r##"List History"##,
     description = r##"Lists the history of all changes to the given mailbox. History results are returned in chronological order (increasing `historyId`). For more information, see [Synchronize clients with Gmail](https://developers.google.com/workspace/gmail/api/guides/sync)."##,
+    summary = r##"Lists the history of all changes to the given mailbox."##,
     rate_limited = true
 )]
 pub async fn list_history(input: ListHistoryInput) -> Result<ListHistoryResponse, AgentError> {
@@ -1226,6 +1231,7 @@ pub struct CreateLabelInput {
     id = "create-label",
     display_name = r##"Create Label"##,
     description = r##"Creates a label. For more information, see [Manage labels](https://developers.google.com/workspace/gmail/api/guides/labels)."##,
+    summary = r##"Create a new Gmail label."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1269,6 +1275,7 @@ pub struct DeleteLabelInput {
     id = "delete-label",
     display_name = r##"Delete Label"##,
     description = r##"Immediately and permanently deletes the specified label and removes it from any messages and threads that it's applied to. For more information, see [Manage labels](https://developers.google.com/workspace/gmail/api/guides/labels)."##,
+    summary = r##"Permanently delete a Gmail label and remove it from all emails."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1308,6 +1315,7 @@ pub struct GetLabelInput {
     id = "get-label",
     display_name = r##"Get Label"##,
     description = r##"Gets the specified label. For more information, see [Manage labels](https://developers.google.com/workspace/gmail/api/guides/labels)."##,
+    summary = r##"Get a Gmail label with its message counts."##,
     rate_limited = true
 )]
 pub async fn get_label(input: GetLabelInput) -> Result<Label, AgentError> {
@@ -1340,6 +1348,7 @@ pub struct ListLabelsInput {
     id = "list-labels",
     display_name = r##"List Labels"##,
     description = r##"Lists all labels in the user's mailbox. For more information, see [Manage labels](https://developers.google.com/workspace/gmail/api/guides/labels)."##,
+    summary = r##"Lists all labels in the user's mailbox."##,
     rate_limited = true
 )]
 pub async fn list_labels(input: ListLabelsInput) -> Result<ListLabelsResponse, AgentError> {
@@ -1404,6 +1413,7 @@ pub struct UpdateLabelInput {
     id = "update-label",
     display_name = r##"Update Label"##,
     description = r##"Patch the specified label. For more information, see [Manage labels](https://developers.google.com/workspace/gmail/api/guides/labels)."##,
+    summary = r##"Rename a Gmail label or change how it shows."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1490,6 +1500,7 @@ pub struct BatchModifyMessagesInput {
     id = "batch-modify-messages",
     display_name = r##"Modify Labels of Messages"##,
     description = r##"Modifies the labels and the Classification Label values on the specified messages. For administrators modifying messages for users in their organization, requests require authorization with a [service account](https://developers.google.com/identity/protocols/OAuth2ServiceAccount) that has [domain-wide delegation authority](https://developers.google.com/identity/protocols/OAuth2ServiceAccount#delegatingauthority) to impersonate users with the `https://www.googleapis.com/auth/gmail.modify.restricted` scope."##,
+    summary = r##"Add or remove labels on several emails at once."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1543,6 +1554,7 @@ pub struct GetAttachmentInput {
     id = "get-attachment",
     display_name = r##"Get Attachment"##,
     description = r##"Gets the specified message attachment."##,
+    summary = r##"Get an attachment from an email."##,
     rate_limited = true
 )]
 pub async fn get_attachment(input: GetAttachmentInput) -> Result<MessagePartBody, AgentError> {
@@ -1599,6 +1611,7 @@ pub struct GetMessageInput {
     id = "get-message",
     display_name = r##"Get Message"##,
     description = r##"Gets the specified message."##,
+    summary = r##"Get an email from your Gmail account."##,
     rate_limited = true
 )]
 pub async fn get_message(input: GetMessageInput) -> Result<Message, AgentError> {
@@ -1674,6 +1687,7 @@ pub struct ListMessagesInput {
     id = "list-messages",
     display_name = r##"List Messages"##,
     description = r##"Lists the messages in the user's mailbox. For more information, see [List Gmail messages](https://developers.google.com/workspace/gmail/api/guides/list-messages)."##,
+    summary = r##"Lists the messages in the user's mailbox."##,
     rate_limited = true
 )]
 pub async fn list_messages(input: ListMessagesInput) -> Result<ListMessagesResponse, AgentError> {
@@ -1755,6 +1769,7 @@ pub struct ModifyMessageInput {
     id = "modify-message",
     display_name = r##"Modify Message Labels"##,
     description = r##"Modifies the labels and the Classification Label values on the specified message. For administrators modifying message for users in their organization, requests require authorization with a [service account](https://developers.google.com/identity/protocols/OAuth2ServiceAccount) that has [domain-wide delegation authority](https://developers.google.com/identity/protocols/OAuth2ServiceAccount#delegatingauthority) to impersonate users with the `https://www.googleapis.com/auth/gmail.modify.restricted` scope."##,
+    summary = r##"Add or remove labels on an email."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1804,6 +1819,7 @@ pub struct TrashMessageInput {
     id = "trash-message",
     display_name = r##"Trash Message"##,
     description = r##"Moves the specified message to the trash."##,
+    summary = r##"Move an email to the trash."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1843,6 +1859,7 @@ pub struct UntrashMessageInput {
     id = "untrash-message",
     display_name = r##"Untrash Message"##,
     description = r##"Removes the specified message from the trash."##,
+    summary = r##"Take an email back out of the trash."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1899,6 +1916,7 @@ pub struct GetThreadInput {
     id = "get-thread",
     display_name = r##"Get Thread"##,
     description = r##"Gets the specified thread. For more information, see [Manage threads](https://developers.google.com/workspace/gmail/api/guides/threads)."##,
+    summary = r##"Get a Gmail conversation with all its emails."##,
     rate_limited = true
 )]
 pub async fn get_thread(input: GetThreadInput) -> Result<Thread, AgentError> {
@@ -1974,6 +1992,7 @@ pub struct ListThreadsInput {
     id = "list-threads",
     display_name = r##"List Threads"##,
     description = r##"Lists the threads in the user's mailbox. For more information, see [Manage threads](https://developers.google.com/workspace/gmail/api/guides/threads)."##,
+    summary = r##"Lists the threads in the user's mailbox."##,
     rate_limited = true
 )]
 pub async fn list_threads(input: ListThreadsInput) -> Result<ListThreadsResponse, AgentError> {
@@ -2035,6 +2054,7 @@ pub struct ModifyThreadInput {
     id = "modify-thread",
     display_name = r##"Modify Thread Labels"##,
     description = r##"Modifies the labels applied to the thread. This applies to all messages in the thread. For more information, see [Manage threads](https://developers.google.com/workspace/gmail/api/guides/threads)."##,
+    summary = r##"Modifies the labels applied to the thread."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2079,6 +2099,7 @@ pub struct TrashThreadInput {
     id = "trash-thread",
     display_name = r##"Trash Thread"##,
     description = r##"Moves the specified thread to the trash. Any messages that belong to the thread are also moved to the trash. For more information, see [Manage threads](https://developers.google.com/workspace/gmail/api/guides/threads)."##,
+    summary = r##"Move a whole conversation to the trash."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2118,6 +2139,7 @@ pub struct UntrashThreadInput {
     id = "untrash-thread",
     display_name = r##"Untrash Thread"##,
     description = r##"Removes the specified thread from the trash. Any messages that belong to the thread are also removed from the trash. For more information, see [Manage threads](https://developers.google.com/workspace/gmail/api/guides/threads)."##,
+    summary = r##"Take a whole conversation back out of the trash."##,
     side_effects = true,
     rate_limited = true
 )]

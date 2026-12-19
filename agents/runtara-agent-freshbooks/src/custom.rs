@@ -58,6 +58,7 @@ impl DeleteClientInput {
 #[capability(
     module = "freshbooks",
     display_name = "Delete Client",
+    summary = "Deletes a client.",
     description = "Deletes a client. FreshBooks keeps it as deleted (`vis_state` 1): lists leave it out, and it can be restored in FreshBooks. Answers the client.",
     side_effects = true,
     rate_limited = true
@@ -91,6 +92,7 @@ impl DeleteInvoiceInput {
 #[capability(
     module = "freshbooks",
     display_name = "Delete Invoice",
+    summary = "Deletes an invoice.",
     description = "Deletes an invoice. FreshBooks keeps it as deleted (`vis_state` 1): lists leave it out, and it can be restored in FreshBooks. Answers the invoice.",
     side_effects = true,
     rate_limited = true
@@ -124,6 +126,7 @@ impl DeletePaymentInput {
 #[capability(
     module = "freshbooks",
     display_name = "Delete Payment",
+    summary = "Deletes a payment, which raises what is outstanding on its invoice again.",
     description = "Deletes a payment, which raises what is outstanding on its invoice again. FreshBooks keeps it as deleted (`vis_state` 1): lists leave it out. Answers the payment.",
     side_effects = true,
     rate_limited = true
@@ -157,6 +160,7 @@ impl DeleteItemInput {
 #[capability(
     module = "freshbooks",
     display_name = "Delete Item",
+    summary = "Deletes an item.",
     description = "Deletes an item. FreshBooks keeps it as deleted (`vis_state` 1): lists leave it out, and it can be restored in FreshBooks. Answers the item.",
     side_effects = true,
     rate_limited = true
@@ -190,6 +194,7 @@ impl DeleteExpenseInput {
 #[capability(
     module = "freshbooks",
     display_name = "Delete Expense",
+    summary = "Deletes an expense.",
     description = "Deletes an expense. FreshBooks keeps it as deleted (`vis_state` 1): lists leave it out, and it can be restored in FreshBooks. Answers the expense.",
     side_effects = true,
     rate_limited = true
@@ -226,6 +231,7 @@ impl DeleteEstimateInput {
 #[capability(
     module = "freshbooks",
     display_name = "Delete Estimate",
+    summary = "Deletes an estimate.",
     description = "Deletes an estimate. FreshBooks keeps it as deleted (`vis_state` 1): lists leave it out, and it can be restored in FreshBooks. Answers the estimate.",
     side_effects = true,
     rate_limited = true
@@ -262,6 +268,7 @@ impl DeleteCreditNoteInput {
 #[capability(
     module = "freshbooks",
     display_name = "Delete Credit Note",
+    summary = "Deletes a credit note.",
     description = "Deletes a credit note. FreshBooks keeps it as deleted (`vis_state` 1): lists leave it out. Answers the credit note.",
     side_effects = true,
     rate_limited = true

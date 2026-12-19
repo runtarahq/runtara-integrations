@@ -38,3 +38,32 @@ specs:
     url: https://developer.ebay.com/api-docs/master/sell/account/openapi/3/sell_account_v1_oas3.json
     sha256: 3f04cf1fd7c80160312d68be5afd7d0de00eb57fd32d508cbb5eeec526b8bfbb
     operations: [getFulfillmentPolicies, getPaymentPolicies, getReturnPolicies, getPrivileges]
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  bulkUpdatePriceQuantity: "Change the price or stock of several eBay listings at once."
+  createInventoryLocation: "Add a new inventory location to your eBay account."
+  createOffer: "Create an eBay offer to sell an inventory item on a marketplace."
+  createOrReplaceInventoryItem: "Add an eBay inventory item, or replace one with the same SKU."
+  createShippingFulfillment: "Record a shipment for items in an eBay order, with tracking."
+  deleteInventoryItem: "Delete an eBay inventory item and the listings that sell it."
+  deleteOffer: "Delete an eBay offer, ending its listing if it is live."
+  getFulfillmentPolicies: "List your shipping policies for an eBay marketplace."
+  getInventoryItem: "Get the details of an eBay inventory item by its SKU."
+  getInventoryItems: "List all the inventory items in your eBay account."
+  getInventoryLocation: "Get the details of one of your eBay inventory locations."
+  getInventoryLocations: "List all the inventory locations in your eBay account."
+  getOffer: "Get the details of an eBay offer."
+  getOffers: "List the eBay offers for an inventory item."
+  getOrder: "Get the contents of an eBay order."
+  getOrders: "Find eBay orders by date created, last change or shipping status."
+  getPaymentPolicies: "List your payment policies for an eBay marketplace."
+  getPrivileges: "Check what your eBay seller account is allowed to do and its limits."
+  getReturnPolicies: "List your return policies for an eBay marketplace."
+  getShippingFulfillment: "Get the details of one shipment for an eBay order."
+  getShippingFulfillments: "List the shipments recorded for an eBay order."
+  issueRefund: "Refund all or part of an eBay order to the buyer."
+  publishOffer: "Publish an offer so it becomes a live eBay listing."
+  updateOffer: "Change the details of an eBay offer or its live listing."
+  withdrawOffer: "End the eBay listing for an offer, keeping the offer."

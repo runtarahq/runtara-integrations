@@ -4116,6 +4116,7 @@ pub struct ContactAddLabelsInput {
     id = "contact-add-labels",
     display_name = r##"Add Labels"##,
     description = r##"Add labels to a contact. Note that this API would overwrite the existing list of labels associated to the conversation."##,
+    summary = r##"Add labels to a contact."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4279,6 +4280,7 @@ pub struct ContactDetailsInput {
     id = "contact-details",
     display_name = r##"Show Contact"##,
     description = r##"Get a contact belonging to the account using ID"##,
+    summary = r##"Get the details of a contact in your Chatwoot account."##,
     rate_limited = true
 )]
 pub async fn contact_details(
@@ -4316,6 +4318,7 @@ pub struct ContactFilterInput {
     id = "contact-filter",
     display_name = r##"Contact Filter"##,
     description = r##"Filter contacts with custom filter options and pagination"##,
+    summary = r##"Find contacts that match the conditions you choose."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4418,6 +4421,7 @@ pub struct ContactListInput {
     id = "contact-list",
     display_name = r##"List Contacts"##,
     description = r##"Listing all the resolved contacts with pagination (Page size = 15). Resolved contacts are the ones with a value for identifier, email or phone number"##,
+    summary = r##"List the contacts in your Chatwoot account."##,
     rate_limited = true
 )]
 pub async fn contact_list(input: ContactListInput) -> Result<ContactsListResponse, AgentError> {
@@ -4468,6 +4472,7 @@ pub struct ContactSearchInput {
     id = "contact-search",
     display_name = r##"Search Contacts"##,
     description = r##"Search the resolved contacts using a search key, currently supports email search (Page size = 15). Resolved contacts are the ones with a value for identifier, email or phone number"##,
+    summary = r##"Find contacts by name, email or phone number."##,
     rate_limited = true
 )]
 pub async fn contact_search(input: ContactSearchInput) -> Result<ContactsListResponse, AgentError> {
@@ -4583,6 +4588,7 @@ pub struct ContactUpdateInput {
     id = "contact-update",
     display_name = r##"Update Contact"##,
     description = r##"Update a contact belonging to the account using ID"##,
+    summary = r##"Change the details of a contact in your Chatwoot account."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4736,6 +4742,7 @@ pub struct ConversationAddLabelsInput {
     id = "conversation-add-labels",
     display_name = r##"Add Labels"##,
     description = r##"Add labels to a conversation. Note that this API would overwrite the existing list of labels associated to the conversation."##,
+    summary = r##"Add labels to a conversation."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4784,6 +4791,7 @@ pub struct ConversationFilterInput {
     id = "conversation-filter",
     display_name = r##"Conversations Filter"##,
     description = r##"Filter conversations with custom filter options and pagination"##,
+    summary = r##"Find conversations that match the conditions you choose."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4868,6 +4876,7 @@ pub struct ConversationListInput {
     id = "conversation-list",
     display_name = r##"Conversations List"##,
     description = r##"List all the conversations with pagination"##,
+    summary = r##"List the conversations in your Chatwoot account."##,
     rate_limited = true
 )]
 pub async fn conversation_list(
@@ -5073,6 +5082,7 @@ pub struct NewConversationInput {
     description = r##"Creating a conversation in chatwoot requires a source id. 
 
  Learn more about source_id: https://www.chatwoot.com/hc/user-guide/articles/1677839703-how-to-create-an-api-channel-inbox#send-messages-to-the-api-channel"##,
+    summary = r##"Start a new conversation with a contact in Chatwoot."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5203,6 +5213,7 @@ conversation until a specific time. If `snoozed_until` is omitted, the
 conversation is snoozed until the next reply from the contact. Regardless
 of the value provided, snoozed conversations always reopen on the next
 reply from the contact."##,
+    summary = r##"Open, resolve or snooze a conversation."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5331,6 +5342,7 @@ pub struct UpdateCustomAttributesOfAConversationInput {
     id = "update-custom-attributes-of-a-conversation",
     display_name = r##"Update Custom Attributes"##,
     description = r##"Updates the custom attributes of a conversation"##,
+    summary = r##"Set your own extra details on a conversation."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5632,6 +5644,7 @@ Chatwoot will substitute `processed_params.body` before saving the transcript.
 }
 ```
 "##,
+    summary = r##"Create a new message in the conversation."##,
     side_effects = true,
     rate_limited = true
 )]

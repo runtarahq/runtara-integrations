@@ -742,6 +742,7 @@ pub struct CopySheetToInput {
     id = "copy-sheet-to",
     display_name = r##"Copy Sheet to Spreadsheet"##,
     description = r##"Copies a single sheet from a spreadsheet to another spreadsheet. Returns the properties of the newly created sheet."##,
+    summary = r##"Copies a single sheet from a spreadsheet to another spreadsheet."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -832,6 +833,7 @@ pub struct BatchUpdateSpreadsheetInput {
     id = "batch-update-spreadsheet",
     display_name = r##"Batch Update Spreadsheet"##,
     description = r##"Applies one or more updates to the spreadsheet. Each request is validated before being applied. If any request is not valid then the entire request will fail and nothing will be applied. Some requests have replies to give you some information about how they are applied. The replies will mirror the requests. For example, if you applied 4 updates and the 3rd one had a reply, then the response will have 2 empty replies, the actual reply, and another empty reply, in that order. Due to the collaborative nature of spreadsheets, it is not guaranteed that the spreadsheet will reflect exactly your changes after this completes, however it is guaranteed that the updates in the request will be applied together atomically. Your changes may be altered with respect to collaborator changes. If there are no collaborators, the spreadsheet should reflect your changes."##,
+    summary = r##"Applies one or more updates to the spreadsheet."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -956,6 +958,7 @@ pub struct AppendValuesInput {
     id = "append-values",
     display_name = r##"Append Values"##,
     description = r##"Appends values to a spreadsheet. The input range is used to search for existing data and find a "table" within that range. Values will be appended to the next row of the table, starting with the first column of the table. See the [guide](https://developers.google.com/workspace/sheets/api/guides/values#appending_values) and [sample code](https://developers.google.com/workspace/sheets/api/samples/writing#append_values) for specific details of how tables are detected and data is appended. The caller must specify the spreadsheet ID, range, and a valueInputOption. The `valueInputOption` only controls how the input data will be added to the sheet (column-wise or row-wise), it does not influence what cell the data starts being written to."##,
+    summary = r##"Appends values to a spreadsheet."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1019,6 +1022,7 @@ pub struct BatchClearValuesInput {
     id = "batch-clear-values",
     display_name = r##"Clear Values of Ranges"##,
     description = r##"Clears one or more ranges of values from a spreadsheet. The caller must specify the spreadsheet ID and one or more ranges. Only values are cleared -- all other properties of the cell (such as formatting and data validation) are kept."##,
+    summary = r##"Clears one or more ranges of values from a spreadsheet."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1099,6 +1103,7 @@ pub struct BatchGetValuesInput {
     id = "batch-get-values",
     display_name = r##"Get Values of Ranges"##,
     description = r##"Returns one or more ranges of values from a spreadsheet. The caller must specify the spreadsheet ID and one or more ranges."##,
+    summary = r##"Returns one or more ranges of values from a spreadsheet."##,
     rate_limited = true
 )]
 pub async fn batch_get_values(
@@ -1190,6 +1195,7 @@ pub struct BatchUpdateValuesInput {
     id = "batch-update-values",
     display_name = r##"Update Values of Ranges"##,
     description = r##"Sets values in one or more ranges of a spreadsheet. The caller must specify the spreadsheet ID, a valueInputOption, and one or more ValueRanges."##,
+    summary = r##"Sets values in one or more ranges of a spreadsheet."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1254,6 +1260,7 @@ pub struct ClearValuesInput {
     id = "clear-values",
     display_name = r##"Clear Values"##,
     description = r##"Clears values from a spreadsheet. The caller must specify the spreadsheet ID and range. Only values are cleared -- all other properties of the cell (such as formatting, data validation, etc..) are kept."##,
+    summary = r##"Clears values from a spreadsheet."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1330,6 +1337,7 @@ pub struct GetValuesInput {
     id = "get-values",
     display_name = r##"Get Values"##,
     description = r##"Returns a range of values from a spreadsheet. The caller must specify the spreadsheet ID and a range."##,
+    summary = r##"Returns a range of values from a spreadsheet."##,
     rate_limited = true
 )]
 pub async fn get_values(input: GetValuesInput) -> Result<ValueRange, AgentError> {
@@ -1435,6 +1443,7 @@ pub struct UpdateValuesInput {
     id = "update-values",
     display_name = r##"Update Values"##,
     description = r##"Sets values in a range of a spreadsheet. The caller must specify the spreadsheet ID, range, and a valueInputOption."##,
+    summary = r##"Sets values in a range of a spreadsheet."##,
     side_effects = true,
     rate_limited = true
 )]

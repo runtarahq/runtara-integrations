@@ -3464,6 +3464,7 @@ pub struct CreateCustomerAddressInput {
     id = "create-customer-address",
     display_name = r##"Create Customer Address"##,
     description = r##"Creates an address for `customerId` with `addressAlias`, recipient name, street `address`, `city`, `postCode` and `countryId`. Answers the created address."##,
+    summary = r##"Add a new address for a customer."##,
     side_effects = true
 )]
 pub async fn create_customer_address(
@@ -3520,6 +3521,7 @@ pub struct DeleteAddressInput {
     id = "delete-address",
     display_name = r##"Delete Address"##,
     description = r##"Deletes an address by its ID."##,
+    summary = r##"Delete an address from your store."##,
     side_effects = true
 )]
 pub async fn delete_address(input: DeleteAddressInput) -> Result<Value, AgentError> {
@@ -3557,7 +3559,8 @@ pub struct GetCustomerAddressInput {
     module = "prestashop",
     id = "get-customer-address",
     display_name = r##"Get Customer Address"##,
-    description = r##"Reads a customer address by its address ID."##
+    description = r##"Reads a customer address by its address ID."##,
+    summary = r##"Get the details of a customer address."##
 )]
 pub async fn get_customer_address(
     input: GetCustomerAddressInput,
@@ -3623,7 +3626,8 @@ pub struct ListAddressesInput {
     module = "prestashop",
     id = "list-addresses",
     display_name = r##"List Addresses"##,
-    description = r##"Lists addresses with pagination, sorting and optional `filters`."##
+    description = r##"Lists addresses with pagination, sorting and optional `filters`."##,
+    summary = r##"List the addresses in your store, with optional filters."##
 )]
 pub async fn list_addresses(input: ListAddressesInput) -> Result<PaginatedAddressList, AgentError> {
     let connection = kit::require_connection(&input._connection, "PRESTASHOP")?;
@@ -3716,6 +3720,7 @@ pub struct UpdateCustomerAddressInput {
     id = "update-customer-address",
     display_name = r##"Update Customer Address"##,
     description = r##"Partially updates a customer address by its ID with the fields given. Answers the updated address."##,
+    summary = r##"Change some details of a customer address."##,
     side_effects = true
 )]
 pub async fn update_customer_address(
@@ -3833,6 +3838,7 @@ pub struct UpdateOrderAddressInput {
     id = "update-order-address",
     display_name = r##"Update Order Address"##,
     description = r##"Updates the `delivery_address` or `invoice_address` (`addressType`) of an order by `orderId`. Answers the updated order address."##,
+    summary = r##"Change an order's delivery or invoice address."##,
     side_effects = true
 )]
 pub async fn update_order_address(
@@ -3998,6 +4004,7 @@ pub struct CreateCategoryInput {
     id = "create-category",
     display_name = r##"Create Category"##,
     description = r##"Creates a category under `parentCategoryId` with localized `names`, `linkRewrites` and `isActive`. Answers the created category."##,
+    summary = r##"Create a new category under a parent category."##,
     side_effects = true
 )]
 pub async fn create_category(input: CreateCategoryInput) -> Result<Category, AgentError> {
@@ -4051,6 +4058,7 @@ pub struct DeleteCategoryInput {
     id = "delete-category",
     display_name = r##"Delete Category"##,
     description = r##"Deletes a category using the chosen `mode` (`associate_and_disable`, `associate_only`, or `remove_associated`) to control how its products are handled."##,
+    summary = r##"Delete a category and choose what happens to its products."##,
     side_effects = true
 )]
 pub async fn delete_category(input: DeleteCategoryInput) -> Result<Value, AgentError> {
@@ -4089,7 +4097,8 @@ pub struct GetCategoryInput {
     module = "prestashop",
     id = "get-category",
     display_name = r##"Get Category"##,
-    description = r##"Reads a category by its ID, including localized names, descriptions, link rewrites, parent category ID and enabled status."##
+    description = r##"Reads a category by its ID, including localized names, descriptions, link rewrites, parent category ID and enabled status."##,
+    summary = r##"Get a category's names, descriptions and parent."##
 )]
 pub async fn get_category(input: GetCategoryInput) -> Result<Category, AgentError> {
     let connection = kit::require_connection(&input._connection, "PRESTASHOP")?;
@@ -4153,7 +4162,8 @@ pub struct ListCategoriesInput {
     module = "prestashop",
     id = "list-categories",
     display_name = r##"List Categories"##,
-    description = r##"Lists categories with pagination, sorting and optional `filters` (for example `{"name": "Men"}`)."##
+    description = r##"Lists categories with pagination, sorting and optional `filters` (for example `{"name": "Men"}`)."##,
+    summary = r##"List your store's categories, with optional filters."##
 )]
 pub async fn list_categories(
     input: ListCategoriesInput,
@@ -4243,6 +4253,7 @@ pub struct UpdateCategoryInput {
     id = "update-category",
     display_name = r##"Update Category"##,
     description = r##"Partially updates a category by its ID with the fields given. Answers the updated category."##,
+    summary = r##"Change some details of a category."##,
     side_effects = true
 )]
 pub async fn update_category(input: UpdateCategoryInput) -> Result<Category, AgentError> {
@@ -4295,6 +4306,7 @@ pub struct UpdateCategoryStatusInput {
     id = "update-category-status",
     display_name = r##"Update Category Status"##,
     description = r##"Enables or disables a category by its ID. Answers the updated category."##,
+    summary = r##"Turn a category on or off."##,
     side_effects = true
 )]
 pub async fn update_category_status(
@@ -4506,6 +4518,7 @@ pub struct CreateCustomerInput {
     id = "create-customer",
     display_name = r##"Create Customer"##,
     description = r##"Creates a customer account with `firstName`, `lastName`, `email`, `password`, `defaultGroupId` and `groupIds`. Answers the created customer."##,
+    summary = r##"Create a new customer account in your store."##,
     side_effects = true
 )]
 pub async fn create_customer(input: CreateCustomerInput) -> Result<Customer, AgentError> {
@@ -4561,7 +4574,8 @@ pub struct GetCustomerInput {
     module = "prestashop",
     id = "get-customer",
     display_name = r##"Get Customer"##,
-    description = r##"Reads a customer account by its ID, including name, email, groups, enabled status and B2B fields."##
+    description = r##"Reads a customer account by its ID, including name, email, groups, enabled status and B2B fields."##,
+    summary = r##"Get a customer's name, email, groups and status."##
 )]
 pub async fn get_customer(input: GetCustomerInput) -> Result<Customer, AgentError> {
     let connection = kit::require_connection(&input._connection, "PRESTASHOP")?;
@@ -4598,7 +4612,8 @@ pub struct GetCustomerDetailsInput {
     module = "prestashop",
     id = "get-customer-details",
     display_name = r##"Get Customer Details"##,
-    description = r##"Reads the full customer profile by ID, including personal information, order summary, carts, products, messages, groups and addresses."##
+    description = r##"Reads the full customer profile by ID, including personal information, order summary, carts, products, messages, groups and addresses."##,
+    summary = r##"Get a customer's full profile, including orders, carts and addresses."##
 )]
 pub async fn get_customer_details(
     input: GetCustomerDetailsInput,
@@ -4664,7 +4679,8 @@ pub struct ListCustomerGroupsInput {
     module = "prestashop",
     id = "list-customer-groups",
     display_name = r##"List Customer Groups"##,
-    description = r##"Lists customer groups with pagination, sorting and optional `filters`."##
+    description = r##"Lists customer groups with pagination, sorting and optional `filters`."##,
+    summary = r##"List the customer groups in your store."##
 )]
 pub async fn list_customer_groups(
     input: ListCustomerGroupsInput,
@@ -4801,6 +4817,7 @@ pub struct UpdateCustomerInput {
     id = "update-customer",
     display_name = r##"Update Customer"##,
     description = r##"Partially updates a customer account by its ID with the fields given. Answers the updated customer."##,
+    summary = r##"Change some details of a customer account."##,
     side_effects = true
 )]
 pub async fn update_customer(input: UpdateCustomerInput) -> Result<Customer, AgentError> {
@@ -4886,7 +4903,8 @@ pub struct ListLanguagesInput {
     module = "prestashop",
     id = "list-languages",
     display_name = r##"List Languages"##,
-    description = r##"Lists the store's languages and their locale codes (`en-US`, `fr-FR`, …) needed for localized fields like `names` and `descriptions`."##
+    description = r##"Lists the store's languages and their locale codes (`en-US`, `fr-FR`, …) needed for localized fields like `names` and `descriptions`."##,
+    summary = r##"List your store's languages and their locale codes."##
 )]
 pub async fn list_languages(
     input: ListLanguagesInput,
@@ -4996,6 +5014,7 @@ pub struct CreateOrderMessageInput {
     id = "create-order-message",
     display_name = r##"Create Order Message"##,
     description = r##"Creates a predefined order message template with localized `names` and `messages`. Answers the created order message ID."##,
+    summary = r##"Create a ready-made order message template."##,
     side_effects = true
 )]
 pub async fn create_order_message(
@@ -5038,6 +5057,7 @@ pub struct DeleteOrderMessageInput {
     id = "delete-order-message",
     display_name = r##"Delete Order Message"##,
     description = r##"Deletes a predefined order message template by its ID."##,
+    summary = r##"Delete a ready-made order message template."##,
     side_effects = true
 )]
 pub async fn delete_order_message(input: DeleteOrderMessageInput) -> Result<Value, AgentError> {
@@ -5075,7 +5095,8 @@ pub struct GetOrderMessageInput {
     module = "prestashop",
     id = "get-order-message",
     display_name = r##"Get Order Message"##,
-    description = r##"Reads a predefined order message template by its ID."##
+    description = r##"Reads a predefined order message template by its ID."##,
+    summary = r##"Get a ready-made order message template."##
 )]
 pub async fn get_order_message(input: GetOrderMessageInput) -> Result<OrderMessage, AgentError> {
     let connection = kit::require_connection(&input._connection, "PRESTASHOP")?;
@@ -5139,7 +5160,8 @@ pub struct ListOrderMessagesInput {
     module = "prestashop",
     id = "list-order-messages",
     display_name = r##"List Order Messages"##,
-    description = r##"Lists predefined order message templates with pagination and `filters`."##
+    description = r##"Lists predefined order message templates with pagination and `filters`."##,
+    summary = r##"List your ready-made order message templates."##
 )]
 pub async fn list_order_messages(
     input: ListOrderMessagesInput,
@@ -5187,6 +5209,7 @@ pub struct UpdateOrderMessageInput {
     id = "update-order-message",
     display_name = r##"Update Order Message"##,
     description = r##"Updates a predefined order message template by its ID. Answers the updated order message."##,
+    summary = r##"Change a ready-made order message template."##,
     side_effects = true
 )]
 pub async fn update_order_message(
@@ -5231,7 +5254,8 @@ pub struct GetOrderReturnInput {
     module = "prestashop",
     id = "get-order-return",
     display_name = r##"Get Order Return"##,
-    description = r##"Reads an order return (RMA) by its ID, including customer, order, state and return reason."##
+    description = r##"Reads an order return (RMA) by its ID, including customer, order, state and return reason."##,
+    summary = r##"Get an order return with its customer, status and reason."##
 )]
 pub async fn get_order_return(input: GetOrderReturnInput) -> Result<OrderReturn, AgentError> {
     let connection = kit::require_connection(&input._connection, "PRESTASHOP")?;
@@ -5272,6 +5296,7 @@ pub struct UpdateOrderReturnInput {
     id = "update-order-return",
     display_name = r##"Update Order Return"##,
     description = r##"Updates the status (`orderReturnStateId`) of an order return by its ID. Answers the updated order return."##,
+    summary = r##"Change the status of an order return."##,
     side_effects = true
 )]
 pub async fn update_order_return(input: UpdateOrderReturnInput) -> Result<OrderReturn, AgentError> {
@@ -5381,6 +5406,7 @@ pub struct CreateProductInput {
     id = "create-product",
     display_name = r##"Create Product"##,
     description = r##"Creates a new product of the given `type` (`standard`, `combinations`, `pack`, `virtual`) and localized `names` (keyed by locale such as `{"en-US": "Sample Widget"}`). Answers the created product."##,
+    summary = r##"Create a new product in your store."##,
     side_effects = true
 )]
 pub async fn create_product(input: CreateProductInput) -> Result<Product, AgentError> {
@@ -5421,6 +5447,7 @@ pub struct DeleteProductInput {
     id = "delete-product",
     display_name = r##"Delete Product"##,
     description = r##"Permanently deletes a product by its ID."##,
+    summary = r##"Permanently delete a product from your store."##,
     side_effects = true
 )]
 pub async fn delete_product(input: DeleteProductInput) -> Result<Value, AgentError> {
@@ -5458,7 +5485,8 @@ pub struct GetProductInput {
     module = "prestashop",
     id = "get-product",
     display_name = r##"Get Product"##,
-    description = r##"Reads a product by its ID, including localized names and descriptions, prices, reference, categories, stock quantity and visibility settings."##
+    description = r##"Reads a product by its ID, including localized names and descriptions, prices, reference, categories, stock quantity and visibility settings."##,
+    summary = r##"Get a product's names, prices, categories and stock."##
 )]
 pub async fn get_product(input: GetProductInput) -> Result<Product, AgentError> {
     let connection = kit::require_connection(&input._connection, "PRESTASHOP")?;
@@ -5495,7 +5523,8 @@ pub struct GetProductCombinationInput {
     module = "prestashop",
     id = "get-product-combination",
     display_name = r##"Get Product Combination"##,
-    description = r##"Reads one product combination by its combination ID, including reference, price and weight impacts, image IDs and quantity."##
+    description = r##"Reads one product combination by its combination ID, including reference, price and weight impacts, image IDs and quantity."##,
+    summary = r##"Get a product variant's price, weight and stock."##
 )]
 pub async fn get_product_combination(
     input: GetProductCombinationInput,
@@ -5567,7 +5596,8 @@ pub struct ListProductCombinationsInput {
     module = "prestashop",
     id = "list-product-combinations",
     display_name = r##"List Product Combinations"##,
-    description = r##"Lists the combinations (variants) of a product with pagination, sorting and optional `filters`."##
+    description = r##"Lists the combinations (variants) of a product with pagination, sorting and optional `filters`."##,
+    summary = r##"List the variants of a product."##
 )]
 pub async fn list_product_combinations(
     input: ListProductCombinationsInput,
@@ -5638,7 +5668,8 @@ pub struct ListProductsInput {
     module = "prestashop",
     id = "list-products",
     display_name = r##"List Products"##,
-    description = r##"Lists products with pagination (`limit`, `offset`), sorting (`orderBy`, `sortOrder`) and grid `filters` (for example `{"name": "t-shirt"}` or `{"reference": "demo_1"}`)."##
+    description = r##"Lists products with pagination (`limit`, `offset`), sorting (`orderBy`, `sortOrder`) and grid `filters` (for example `{"name": "t-shirt"}` or `{"reference": "demo_1"}`)."##,
+    summary = r##"List your store's products, with sorting and filters."##
 )]
 pub async fn list_products(input: ListProductsInput) -> Result<PaginatedProductList, AgentError> {
     let connection = kit::require_connection(&input._connection, "PRESTASHOP")?;
@@ -5687,6 +5718,7 @@ pub struct SetProductCategoriesInput {
     id = "set-product-categories",
     display_name = r##"Set Product Categories"##,
     description = r##"Replaces the categories associated with a product (`categoryIds`) and sets its `defaultCategoryId` (which must be included in `categoryIds`)."##,
+    summary = r##"Replace a product's categories and set its main one."##,
     side_effects = true
 )]
 pub async fn set_product_categories(input: SetProductCategoriesInput) -> Result<Value, AgentError> {
@@ -5969,6 +6001,7 @@ pub struct UpdateProductInput {
     id = "update-product",
     display_name = r##"Update Product"##,
     description = r##"Partially updates a product by its ID with the fields given (prices, enabled status, reference, localized names/descriptions, tax rules group, shipping dimensions, etc.). Answers the updated product."##,
+    summary = r##"Change some details of a product, such as price or status."##,
     side_effects = true
 )]
 pub async fn update_product(input: UpdateProductInput) -> Result<Product, AgentError> {

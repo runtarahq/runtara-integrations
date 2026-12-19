@@ -67,3 +67,31 @@ operations:
   - createStoryForTask
   - getTagsForWorkspace
   - createTagForWorkspace
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  createTask: "Add a new task to Asana."
+  deleteProject: "Delete a project from your Asana workspace."
+  deleteTask: "Delete an Asana task, moving it to the trash."
+  getProject: "Get the details of an Asana project."
+  getTask: "Get the full details of an Asana task."
+  getTasksForProject: "List the tasks in an Asana project, in priority order."
+  getUser: "Get the profile of a person in your Asana workspace."
+  searchTasksForWorkspace: "Find tasks in an Asana workspace using detailed filters."
+  updateProject: "Change the details of an existing Asana project."
+  updateTask: "Change the details of an existing Asana task."
+  addProjectForTask: "Add a task to another Asana project."
+  createSectionForProject: "Add a new section to an Asana project."
+  createSubtaskForTask: "Add a new subtask under an Asana task."
+  createTagForWorkspace: "Create a new tag in an Asana workspace."
+  getProjects: "List the projects in a workspace or team."
+  getSectionsForProject: "List the sections of an Asana project."
+  getStoriesForTask: "List the comments and history of an Asana task."
+  getSubtasksForTask: "List the subtasks of an Asana task."
+  getTagsForWorkspace: "List the tags in an Asana workspace."
+  getTasks: "List tasks by project, section, assignee or workspace."
+  getTeamsForWorkspace: "List the teams in an Asana workspace."
+  getUsersForWorkspace: "List the people in an Asana workspace."
+  getWorkspaces: "List the Asana workspaces you can see."
+  removeProjectForTask: "Take a task out of a project, keeping the task."

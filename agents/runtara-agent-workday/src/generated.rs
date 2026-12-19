@@ -9129,6 +9129,7 @@ pub struct ApproveBusinessProcessStepInput {
     id = "approve-business-process-step",
     display_name = r##"Approve Business Process Step"##,
     description = r##"Approves a business process event step by ID."##,
+    summary = r##"Approve a step waiting for you in a Workday process."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -9214,6 +9215,7 @@ pub struct DenyBusinessProcessStepInput {
     id = "deny-business-process-step",
     display_name = r##"Deny Business Process Step"##,
     description = r##"Denies a business process event step by ID."##,
+    summary = r##"Turn down a step waiting for you in a Workday process."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -9393,6 +9395,7 @@ pub struct GetBusinessProcessEventInput {
     id = "get-business-process-event",
     display_name = r##"Get Business Process Event"##,
     description = r##"Retrieves details of a single business process event by ID."##,
+    summary = r##"Get the details of a business process in Workday."##,
     rate_limited = true
 )]
 pub async fn get_business_process_event(
@@ -9574,6 +9577,7 @@ pub struct GetCustomerInvoiceInput {
     id = "get-customer-invoice",
     display_name = r##"Get Customer Invoice"##,
     description = r##"Retrieves a single customer invoice or adjustment by ID."##,
+    summary = r##"Get a customer invoice or adjustment from Workday."##,
     rate_limited = true
 )]
 pub async fn get_customer_invoice(
@@ -9791,6 +9795,7 @@ pub struct GetJobProfileInput {
     id = "get-job-profile",
     display_name = r##"Get Job Profile"##,
     description = r##"Retrieves a single job profile by Workday ID or Reference ID."##,
+    summary = r##"Get a job profile from Workday."##,
     rate_limited = true
 )]
 pub async fn get_job_profile(
@@ -9869,6 +9874,7 @@ pub struct ListJobProfilesInput {
     id = "list-job-profiles",
     display_name = r##"List Job Profiles"##,
     description = r##"Lists job profiles defined in the Workday tenant."##,
+    summary = r##"List the job profiles in Workday."##,
     rate_limited = true
 )]
 pub async fn list_job_profiles(
@@ -10115,6 +10121,7 @@ pub struct CreateExpenseReportInput {
     id = "create-expense-report",
     display_name = r##"Create Expense Report"##,
     description = r##"Creates a new draft expense report."##,
+    summary = r##"Start a draft expense report."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -10183,6 +10190,7 @@ pub struct GetExpenseReportInput {
     id = "get-expense-report",
     display_name = r##"Get Expense Report"##,
     description = r##"Retrieves a single expense report by ID."##,
+    summary = r##"Get an expense report from Workday."##,
     rate_limited = true
 )]
 pub async fn get_expense_report(
@@ -10341,6 +10349,7 @@ pub struct CancelRequisitionInput {
     id = "cancel-requisition",
     display_name = r##"Cancel Requisition"##,
     description = r##"Cancels an existing procurement requisition by ID."##,
+    summary = r##"Cancel a purchase requisition in Workday."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -10648,6 +10657,7 @@ pub struct CreateRequisitionInput {
     id = "create-requisition",
     display_name = r##"Create Requisition"##,
     description = r##"Creates a new procurement requisition."##,
+    summary = r##"Create a purchase requisition."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -10744,6 +10754,7 @@ pub struct GetRequisitionInput {
     id = "get-requisition",
     display_name = r##"Get Requisition"##,
     description = r##"Retrieves a single procurement requisition by ID."##,
+    summary = r##"Get a purchase requisition from Workday."##,
     rate_limited = true
 )]
 pub async fn get_requisition(input: GetRequisitionInput) -> Result<RequisitionSummary, AgentError> {
@@ -10952,6 +10963,7 @@ pub struct GetSupervisoryOrganizationInput {
     id = "get-supervisory-organization",
     display_name = r##"Get Supervisory Organization"##,
     description = r##"Retrieves a single supervisory organization by Workday ID or Reference ID."##,
+    summary = r##"Get a supervisory organization, such as a team, from Workday."##,
     rate_limited = true
 )]
 pub async fn get_supervisory_organization(
@@ -11106,6 +11118,7 @@ pub struct ListSupervisoryOrganizationsInput {
     id = "list-supervisory-organizations",
     display_name = r##"List Supervisory Organizations"##,
     description = r##"Lists supervisory organizations in the Workday tenant."##,
+    summary = r##"List the teams and their managers in Workday."##,
     rate_limited = true
 )]
 pub async fn list_supervisory_organizations(
@@ -11168,6 +11181,7 @@ pub struct GetSupplierInvoiceRequestInput {
     id = "get-supplier-invoice-request",
     display_name = r##"Get Supplier Invoice Request"##,
     description = r##"Retrieves a single supplier invoice request by ID."##,
+    summary = r##"Get an invoice a supplier submitted for payment in Workday."##,
     rate_limited = true
 )]
 pub async fn get_supplier_invoice_request(
@@ -11365,6 +11379,7 @@ pub struct GetWorkerInput {
     id = "get-worker",
     display_name = r##"Get Worker"##,
     description = r##"Retrieves a single worker's staffing details by Workday ID or Reference ID."##,
+    summary = r##"Get a worker's staffing details from Workday."##,
     rate_limited = true
 )]
 pub async fn get_worker(input: GetWorkerInput) -> Result<WorkerData, AgentError> {
@@ -11446,6 +11461,7 @@ pub struct ListWorkerEligibleAbsenceTypesInput {
     id = "list-worker-eligible-absence-types",
     display_name = r##"List Worker Eligible Absence Types"##,
     description = r##"Lists absence types a specified worker is eligible to request."##,
+    summary = r##"List the types of time off a worker can ask for."##,
     rate_limited = true
 )]
 pub async fn list_worker_eligible_absence_types(
@@ -11552,6 +11568,7 @@ pub struct ListWorkerTimeOffDetailsInput {
     id = "list-worker-time-off-details",
     display_name = r##"List Worker Time Off Details"##,
     description = r##"Lists time off entries and statuses for a specified worker."##,
+    summary = r##"List a worker's time off and its status."##,
     rate_limited = true
 )]
 pub async fn list_worker_time_off_details(

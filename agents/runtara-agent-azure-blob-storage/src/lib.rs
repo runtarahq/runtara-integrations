@@ -479,6 +479,7 @@ pub struct UploadFileOutput {
 #[capability(
     module = "azure_blob_storage",
     display_name = "Upload Blob",
+    summary = "Upload a blob to Azure Blob Storage.",
     description = "Upload a blob to Azure Blob Storage. Content can be base64-encoded binary or plain text.",
     side_effects = true
 )]
@@ -611,6 +612,7 @@ pub struct DownloadFileOutput {
 #[capability(
     module = "azure_blob_storage",
     display_name = "Download Blob",
+    summary = "Download a blob from Azure Blob Storage.",
     description = "Download a blob from Azure Blob Storage. Returns base64-encoded content by default, or UTF-8 text if as_text is true."
 )]
 pub async fn storage_download_file(
@@ -738,6 +740,7 @@ pub struct ListFilesOutput {
 #[capability(
     module = "azure_blob_storage",
     display_name = "List Blobs",
+    summary = "List the files in an Azure Blob Storage container.",
     description = "List blobs in a container with optional prefix filter and pagination"
 )]
 pub async fn storage_list_files(input: ListFilesInput) -> Result<ListFilesOutput, AgentError> {
@@ -828,6 +831,7 @@ pub struct GetFileInfoOutput {
 #[capability(
     module = "azure_blob_storage",
     display_name = "Get Blob Info",
+    summary = "Get a file's size, type and last change, without downloading it.",
     description = "Get metadata about a blob without downloading it (content type, size, last modified)"
 )]
 pub async fn storage_get_file_info(
@@ -1074,6 +1078,7 @@ pub struct GeneratePresignedUrlOutput {
 #[capability(
     module = "azure_blob_storage",
     display_name = "Generate Presigned URL",
+    summary = "Make a link that lets someone download, upload or delete a file for a limited time.",
     description = "Generate a time-limited Shared Access Signature URL for downloading, uploading, or deleting a blob. Callers consume the URL directly without going through runtara."
 )]
 pub async fn storage_generate_presigned_url(
@@ -1201,6 +1206,7 @@ pub struct GetBlobOutput {
 
 #[capability(
     id = "get-blob",
+    summary = "Save a file from Azure Blob Storage so later steps can use it.",
     module = "azure-blob-storage",
     display_name = "Get Object as BlobRef",
     description = "Stream an Azure Blob Storage object directly into Runtara BlobStore on the host without buffering file bytes in WASM memory, returning an opaque BlobRef.",
@@ -1323,6 +1329,7 @@ fn parse_blob_id(val: &serde_json::Value) -> Result<String, AgentError> {
 
 #[capability(
     id = "put-blob",
+    summary = "Upload a saved file to your Azure Blob Storage container.",
     module = "azure-blob-storage",
     display_name = "Put BlobRef to Object",
     description = "Stream a stored BlobRef directly to Azure Blob Storage on the host without loading file bytes into WASM memory.",

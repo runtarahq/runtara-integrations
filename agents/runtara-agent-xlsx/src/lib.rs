@@ -134,6 +134,7 @@ fn default_true() -> bool {
 #[capability(
     module = "xlsx",
     display_name = "Parse Spreadsheet",
+    summary = "Read a sheet from an Excel or OpenDocument spreadsheet as rows.",
     description = "Parse a spreadsheet sheet into a JSON array of objects or arrays. Supports XLSX, XLS, XLSB, and ODS formats.",
     errors(
         permanent("XLSX_DECODE_ERROR", "Failed to decode base64 or file data"),

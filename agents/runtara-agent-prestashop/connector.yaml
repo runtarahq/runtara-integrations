@@ -304,3 +304,40 @@ operations:
   - api_tax-rules-groups_get_collection
   - api_manufacturers_get_collection
   - api_suppliers_get_collection
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  createCategory: "Create a new category under a parent category."
+  createCustomer: "Create a new customer account in your store."
+  createCustomerAddress: "Add a new address for a customer."
+  createOrderMessage: "Create a ready-made order message template."
+  createProduct: "Create a new product in your store."
+  deleteAddress: "Delete an address from your store."
+  deleteCategory: "Delete a category and choose what happens to its products."
+  deleteOrderMessage: "Delete a ready-made order message template."
+  deleteProduct: "Permanently delete a product from your store."
+  getCategory: "Get a category's names, descriptions and parent."
+  getCustomer: "Get a customer's name, email, groups and status."
+  getCustomerAddress: "Get the details of a customer address."
+  getCustomerDetails: "Get a customer's full profile, including orders, carts and addresses."
+  getOrderMessage: "Get a ready-made order message template."
+  getOrderReturn: "Get an order return with its customer, status and reason."
+  getProduct: "Get a product's names, prices, categories and stock."
+  getProductCombination: "Get a product variant's price, weight and stock."
+  listAddresses: "List the addresses in your store, with optional filters."
+  listCategories: "List your store's categories, with optional filters."
+  listCustomerGroups: "List the customer groups in your store."
+  listLanguages: "List your store's languages and their locale codes."
+  listOrderMessages: "List your ready-made order message templates."
+  listProductCombinations: "List the variants of a product."
+  listProducts: "List your store's products, with sorting and filters."
+  setProductCategories: "Replace a product's categories and set its main one."
+  updateCategory: "Change some details of a category."
+  updateCategoryStatus: "Turn a category on or off."
+  updateCustomer: "Change some details of a customer account."
+  updateCustomerAddress: "Change some details of a customer address."
+  updateOrderAddress: "Change an order's delivery or invoice address."
+  updateOrderMessage: "Change a ready-made order message template."
+  updateOrderReturn: "Change the status of an order return."
+  updateProduct: "Change some details of a product, such as price or status."

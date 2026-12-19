@@ -1933,6 +1933,7 @@ pub struct UpdateDealInput {
     id = "update-deal",
     display_name = r##"Update a deal"##,
     description = r##"Updates the properties of a deal."##,
+    summary = r##"Change the details of a deal."##,
     side_effects = true
 )]
 pub async fn update_deal(input: UpdateDealInput) -> Result<UpsertDealResponse, AgentError> {

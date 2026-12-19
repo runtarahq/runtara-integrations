@@ -8181,7 +8181,8 @@ pub struct GetFulfillmentPoliciesInput {
     module = "ebay",
     id = "get-fulfillment-policies",
     display_name = r##"Get Fulfillment Policies"##,
-    description = r##"This method retrieves all the fulfillment policies configured for the marketplace you specify using the `marketplace_id` query parameter."##
+    description = r##"This method retrieves all the fulfillment policies configured for the marketplace you specify using the `marketplace_id` query parameter."##,
+    summary = r##"List your shipping policies for an eBay marketplace."##
 )]
 pub async fn get_fulfillment_policies(
     input: GetFulfillmentPoliciesInput,
@@ -8228,6 +8229,7 @@ The getOffers call can be used to retrieve all offers associated with a SKU. The
 An issue will occur if duplicate offerId values are passed through the same offers container, or if one or more of the specified offers are associated with different products/SKUs.
 
 Note: For multiple-variation listings, it is recommended that the bulkUpdatePriceQuantity call be used to update price and quantity information for each SKU within that multiple-variation listing instead of using createOrReplaceInventoryItem calls to update the price and quantity for each SKU. Just remember that only one SKU (one product variation) can be updated per call."##,
+    summary = r##"Change the price or stock of several eBay listings at once."##,
     side_effects = true
 )]
 pub async fn bulk_update_price_quantity(
@@ -8388,6 +8390,7 @@ The key information that is set with the createOrReplaceInventoryItem call inclu
 In addition to the `authorization` header, which is required for all eBay REST API calls, the createOrReplaceInventoryItem call also requires the `Content-Language` header, that sets the natural language that will be used in the field values of the request payload. For US English, the code value passed in this header should be `en-US`. To view other supported `Content-Language` values, and to read more about all supported HTTP headers for eBay REST API calls, see the HTTP request headers topic in the Using eBay RESTful APIs document.
 
 For those who prefer to create or update numerous inventory item records with one call (up to 25 at a time), the bulkCreateOrReplaceInventoryItem method can be used."##,
+    summary = r##"Add an eBay inventory item, or replace one with the same SKU."##,
     side_effects = true
 )]
 pub async fn create_or_replace_inventory_item(
@@ -8448,6 +8451,7 @@ Max length: 50"##
 - Automatically remove that SKU from a multiple-variation listing and remove that SKU from any and all inventory item groups in which that SKU was a member.
 
 The `authorization` header is the only required HTTP header for this call. See the HTTP request headers section for more information."##,
+    summary = r##"Delete an eBay inventory item and the listings that sell it."##,
     side_effects = true
 )]
 pub async fn delete_inventory_item(input: DeleteInventoryItemInput) -> Result<Value, AgentError> {
@@ -8493,7 +8497,8 @@ Max length: 50"##
 
 The `authorization` header is the only required HTTP header for this call, and it is required for all Inventory API calls. See the HTTP request headers section for more information.
 
-For those who prefer to retrieve numerous inventory item records by SKU value with one call (up to 25 at a time), the bulkGetInventoryItem method can be used. To retrieve all inventory item records defined on the seller's account, the getInventoryItems method can be used (with pagination control if desired)."##
+For those who prefer to retrieve numerous inventory item records by SKU value with one call (up to 25 at a time), the bulkGetInventoryItem method can be used. To retrieve all inventory item records defined on the seller's account, the getInventoryItems method can be used (with pagination control if desired)."##,
+    summary = r##"Get the details of an eBay inventory item by its SKU."##
 )]
 pub async fn get_inventory_item(
     input: GetInventoryItemInput,
@@ -8548,7 +8553,8 @@ Default: 25"##
 
 The `authorization` header is the only required HTTP header for this call, and it is required for all Inventory API calls. See the HTTP request headers section for more information.
 
-For those who prefer to retrieve numerous inventory item records by SKU value with one call (up to 25 at a time), the bulkGetInventoryItem method can be used."##
+For those who prefer to retrieve numerous inventory item records by SKU value with one call (up to 25 at a time), the bulkGetInventoryItem method can be used."##,
+    summary = r##"List all the inventory items in your eBay account."##
 )]
 pub async fn get_inventory_items(
     input: GetInventoryItemsInput,
@@ -8739,6 +8745,7 @@ When creating an inventory location, the locationTypes can be specified to defin
 Note that all inventory locations are "enabled" by default when they are created, and you must specifically disable them (by passing in a value of `DISABLED` in the merchantLocationStatus field) if you want them to be set to the disabled state. The seller's inventory cannot be loaded to inventory locations in the disabled state.
 
 Unless one or more errors and/or warnings occur with the call, there is no response payload for this call. A successful call will return an HTTP status value of 204 No Content."##,
+    summary = r##"Add a new inventory location to your eBay account."##,
     side_effects = true
 )]
 pub async fn create_inventory_location(
@@ -8805,7 +8812,8 @@ Max length: 36"##
     display_name = r##"Get Inventory Location"##,
     description = r##"This call retrieves all defined details of the inventory location that is specified by the merchantLocationKey path parameter.
 
-A successful call will return an HTTP status value of 200 OK."##
+A successful call will return an HTTP status value of 200 OK."##,
+    summary = r##"Get the details of one of your eBay inventory locations."##
 )]
 pub async fn get_inventory_location(
     input: GetInventoryLocationInput,
@@ -8860,7 +8868,8 @@ Default: 0"##
 
 The `authorization` HTTP header is the only required request header for this call.
 
-A successful call will return an HTTP status value of 200 OK."##
+A successful call will return an HTTP status value of 200 OK."##,
+    summary = r##"List all the inventory locations in your eBay account."##
 )]
 pub async fn get_inventory_locations(
     input: GetInventoryLocationsInput,
@@ -9181,6 +9190,7 @@ Note: In addition to the `authorization` header, which is required for all Inven
 If the call is successful, a unique offerId value is returned in the response. This value will be required for many other offer-related calls. Note that this call only stages an offer for publishing. The seller must run the publishOffer call to convert the offer to an active eBay listing.
 
 For those who prefer to create multiple offers (up to 25 at a time) with one call, the bulkCreateOffer method can be used."##,
+    summary = r##"Create an eBay offer to sell an inventory item on a marketplace."##,
     side_effects = true
 )]
 pub async fn create_offer(input: CreateOfferInput) -> Result<OfferResponse, AgentError> {
@@ -9249,6 +9259,7 @@ Use the getOffers method to retrieve offer IDs."##
     id = "delete-offer",
     display_name = r##"Delete Offer"##,
     description = r##"If used against an unpublished offer, this call will permanently delete that offer. In the case of a published offer (or live eBay listing), a successful call will either end the single-variation listing associated with the offer, or it will remove that product variation from the eBay listing and also automatically remove that product variation from the inventory item group. In the case of a multiple-variation listing, the deleteOffer will not remove the product variation from the listing if that variation has one or more sales. If that product variation has one or more sales, the seller can alternately just set the available quantity of that product variation to `0`, so it is not available in the eBay search or View Item page, and then the seller can remove that product variation from the inventory item group at a later time."##,
+    summary = r##"Delete an eBay offer, ending its listing if it is live."##,
     side_effects = true
 )]
 pub async fn delete_offer(input: DeleteOfferInput) -> Result<Value, AgentError> {
@@ -9290,7 +9301,8 @@ Use the getOffers method to retrieve offer IDs."##
     display_name = r##"Get Offer"##,
     description = r##"This call retrieves a specific published or unpublished offer. The unique identifier of the offer (offerId) is passed in at the end of the call URI.
 
-The `authorization` header is the only required HTTP header for this call. See the HTTP request headers section for more information."##
+The `authorization` header is the only required HTTP header for this call. See the HTTP request headers section for more information."##,
+    summary = r##"Get the details of an eBay offer."##
 )]
 pub async fn get_offer(input: GetOfferInput) -> Result<EbayOfferDetailsWithAll, AgentError> {
     let connection = kit::require_connection(&input._connection, "EBAY")?;
@@ -9366,7 +9378,8 @@ Max length: 50."##
 
 Note: At this time, the same SKU value can not be offered across multiple eBay marketplaces, so the marketplace_id query parameter currently does not have any practical use for this call.
 Note: The same SKU can be offered through an auction and a fixed-price listing concurrently. If this is the case, getOffers will return two offers. Otherwise, only one offer will be returned.
-The `authorization` header is the only required HTTP header for this call. See the HTTP request headers section for more information."##
+The `authorization` header is the only required HTTP header for this call. See the HTTP request headers section for more information."##,
+    summary = r##"List the eBay offers for an inventory item."##
 )]
 pub async fn get_offers(input: GetOffersInput) -> Result<Offers, AgentError> {
     let connection = kit::require_connection(&input._connection, "EBAY")?;
@@ -9413,6 +9426,7 @@ This call is used to convert an unpublished offer into a published offer, or liv
 Important!Publish offer note: Fields may be optional or conditionally required when calling the create or update methods, but become required when publishing the offer to create active listings. For this method, see Offer fields for a list of fields required to publish an offer.
 
 For those who prefer to publish multiple offers (up to 25 at a time) with one call, the bulkPublishOffer method can be used. In the case of a multiple-variation listing, the publishOfferByInventoryItemGroup call should be used instead, as this call will convert all unpublished offers associated with an inventory item group into a multiple-variation listing."##,
+    summary = r##"Publish an offer so it becomes a live eBay listing."##,
     side_effects = true
 )]
 pub async fn publish_offer(input: PublishOfferInput) -> Result<PublishResponse, AgentError> {
@@ -9707,6 +9721,7 @@ Note: In addition to the `authorization` header, which is required for all Inven
 Note: Each listing can be revised up to 250 times in one calendar day. If this revision threshold is reached, the seller will be blocked from revising the item until the next calendar day.
 
 For published offers, the listingDescription field is also required to update the offer/eBay listing. For unpublished offers, this field is not necessarily required unless it is already set for the unpublished offer."##,
+    summary = r##"Change the details of an eBay offer or its live listing."##,
     side_effects = true
 )]
 pub async fn update_offer(input: UpdateOfferInput) -> Result<OfferResponse, AgentError> {
@@ -9777,6 +9792,7 @@ Use the getOffers method to retrieve offer IDs."##
     description = r##"This call is used to end a single-variation listing that is associated with the specified offer. This call is used in place of the deleteOffer call if the seller only wants to end the listing associated with the offer but does not want to delete the offer object. With this call, the offer object remains, but it goes into the unpublished state, and will require a publishOffer call to relist the offer.
 
 To end a multiple-variation listing that is associated with an inventory item group, the withdrawOfferByInventoryItemGroup method can be used. This call only ends the multiple-variation listing associated with an inventory item group but does not delete the inventory item group object, nor does it delete any of the offers associated with the inventory item group, but instead all of these offers go into the unpublished state."##,
+    summary = r##"End the eBay listing for an offer, keeping the offer."##,
     side_effects = true
 )]
 pub async fn withdraw_offer(input: WithdrawOfferInput) -> Result<WithdrawResponse, AgentError> {
@@ -9839,7 +9855,8 @@ The returned Order object contains information you can use to create and process
 -  The plans for packaging, addressing and shipping the order
 - The status of payment, packaging, addressing, and shipping the order
 - A summary of monetary amounts specific to the order such as pricing, payments, and shipping costs
-- A summary of applied taxes and fees, and optionally a breakdown of each"##
+- A summary of applied taxes and fees, and optionally a breakdown of each"##,
+    summary = r##"Get the contents of an eBay order."##
 )]
 pub async fn get_order(input: GetOrderInput) -> Result<Order, AgentError> {
     let connection = kit::require_connection(&input._connection, "EBAY")?;
@@ -9962,7 +9979,8 @@ The returned Order objects contain information you can use to create and process
 - A summary of monetary amounts specific to the order such as pricing, payments, and shipping costs
 - A summary of applied taxes and fees, and optionally a breakdown of each
 
-Important: In this call, the cancelStatus.cancelRequests array is returned but is always empty. Use the getOrder call instead, which returns this array fully populated with information about any cancellation requests."##
+Important: In this call, the cancelStatus.cancelRequests array is returned but is always empty. Use the getOrder call instead, which returns this array fully populated with information about any cancellation requests."##,
+    summary = r##"Find eBay orders by date created, last change or shipping status."##
 )]
 pub async fn get_orders(input: GetOrdersInput) -> Result<OrderSearchPagedCollection, AgentError> {
     let connection = kit::require_connection(&input._connection, "EBAY")?;
@@ -10050,6 +10068,7 @@ Note: If issuing refunds for more than one order line item, keep in mind that th
 This method allows a seller to issue a full or partial refund to a buyer for an order. Full or partial refunds can be issued at the order level or line item level.
 
 The refunds issued through this method are processed asynchronously, so the refund will not show as 'Refunded' right away. A seller will have to make a subsequent getOrder call to check the status of the refund. The status of an order refund can be found in the paymentSummary.refunds.refundStatus field of the getOrder response."##,
+    summary = r##"Refund all or part of an eBay order to the buyer."##,
     side_effects = true
 )]
 pub async fn issue_refund(input: IssueRefundInput) -> Result<Refund, AgentError> {
@@ -10104,7 +10123,8 @@ pub struct GetPaymentPoliciesInput {
     module = "ebay",
     id = "get-payment-policies",
     display_name = r##"Get Payment Policies"##,
-    description = r##"This method retrieves all the payment business policies configured for the marketplace you specify using the `marketplace_id` query parameter."##
+    description = r##"This method retrieves all the payment business policies configured for the marketplace you specify using the `marketplace_id` query parameter."##,
+    summary = r##"List your payment policies for an eBay marketplace."##
 )]
 pub async fn get_payment_policies(
     input: GetPaymentPoliciesInput,
@@ -10136,7 +10156,8 @@ pub struct GetPrivilegesInput {
     module = "ebay",
     id = "get-privileges",
     display_name = r##"Get Privileges"##,
-    description = r##"This method retrieves the seller's current set of privileges, including whether or not the seller's eBay registration has been completed, as well as the details of their site-wide sellingLimit (the amount and quantity they can sell on a given day)."##
+    description = r##"This method retrieves the seller's current set of privileges, including whether or not the seller's eBay registration has been completed, as well as the details of their site-wide sellingLimit (the amount and quantity they can sell on a given day)."##,
+    summary = r##"Check what your eBay seller account is allowed to do and its limits."##
 )]
 pub async fn get_privileges(input: GetPrivilegesInput) -> Result<SellingPrivileges, AgentError> {
     let connection = kit::require_connection(&input._connection, "EBAY")?;
@@ -10180,7 +10201,8 @@ pub struct GetReturnPoliciesInput {
     module = "ebay",
     id = "get-return-policies",
     display_name = r##"Get Return Policies"##,
-    description = r##"This method retrieves all the return policies configured for the marketplace you specify using the `marketplace_id` query parameter."##
+    description = r##"This method retrieves all the return policies configured for the marketplace you specify using the `marketplace_id` query parameter."##,
+    summary = r##"List your return policies for an eBay marketplace."##
 )]
 pub async fn get_return_policies(
     input: GetReturnPoliciesInput,
@@ -10273,6 +10295,7 @@ Note: Only alphanumeric characters are supported for shipment tracking numbers. 
 Note: A single line item in an order can consist of multiple units of a purchased item, and one unit can consist of multiple parts or components. Although these components might be provided by the manufacturer in separate packaging, the seller must include all components of a given line item in the same package.
 
 Before using this call for a given package, you must determine which line items are in the package. If the package has been shipped, you should provide the date of shipment in the request. If not provided, it will default to the current date and time."##,
+    summary = r##"Record a shipment for items in an eBay order, with tracking."##,
     side_effects = true
 )]
 pub async fn create_shipping_fulfillment(
@@ -10329,7 +10352,8 @@ Use the getOrders method to retrieve order IDs. Order ID values are also shown i
     module = "ebay",
     id = "get-shipping-fulfillment",
     display_name = r##"Get Shipping Fulfillment"##,
-    description = r##"Use this call to retrieve the contents of a fulfillment based on its unique identifier, fulfillmentId (combined with the associated order's orderId). The fulfillmentId value was originally generated by the createShippingFulfillment call, and is returned by the getShippingFulfillments call in the members.fulfillmentId field."##
+    description = r##"Use this call to retrieve the contents of a fulfillment based on its unique identifier, fulfillmentId (combined with the associated order's orderId). The fulfillmentId value was originally generated by the createShippingFulfillment call, and is returned by the getShippingFulfillments call in the members.fulfillmentId field."##,
+    summary = r##"Get the details of one shipment for an eBay order."##
 )]
 pub async fn get_shipping_fulfillment(
     input: GetShippingFulfillmentInput,
@@ -10371,7 +10395,8 @@ Use the getOrders method to retrieve order IDs. Order ID values are also shown i
     module = "ebay",
     id = "get-shipping-fulfillments",
     display_name = r##"Get Shipping Fulfillments"##,
-    description = r##"Use this call to retrieve the contents of all fulfillments currently defined for a specified order based on the order's unique identifier, orderId. This value is returned in the getOrders call's members.orderId field when you search for orders by creation date or shipment status."##
+    description = r##"Use this call to retrieve the contents of all fulfillments currently defined for a specified order based on the order's unique identifier, orderId. This value is returned in the getOrders call's members.orderId field when you search for orders by creation date or shipment status."##,
+    summary = r##"List the shipments recorded for an eBay order."##
 )]
 pub async fn get_shipping_fulfillments(
     input: GetShippingFulfillmentsInput,

@@ -6840,6 +6840,7 @@ pub struct CancelAgentRunInput {
     id = "cancel-agent-run",
     display_name = r##"Cancel a run"##,
     description = r##"Cancel a queued or running Agent run immediately without returning any results. You are billed for usage accrued before cancellation. If the run has already reached a terminal status, the API returns the existing run."##,
+    summary = r##"Cancel a queued or running Agent run immediately without returning any results."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -6943,6 +6944,7 @@ pub struct CreateAgentRunInput {
     id = "create-agent-run",
     display_name = r##"Create a run"##,
     description = r##"Create an asynchronous Agent run. By default, the API returns the run object immediately. Set `Accept: text/event-stream` to stream run lifecycle events until the run reaches a terminal status."##,
+    summary = r##"Start an Exa agent researching a task for you."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -6989,6 +6991,7 @@ pub struct GetAgentRunInput {
     id = "get-agent-run",
     display_name = r##"Get a run"##,
     description = r##"Retrieve a single Agent run by ID."##,
+    summary = r##"Get the details and progress of an Exa agent run."##,
     rate_limited = true
 )]
 pub async fn get_agent_run(input: GetAgentRunInput) -> Result<AgentRun, AgentError> {
@@ -7027,6 +7030,7 @@ pub struct ListAgentRunEventsInput {
     id = "list-agent-run-events",
     display_name = r##"List run events"##,
     description = r##"List stored events for an Agent run. Set `Accept: text/event-stream` to replay stored events as server-sent events. Use `cursor` for JSON pagination or `Last-Event-ID` for SSE replay."##,
+    summary = r##"List stored events for an Agent run."##,
     rate_limited = true
 )]
 pub async fn list_agent_run_events(
@@ -7154,6 +7158,7 @@ pub struct AnswerInput {
     id = "answer",
     display_name = r##"Answer"##,
     description = r##"Performs a search based on the query and generates either a direct answer or a detailed summary with citations, depending on the query type."##,
+    summary = r##"Search the web and answer a question, with cited sources."##,
     rate_limited = true
 )]
 pub async fn answer(input: AnswerInput) -> Result<AnswerResponse, AgentError> {
@@ -7473,6 +7478,7 @@ pub struct SearchAdvancedInput {
     id = "search-advanced",
     display_name = r##"Search"##,
     description = r##"Perform a search with an Exa prompt-engineered query and retrieve a list of relevant results. Optionally get contents."##,
+    summary = r##"Search the web with Exa and get the most relevant pages."##,
     rate_limited = true
 )]
 pub async fn search_advanced(input: SearchAdvancedInput) -> Result<SearchResponse, AgentError> {
@@ -7716,6 +7722,7 @@ pub struct WebsetsItemsListInput {
     description = r##"Returns a list of Webset Items.
 
 You can paginate through the Items using the `cursor` parameter."##,
+    summary = r##"Returns a list of Webset Items."##,
     rate_limited = true
 )]
 pub async fn websets_items_list(
@@ -7835,6 +7842,7 @@ Any URLs provided will be crawled and used as additional context for the search.
     description = r##"Creates a new Search for the Webset.
 
 The default behavior is to reuse the previous Search results and evaluate them against the new criteria."##,
+    summary = r##"Run a new search to add results to a webset."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -7892,6 +7900,7 @@ pub struct WebsetsSearchesGetInput {
     id = "websets-searches-get",
     display_name = r##"Get a Search"##,
     description = r##"Gets a Search by id"##,
+    summary = r##"Get the details of a search within an Exa webset."##,
     rate_limited = true
 )]
 pub async fn websets_searches_get(
@@ -7935,6 +7944,7 @@ pub struct WebsetsCancelInput {
     description = r##"Cancels all operations being performed on a Webset.
 
 Any enrichment or search will be stopped and the Webset will be marked as `idle`."##,
+    summary = r##"Stop everything a webset is still doing."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8024,6 +8034,7 @@ You can use this to reference the Webset by your own internal identifiers."##
     description = r##"Creates a new Webset with optional search, import, and enrichment configurations. The Webset will automatically begin processing once created.
 
 You can specify an `externalId` to reference the Webset with your own identifiers for easier integration."##,
+    summary = r##"Start a webset: a collection of web results Exa gathers for you."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8072,6 +8083,7 @@ pub struct WebsetsDeleteInput {
     description = r##"Deletes a Webset.
 
 Once deleted, the Webset and all its Items will no longer be available."##,
+    summary = r##"Deletes a Webset."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8116,6 +8128,7 @@ pub struct WebsetsGetInput {
     description = r##"Returns a Webset by `id` or `externalId`, including its status, searches, imports, enrichments, and monitors.
 
 Pass `expand=items` to include up to the first 100 items in the response."##,
+    summary = r##"Get an Exa webset with its status, searches and enrichments."##,
     rate_limited = true
 )]
 pub async fn websets_get(input: WebsetsGetInput) -> Result<GetWebsetResponse, AgentError> {
@@ -8168,6 +8181,7 @@ pub struct WebsetsListInput {
 You can paginate through the results using the `cursor` parameter.
 
 You can filter results using the `search` parameter to find Websets by ID, external ID, or title."##,
+    summary = r##"Returns a list of Websets."##,
     rate_limited = true
 )]
 pub async fn websets_list(input: WebsetsListInput) -> Result<ListWebsetsResponse, AgentError> {

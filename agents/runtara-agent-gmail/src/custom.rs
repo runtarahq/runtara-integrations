@@ -306,6 +306,7 @@ impl CreateDraftInput {
 #[capability(
     module = "gmail",
     display_name = "Send Email",
+    summary = "Send an email from your Gmail account, with attachments if you like.",
     description = "Send an email from the connected mailbox: recipients, subject, plain text and/or HTML, and attachments. Returns the sent message's ID, thread ID and labels.",
     side_effects = true,
     rate_limited = true
@@ -318,6 +319,7 @@ pub async fn send_email(input: SendEmailInput) -> Result<Message, AgentError> {
 #[capability(
     module = "gmail",
     display_name = "Create Draft",
+    summary = "Save an email as a draft in Gmail to review and send later.",
     description = "Save an email as a draft in the connected mailbox, to review and send in Gmail or with `send-draft`. Takes what `send-email` takes; recipients are optional.",
     side_effects = true,
     rate_limited = true
@@ -519,6 +521,7 @@ pub fn profile_request() -> kit::Request {
 #[capability(
     module = "gmail",
     display_name = "Reply to Message",
+    summary = "Reply to an email in its conversation, to the sender or everyone.",
     description = "Reply to a message in its thread: to its sender (or everyone on it with `reply_all`), with `Re:` and the headers mail clients thread by. Returns the sent reply's ID, thread ID and labels.",
     side_effects = true,
     rate_limited = true
@@ -762,6 +765,7 @@ pub fn message_content(message: &Value) -> MessageContent {
 #[capability(
     module = "gmail",
     display_name = "Get Message Content",
+    summary = "Read an email with its sender, subject, text and attachments.",
     description = "Read a message: its sender, recipients, subject and date, its text and HTML (decoded), and its attachments with the IDs `get-attachment` takes.",
     side_effects = false,
     rate_limited = true

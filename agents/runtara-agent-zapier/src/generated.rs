@@ -4297,6 +4297,7 @@ pub struct GetActionRunResultInput {
     id = "get-action-run-result",
     display_name = r##"Get Action Run Result"##,
     description = r##"Polls or waits (`wait_seconds`) for the result of an Action run by ID."##,
+    summary = r##"Get the result of a Zapier action run, waiting if needed."##,
     rate_limited = true
 )]
 pub async fn get_action_run_result(
@@ -4551,6 +4552,7 @@ pub struct UpdateTableFieldsInput {
     id = "update-table-fields",
     display_name = r##"Update Table Fields"##,
     description = r##"Updates one or more existing fields (columns) on a Zapier Table."##,
+    summary = r##"Change the columns of a Zapier table."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4724,6 +4726,7 @@ pub struct ListTriggerInboxMessagesInput {
     id = "list-trigger-inbox-messages",
     display_name = r##"List Trigger Inbox Messages"##,
     description = r##"Lists messages in a Trigger Inbox with optional status and pagination filters."##,
+    summary = r##"List what a Zapier trigger has sent to an inbox."##,
     rate_limited = true
 )]
 pub async fn list_trigger_inbox_messages(
@@ -4871,6 +4874,7 @@ pub struct CreateTriggerInboxInput {
     id = "create-trigger-inbox",
     display_name = r##"Create Trigger Inbox"##,
     description = r##"Creates a new Trigger Inbox subscribed to a Zapier app trigger or webhook."##,
+    summary = r##"Collect what a Zapier trigger sends, to read in a workflow."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5001,6 +5005,7 @@ pub struct EnsureTriggerInboxInput {
     id = "ensure-trigger-inbox",
     display_name = r##"Ensure Trigger Inbox"##,
     description = r##"Creates a Trigger Inbox idempotently by key, returning the existing inbox if already created."##,
+    summary = r##"Collect what a Zapier trigger sends, reusing the inbox if it exists."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5044,6 +5049,7 @@ pub struct GetTriggerInboxInput {
     id = "get-trigger-inbox",
     display_name = r##"Get Trigger Inbox"##,
     description = r##"Reads a Trigger Inbox configuration and status by ID."##,
+    summary = r##"Get how a Zapier trigger inbox is set up and its status."##,
     rate_limited = true
 )]
 pub async fn get_trigger_inbox(input: GetTriggerInboxInput) -> Result<Inbox, AgentError> {
@@ -5226,6 +5232,7 @@ pub struct UpdateTriggerInboxInput {
     id = "update-trigger-inbox",
     display_name = r##"Update Trigger Inbox"##,
     description = r##"Updates delivery notification settings (`notification_url`) on an existing Trigger Inbox."##,
+    summary = r##"Change where a Zapier trigger inbox sends its notifications."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5291,6 +5298,7 @@ pub struct CreateTableRecordsInput {
     id = "create-table-records",
     display_name = r##"Create Table Records"##,
     description = r##"Creates one or more records in a Zapier Table."##,
+    summary = r##"Add rows to a Zapier table."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5419,6 +5427,7 @@ pub struct GetTableRecordInput {
     id = "get-table-record",
     display_name = r##"Get Table Record"##,
     description = r##"Reads a single record from a Zapier Table by table ID and record ID."##,
+    summary = r##"Get one record from a Zapier table."##,
     rate_limited = true
 )]
 pub async fn get_table_record(
@@ -5519,6 +5528,7 @@ pub struct QueryTableRecordsInput {
     id = "query-table-records",
     display_name = r##"Query Table Records"##,
     description = r##"Queries records in a Zapier Table with optional filters, sorting, and pagination cursor."##,
+    summary = r##"Find rows in a Zapier table, filtered and sorted."##,
     rate_limited = true
 )]
 pub async fn query_table_records(
@@ -5593,6 +5603,7 @@ pub struct UpdateTableRecordsInput {
     id = "update-table-records",
     display_name = r##"Update Table Records"##,
     description = r##"Updates one or more records in a Zapier Table."##,
+    summary = r##"Change rows in a Zapier table."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5679,6 +5690,7 @@ pub struct CreateStoredActionInput {
     id = "create-stored-action",
     display_name = r##"Create Stored Action"##,
     description = r##"Creates a new Stored Action bound to an app connection and action key."##,
+    summary = r##"Save a Zapier action with its inputs to run later."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5723,6 +5735,7 @@ pub struct DeleteStoredActionInput {
     id = "delete-stored-action",
     display_name = r##"Delete Stored Action"##,
     description = r##"Deletes an existing Stored Action by ID."##,
+    summary = r##"Delete a saved Zapier action you no longer need."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5759,6 +5772,7 @@ pub struct GetStoredActionInput {
     id = "get-stored-action",
     display_name = r##"Get Stored Action"##,
     description = r##"Reads a single Stored Action configuration by ID."##,
+    summary = r##"Get how a saved Zapier action is set up."##,
     rate_limited = true
 )]
 pub async fn get_stored_action(
@@ -5910,6 +5924,7 @@ pub struct RunStoredActionInput {
     id = "run-stored-action",
     display_name = r##"Run Stored Action"##,
     description = r##"Asynchronously executes a Stored Action and returns its run ID."##,
+    summary = r##"Start a saved Zapier action and get a reference to its run."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5993,6 +6008,7 @@ pub struct UpdateStoredActionInput {
     id = "update-stored-action",
     display_name = r##"Update Stored Action"##,
     description = r##"Updates configuration or default inputs on an existing Stored Action."##,
+    summary = r##"Change the inputs of a saved Zapier action."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -6100,6 +6116,7 @@ pub struct CreateTableInput {
     id = "create-table",
     display_name = r##"Create Table"##,
     description = r##"Creates a new Zapier Table, view, or copy of an existing table."##,
+    summary = r##"Create a new Zapier table or a copy of one."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -6156,6 +6173,7 @@ pub struct DeleteTableInput {
     id = "delete-table",
     display_name = r##"Delete Table"##,
     description = r##"Deletes a Zapier Table or view by ID."##,
+    summary = r##"Delete a Zapier table or one of its views."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -6192,6 +6210,7 @@ pub struct GetTableInput {
     id = "get-table",
     display_name = r##"Get Table"##,
     description = r##"Reads a Zapier Table or view definition by ID."##,
+    summary = r##"Get how a Zapier table or view is set up."##,
     rate_limited = true
 )]
 pub async fn get_table(input: GetTableInput) -> Result<V2GetTableResponse, AgentError> {
@@ -6370,6 +6389,7 @@ pub struct UpdateTableInput {
     id = "update-table",
     display_name = r##"Update Table"##,
     description = r##"Updates metadata or options on an existing Zapier Table or view."##,
+    summary = r##"Rename a Zapier table or change its settings."##,
     side_effects = true,
     rate_limited = true
 )]

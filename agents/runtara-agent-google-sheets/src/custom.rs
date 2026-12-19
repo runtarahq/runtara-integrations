@@ -526,6 +526,7 @@ impl ReadRowsInput {
 #[capability(
     module = "google-sheets",
     display_name = "Read Rows",
+    summary = "Read the rows of a Google Sheet, labeled by its header row.",
     description = "Read a sheet's rows as records keyed by its header row, with each row's number; `next_start_row` continues a long sheet.",
     side_effects = false,
     rate_limited = true
@@ -966,6 +967,7 @@ fn appended(response: &Value, added_columns: Vec<String>) -> AppendRowsOutput {
 #[capability(
     module = "google-sheets",
     display_name = "Append Rows",
+    summary = "Add rows to the end of a Google Sheet, filled in by column name.",
     description = "Add rows after a sheet's table, each an object keyed by the header row's names; returns the rows' numbers. Not sent again after a timeout, so rows are never added twice.",
     side_effects = true,
     rate_limited = true
@@ -1245,6 +1247,7 @@ pub struct UpsertRowOutput {
 #[capability(
     module = "google-sheets",
     display_name = "Upsert Row",
+    summary = "Update the row whose key column holds the key's value, or append the row when none does.",
     description = "Update the row whose key column holds the key's value, or append the row when none does. Two runs at once can both append: it is no lock.",
     side_effects = true,
     rate_limited = true
@@ -1389,6 +1392,7 @@ pub fn delete_rows_requests(sheet_id: i64, rows: &[i64]) -> Result<Vec<Value>, A
 #[capability(
     module = "google-sheets",
     display_name = "Delete Rows",
+    summary = "Delete rows of a sheet by their numbers; the rows below move up.",
     description = "Delete rows of a sheet by their numbers; the rows below move up. Not sent again after a timeout, since it would delete other rows.",
     side_effects = true,
     rate_limited = true
@@ -1810,6 +1814,7 @@ pub fn spreadsheet_files(response: &Value) -> ListSpreadsheetsOutput {
 #[capability(
     module = "google-sheets",
     display_name = "List Spreadsheets",
+    summary = "List the spreadsheets the connected account can open, most recently changed first, optionally by name.",
     description = "List the spreadsheets the connected account can open, most recently changed first, optionally by name. Uses the Google Drive API (scope drive.metadata.readonly or drive).",
     side_effects = false,
     rate_limited = true

@@ -42,3 +42,10 @@ labels:
   additionaladdressvalidation: Additional Address Validation
   shipmentidentificationnumber: Shipment Identification Number
   trackingnumber: Tracking Number
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  LabelRecovery: "Get a UPS shipping label again, for sending or for returns."
+  Shipment: "Create a UPS shipment and get its shipping label."
+  VoidShipment: "Cancel a UPS shipment you already scheduled."

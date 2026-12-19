@@ -222,3 +222,25 @@ specs:
       - CreateMarketingList
       - UpdateMarketingList
       - DeleteMarketingList
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  activateTemplateVersion: "Make one version of an email template the one that gets sent."
+  addGlobalSuppressions: "Stop all emails to one or more addresses."
+  createList: "Create a new marketing contact list."
+  createTemplate: "Create a new email template."
+  createTemplateVersion: "Add a new version of an email template with its subject and content."
+  deleteContacts: "Delete marketing contacts, or all of them."
+  deleteList: "Delete a marketing contact list, and optionally its contacts."
+  getContact: "Get the details of a marketing contact."
+  getGlobalSuppression: "Check whether an email address is blocked from all emails."
+  getTemplate: "Get an email template and its versions."
+  listBounces: "List email addresses whose emails bounced."
+  listGlobalSuppressions: "List addresses that unsubscribed from all emails."
+  listLists: "List your marketing contact lists."
+  searchContacts: "Find marketing contacts that match a search."
+  updateList: "Rename a marketing contact list."
+  updateTemplate: "Rename one of your saved SendGrid email templates."
+  upsertContacts: "Add or update marketing contacts and put them on lists."
+  listTemplates: "List your SendGrid email templates."

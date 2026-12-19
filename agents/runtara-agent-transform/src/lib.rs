@@ -71,6 +71,7 @@ pub struct ToJsonStringOutput {
 #[capability(
     module = "transform",
     display_name = "From JSON String",
+    summary = "Turn data written as text into structured values.",
     description = "Parse a JSON string into a structured value",
     errors(permanent("TRANSFORM_JSON_PARSE_ERROR", "Failed to parse JSON string"),)
 )]
@@ -91,6 +92,7 @@ pub fn from_json_string(input: FromJsonStringInput) -> Result<Value, AgentError>
 #[capability(
     module = "transform",
     display_name = "To JSON String",
+    summary = "Turn a value into text that other systems can read.",
     description = "Convert a value to a JSON string",
     errors(permanent("TRANSFORM_JSON_SERIALIZE_ERROR", "Failed to serialize value to JSON"),)
 )]

@@ -33,3 +33,15 @@ operations:
   - UpdateOrganization
   - ListGroups
   - ListTicketFields
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  CreateOrganization: "Add a new organization with a unique name to Zendesk."
+  DeleteTicket: "Delete a support ticket from Zendesk."
+  ListGroups: "List the groups of agents in your Zendesk account."
+  ShowCurrentUser: "Get the details of the Zendesk user you are signed in as."
+  ShowOrganization: "Get the details of an organization in Zendesk."
+  ShowUser: "Get the details of a person in your Zendesk account."
+  UpdateOrganization: "Change the details of an organization in Zendesk."
+  CreateOrUpdateUser: "Add a Zendesk user, or update them if they already exist."

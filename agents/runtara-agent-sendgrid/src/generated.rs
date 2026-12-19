@@ -1629,6 +1629,7 @@ pub struct ListBouncesInput {
     id = "list-bounces",
     display_name = r##"List Bounces"##,
     description = r##"Lists bounced email addresses with optional `start_time` / `end_time` Unix timestamps, `email` filter, `limit`, and `offset`."##,
+    summary = r##"List email addresses whose emails bounced."##,
     rate_limited = true
 )]
 pub async fn list_bounces(input: ListBouncesInput) -> Result<Vec<BounceResponse>, AgentError> {
@@ -1680,6 +1681,7 @@ pub struct DeleteContactsInput {
     id = "delete-contacts",
     display_name = r##"Delete Contacts"##,
     description = r##"Asynchronously deletes Marketing Campaigns contacts by comma-separated `ids` (or all contacts when `delete_all_contacts` is `true`). Returns a `job_id`."##,
+    summary = r##"Delete marketing contacts, or all of them."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1717,6 +1719,7 @@ pub struct GetContactInput {
     id = "get-contact",
     display_name = r##"Get Contact"##,
     description = r##"Reads a single Marketing Campaigns contact by its `id`."##,
+    summary = r##"Get the details of a marketing contact."##,
     rate_limited = true
 )]
 pub async fn get_contact(input: GetContactInput) -> Result<ContactDetails3, AgentError> {
@@ -1829,6 +1832,7 @@ pub struct SearchContactsInput {
     id = "search-contacts",
     display_name = r##"Search Contacts"##,
     description = r##"Searches Marketing Campaigns contacts using SendGrid's SGQL `query` syntax (for example `email LIKE '%@example.com'`)."##,
+    summary = r##"Find marketing contacts that match a search."##,
     rate_limited = true
 )]
 pub async fn search_contacts(
@@ -1872,6 +1876,7 @@ pub struct UpsertContactsInput {
     id = "upsert-contacts",
     display_name = r##"Upsert Contacts"##,
     description = r##"Asynchronously creates or updates Marketing Campaigns contacts and optionally assigns them to `list_ids`. Returns a `job_id`."##,
+    summary = r##"Add or update marketing contacts and put them on lists."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -1925,6 +1930,7 @@ pub struct AddGlobalSuppressionsInput {
     id = "add-global-suppressions",
     display_name = r##"Add Global Suppressions"##,
     description = r##"Adds one or more email addresses (`recipient_emails`) to the global suppression list."##,
+    summary = r##"Stop all emails to one or more addresses."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2029,6 +2035,7 @@ pub struct GetGlobalSuppressionInput {
     id = "get-global-suppression",
     display_name = r##"Get Global Suppression"##,
     description = r##"Checks whether an email address is on the global suppression list; returns an empty object when the address is not suppressed."##,
+    summary = r##"Check whether an email address is blocked from all emails."##,
     rate_limited = true
 )]
 pub async fn get_global_suppression(
@@ -2108,6 +2115,7 @@ pub struct ListGlobalSuppressionsInput {
     id = "list-global-suppressions",
     display_name = r##"List Global Suppressions"##,
     description = r##"Lists globally unsubscribed email addresses with optional `start_time` / `end_time`, `email` filter, `limit`, and `offset`."##,
+    summary = r##"List addresses that unsubscribed from all emails."##,
     rate_limited = true
 )]
 pub async fn list_global_suppressions(
@@ -2151,6 +2159,7 @@ pub struct CreateListInput {
     id = "create-list",
     display_name = r##"Create Marketing List"##,
     description = r##"Creates a new Marketing Campaigns contact list with the given `name`."##,
+    summary = r##"Create a new marketing contact list."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2198,6 +2207,7 @@ pub struct DeleteListInput {
     id = "delete-list",
     display_name = r##"Delete Marketing List"##,
     description = r##"Deletes a Marketing Campaigns contact list by `id`. Set `delete_contacts` to `true` to also asynchronously delete the list's contacts."##,
+    summary = r##"Delete a marketing contact list, and optionally its contacts."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2242,6 +2252,7 @@ pub struct ListListsInput {
     id = "list-lists",
     display_name = r##"List Marketing Lists"##,
     description = r##"Lists Marketing Campaigns contact lists with optional `page_size` and `page_token`."##,
+    summary = r##"List your marketing contact lists."##,
     rate_limited = true
 )]
 pub async fn list_lists(input: ListListsInput) -> Result<ListLists200Response, AgentError> {
@@ -2285,6 +2296,7 @@ pub struct UpdateListInput {
     id = "update-list",
     display_name = r##"Update Marketing List"##,
     description = r##"Renames an existing Marketing Campaigns contact list by `id`."##,
+    summary = r##"Rename a marketing contact list."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2398,6 +2410,7 @@ pub struct CreateTemplateInput {
     id = "create-template",
     display_name = r##"Create Template"##,
     description = r##"Creates a new transactional template (`generation`: `dynamic` or `legacy`)."##,
+    summary = r##"Create a new email template."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2496,6 +2509,7 @@ pub struct GetTemplateInput {
     id = "get-template",
     display_name = r##"Get Template"##,
     description = r##"Reads a single transactional template and its versions by `template_id`."##,
+    summary = r##"Get an email template and its versions."##,
     rate_limited = true
 )]
 pub async fn get_template(input: GetTemplateInput) -> Result<TransactionalTemplate, AgentError> {
@@ -2565,6 +2579,7 @@ pub struct ListTemplatesInput {
     id = "list-templates",
     display_name = r##"List Templates"##,
     description = r##"Lists transactional email templates (legacy and/or dynamic). Pass `page_size` (1-200) and optionally `generations` (`legacy`, `dynamic`, or `legacy,dynamic`) and `page_token`."##,
+    summary = r##"List your SendGrid email templates."##,
     rate_limited = true
 )]
 pub async fn list_templates(
@@ -2619,6 +2634,7 @@ pub struct UpdateTemplateInput {
     id = "update-template",
     display_name = r##"Update Template"##,
     description = r##"Renames an existing transactional template by `template_id`."##,
+    summary = r##"Rename one of your saved SendGrid email templates."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2677,6 +2693,7 @@ pub struct ActivateTemplateVersionInput {
     id = "activate-template-version",
     display_name = r##"Activate Template Version"##,
     description = r##"Marks a specific template version as the active version for `template_id`."##,
+    summary = r##"Make one version of an email template the one that gets sent."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2788,6 +2805,7 @@ pub struct CreateTemplateVersionInput {
     id = "create-template-version",
     display_name = r##"Create Template Version"##,
     description = r##"Creates a new version of a transactional template with `name`, `subject`, `html_content`, `plain_content`, and optional `active` (`1` active, `0` inactive)."##,
+    summary = r##"Add a new version of an email template with its subject and content."##,
     side_effects = true,
     rate_limited = true
 )]

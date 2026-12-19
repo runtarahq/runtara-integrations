@@ -458,6 +458,7 @@ pub struct ListObjectPropertiesOutput {
 #[capability(
     module = "hubspot",
     display_name = "List Object Properties",
+    summary = "List the fields HubSpot keeps for contacts, companies or deals.",
     description = "Read all property definitions for a HubSpot CRM object type"
 )]
 pub async fn list_object_properties(
@@ -529,6 +530,7 @@ pub struct GetObjectPropertyOutput {
 #[capability(
     module = "hubspot",
     display_name = "Get Object Property",
+    summary = "Get one of the fields HubSpot keeps for contacts, companies or deals.",
     description = "Read one property definition for a HubSpot CRM object type"
 )]
 pub async fn get_object_property(
@@ -665,6 +667,7 @@ pub struct GetContactOutput {
 #[capability(
     module = "hubspot",
     display_name = "Get Contact",
+    summary = "Get one HubSpot contact by its record or email address.",
     description = "Retrieve a single contact by ID or email"
 )]
 pub async fn get_contact(input: GetContactInput) -> Result<GetContactOutput, AgentError> {
@@ -791,6 +794,7 @@ pub struct DeleteContactOutput {
 #[capability(
     module = "hubspot",
     display_name = "Delete Contact",
+    summary = "Archive a contact in your HubSpot account.",
     description = "Archive (soft-delete) a contact by ID",
     side_effects = true
 )]
@@ -869,6 +873,7 @@ pub struct SearchContactsOutput {
 #[capability(
     module = "hubspot",
     display_name = "Search Contacts",
+    summary = "Find HubSpot contacts by words or by the conditions you choose.",
     description = "Search contacts using filters, full-text query, or both"
 )]
 pub async fn search_contacts(
@@ -987,6 +992,7 @@ pub struct GetCompanyOutput {
 #[capability(
     module = "hubspot",
     display_name = "Get Company",
+    summary = "Get one company from your HubSpot account.",
     description = "Retrieve a single company by ID"
 )]
 pub async fn get_company(input: GetCompanyInput) -> Result<GetCompanyOutput, AgentError> {
@@ -1108,6 +1114,7 @@ pub struct DeleteCompanyOutput {
 #[capability(
     module = "hubspot",
     display_name = "Delete Company",
+    summary = "Archive a company in your HubSpot account.",
     description = "Archive (soft-delete) a company by ID",
     side_effects = true
 )]
@@ -1180,6 +1187,7 @@ pub struct SearchCompaniesOutput {
 #[capability(
     module = "hubspot",
     display_name = "Search Companies",
+    summary = "Find HubSpot companies by words or by the conditions you choose.",
     description = "Search companies using filters, full-text query, or both"
 )]
 pub async fn search_companies(
@@ -1298,6 +1306,7 @@ pub struct GetDealOutput {
 #[capability(
     module = "hubspot",
     display_name = "Get Deal",
+    summary = "Get one deal from your HubSpot account.",
     description = "Retrieve a single deal by ID"
 )]
 pub async fn get_deal(input: GetDealInput) -> Result<GetDealOutput, AgentError> {
@@ -1413,6 +1422,7 @@ pub struct DeleteDealOutput {
 #[capability(
     module = "hubspot",
     display_name = "Delete Deal",
+    summary = "Archive a deal in your HubSpot account.",
     description = "Archive (soft-delete) a deal by ID",
     side_effects = true
 )]
@@ -1485,6 +1495,7 @@ pub struct SearchDealsOutput {
 #[capability(
     module = "hubspot",
     display_name = "Search Deals",
+    summary = "Find HubSpot deals by words or by the conditions you choose.",
     description = "Search deals using filters, full-text query, or both"
 )]
 pub async fn search_deals(input: SearchDealsInput) -> Result<SearchDealsOutput, AgentError> {
@@ -1601,6 +1612,7 @@ pub struct GetQuoteOutput {
 #[capability(
     module = "hubspot",
     display_name = "Get Quote",
+    summary = "Get one quote from your HubSpot account.",
     description = "Retrieve a single quote by ID"
 )]
 pub async fn get_quote(input: GetQuoteInput) -> Result<GetQuoteOutput, AgentError> {
@@ -1681,6 +1693,7 @@ pub struct UpdateQuoteOutput {
 #[capability(
     module = "hubspot",
     display_name = "Update Quote",
+    summary = "Change the details or status of a quote in HubSpot.",
     description = "Update a quote's properties — use hs_status to change quote status",
     side_effects = true
 )]
@@ -1716,6 +1729,7 @@ pub struct DeleteQuoteOutput {
 #[capability(
     module = "hubspot",
     display_name = "Delete Quote",
+    summary = "Archive a quote in your HubSpot account.",
     description = "Archive (soft-delete) a quote by ID",
     side_effects = true
 )]
@@ -1788,6 +1802,7 @@ pub struct SearchQuotesOutput {
 #[capability(
     module = "hubspot",
     display_name = "Search Quotes",
+    summary = "Find HubSpot quotes by words or by the conditions you choose.",
     description = "Search quotes using filters, full-text query, or both"
 )]
 pub async fn search_quotes(input: SearchQuotesInput) -> Result<SearchQuotesOutput, AgentError> {
@@ -1918,6 +1933,7 @@ pub struct GetLineItemOutput {
 #[capability(
     module = "hubspot",
     display_name = "Get Line Item",
+    summary = "Get one line item from your HubSpot account.",
     description = "Retrieve a single line item by ID"
 )]
 pub async fn get_line_item(input: GetLineItemInput) -> Result<GetLineItemOutput, AgentError> {
@@ -2053,6 +2069,7 @@ pub struct DeleteLineItemOutput {
 #[capability(
     module = "hubspot",
     display_name = "Delete Line Item",
+    summary = "Archive a line item in your HubSpot account.",
     description = "Archive (soft-delete) a line item by ID",
     side_effects = true
 )]
@@ -2127,6 +2144,7 @@ pub struct SearchLineItemsOutput {
 #[capability(
     module = "hubspot",
     display_name = "Search Line Items",
+    summary = "Find HubSpot line items by words or by the conditions you choose.",
     description = "Search line items using filters, full-text query, or both"
 )]
 pub async fn search_line_items(
@@ -2239,6 +2257,7 @@ pub struct GetOwnerOutput {
 #[capability(
     module = "hubspot",
     display_name = "Get Owner",
+    summary = "Get one record owner from your HubSpot account.",
     description = "Retrieve a single owner by ID"
 )]
 pub async fn get_owner(input: GetOwnerInput) -> Result<GetOwnerOutput, AgentError> {
@@ -2336,6 +2355,7 @@ pub struct GetPipelineOutput {
 #[capability(
     module = "hubspot",
     display_name = "Get Pipeline",
+    summary = "Get a HubSpot pipeline with all its stages.",
     description = "Retrieve a specific pipeline with all its stages"
 )]
 pub async fn get_pipeline(input: GetPipelineInput) -> Result<GetPipelineOutput, AgentError> {
@@ -2457,6 +2477,7 @@ pub struct ListAssociationsOutput {
 #[capability(
     module = "hubspot",
     display_name = "List Associations",
+    summary = "List what a HubSpot record is linked to, such as a contact's companies.",
     description = "List all associations from one object to another type (e.g. all companies for a contact)"
 )]
 pub async fn list_associations(

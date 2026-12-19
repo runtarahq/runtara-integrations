@@ -74,3 +74,12 @@ operations:
   - pins_add
   - pins_remove
   - auth_test
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  chat_getPermalink: "Get a link to a Slack message."
+  chat_update: "Change the text of a Slack message."
+  conversations_info: "Get the details of a Slack channel or conversation."
+  conversations_members: "List the members of a Slack channel or conversation."
+  conversations_replies: "Get the replies in a Slack thread."

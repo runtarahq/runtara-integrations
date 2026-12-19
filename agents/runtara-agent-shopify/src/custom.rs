@@ -236,6 +236,7 @@ pub struct ListAllProductsOutput {
     module = "shopify",
     rate_limited = true,
     display_name = "List All Products",
+    summary = "List every product in your Shopify store that matches a search.",
     description = "Lists every product matching a search, reading page after page until there are no more or `limit` is reached."
 )]
 pub async fn list_all_products(
@@ -336,6 +337,7 @@ pub struct ListAllOrdersOutput {
     module = "shopify",
     rate_limited = true,
     display_name = "List All Orders",
+    summary = "List every order in your Shopify store that matches a search.",
     description = "Lists every order matching a search, reading page after page until there are no more or `limit` is reached."
 )]
 pub async fn list_all_orders(input: ListAllOrdersInput) -> Result<ListAllOrdersOutput, AgentError> {
@@ -443,6 +445,7 @@ pub fn pick_variant(
     module = "shopify",
     rate_limited = true,
     display_name = "Get Variant by SKU",
+    summary = "Finds the product variant with a SKU, and by default its product too.",
     description = "Finds the product variant with a SKU, and by default its product too. Fails with SHOPIFY_NOT_FOUND when no variant has it."
 )]
 pub async fn get_variant_by_sku(
@@ -972,6 +975,7 @@ pub fn adjust_inventory_request(input: &AdjustInventoryInput) -> Result<kit::Req
     module = "shopify",
     rate_limited = true,
     display_name = "Set Inventory",
+    summary = "Set how many units of items are in stock at your locations.",
     description = "Sets inventory quantities (`available` or `on_hand`) of inventory items at locations, any number in one request. With `compareQuantity`, Shopify refuses a change if the current quantity differs.",
     side_effects = true
 )]
@@ -987,6 +991,7 @@ pub async fn set_inventory(input: SetInventoryInput) -> Result<InventoryUpdateOu
     module = "shopify",
     rate_limited = true,
     display_name = "Adjust Inventory",
+    summary = "Add to or take away from stock counts at your Shopify locations.",
     description = "Adds to or subtracts from inventory quantities of inventory items at locations, any number in one request.",
     side_effects = true
 )]
@@ -1070,6 +1075,7 @@ pub struct ReplaceProductImagesOutput {
     module = "shopify",
     rate_limited = true,
     display_name = "Replace Product Images",
+    summary = "Replaces a product's media with new images, in order.",
     description = "Replaces a product's media with new images, in order. The old media is taken off this product only; the files stay in the store.",
     side_effects = true
 )]
@@ -1531,6 +1537,7 @@ async fn fulfillment_orders(
     module = "shopify",
     rate_limited = true,
     display_name = "Fulfill Order by SKU",
+    summary = "Fulfills quantities of SKUs of an order from its open fulfillment orders, one fulfillment per location.",
     description = "Fulfills quantities of SKUs of an order from its open fulfillment orders, one fulfillment per location. A SKU that cannot be fulfilled in full is listed in `unfulfilled`. When the first fulfillment fails nothing was fulfilled, and the step can run again. When a later one fails, the step fails with SHOPIFY_PARTIALLY_FULFILLED, which lists what was fulfilled, and is not run again: that would fulfill those units twice.",
     side_effects = true
 )]
@@ -1721,6 +1728,7 @@ pub struct BulkSetProductsResult {
     module = "shopify",
     rate_limited = true,
     display_name = "Bulk Set Products",
+    summary = "Create or update many Shopify products at once, one by one.",
     description = "Creates or updates products, one `set-product` request each, and reports each one. A product that fails does not stop the others.",
     side_effects = true
 )]
@@ -1806,6 +1814,7 @@ pub struct BulkUpdateProductsResult {
     module = "shopify",
     rate_limited = true,
     display_name = "Bulk Update Products",
+    summary = "Update many Shopify products at once and report on each.",
     description = "Updates products, one `update-product` request each, and reports each one. A product that fails does not stop the others.",
     side_effects = true
 )]
@@ -1895,6 +1904,7 @@ pub struct BulkUpdateVariantsResult {
     module = "shopify",
     rate_limited = true,
     display_name = "Bulk Update Variants",
+    summary = "Change prices, SKUs and more for variants of many products at once.",
     description = "Updates variants of several products (prices, compare-at prices, barcodes, cost, weight, SKU…), one `update-variants` request per product, and reports each product. A product that fails does not stop the others.",
     side_effects = true
 )]

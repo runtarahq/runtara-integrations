@@ -16,3 +16,8 @@ operations:
   - addDeal
   - updateDeal
   - deleteDeal
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  updateDeal: "Change the details of a deal."

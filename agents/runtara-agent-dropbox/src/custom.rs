@@ -252,6 +252,7 @@ impl UploadFileInput {
 #[capability(
     module = "dropbox",
     display_name = "Upload File",
+    summary = "Upload a file or text to your Dropbox.",
     description = "Upload a file to Dropbox via `content.dropboxapi.com` (base64 by default, or UTF-8 text when `is_base64` is false).",
     side_effects = true,
     rate_limited = true
@@ -404,6 +405,7 @@ pub fn map_download_error(err: AgentError, limit: usize) -> AgentError {
 #[capability(
     module = "dropbox",
     display_name = "Download File",
+    summary = "Download a file from your Dropbox, up to 5 MiB, with its details.",
     description = "Download a file from Dropbox via `content.dropboxapi.com` (up to 5 MiB). Returns base64 content by default (or UTF-8 text when `as_text` is true) plus file metadata.",
     side_effects = false,
     rate_limited = true
@@ -598,6 +600,7 @@ pub fn list_all_first_page_input(input: &ListAllFilesInput, max_entries: usize) 
 #[capability(
     module = "dropbox",
     display_name = "List All Files",
+    summary = "List every file and folder inside a Dropbox folder.",
     description = "List all files and folders in a Dropbox folder by automatically paging `list-folder` and `list-folder-continue` up to `max_entries` (default 1000).",
     side_effects = false,
     rate_limited = true
@@ -751,6 +754,7 @@ impl DownloadToBlobInput {
 
 #[capability(
     id = "download-to-blob",
+    summary = "Save a file from your Dropbox so later steps can use it.",
     module = "dropbox",
     display_name = "Download to BlobRef",
     description = "Stream a Dropbox file directly into Runtara BlobStore on the host via `content.dropboxapi.com` without buffering bytes in WASM memory, returning an opaque BlobRef and file metadata.",
@@ -945,6 +949,7 @@ impl UploadFromBlobInput {
 
 #[capability(
     id = "upload-from-blob",
+    summary = "Upload a saved file to your Dropbox.",
     module = "dropbox",
     display_name = "Upload From BlobRef",
     description = "Stream a stored BlobRef directly to Dropbox via `content.dropboxapi.com` on the host without buffering file bytes in WASM memory.",

@@ -383,6 +383,7 @@ pub struct ReadInput {
 
 #[capability(
     id = "read",
+    summary = "Read the details of chosen records in your Odoo.",
     module = "odoo",
     display_name = "Read Records",
     description = "Read the fields of records by their ids"
@@ -616,6 +617,7 @@ pub struct UnlinkInput {
 
 #[capability(
     id = "unlink",
+    summary = "Delete chosen records from your Odoo.",
     module = "odoo",
     display_name = "Delete Records",
     description = "Delete records by their ids",
@@ -690,6 +692,7 @@ pub struct CallMethodOutput {
 
 #[capability(
     id = "call-method",
+    summary = "Run a business action in Odoo, such as confirming an order.",
     module = "odoo",
     display_name = "Call a Method",
     description = "Call a public method of a model, such as a business action (action_confirm)",

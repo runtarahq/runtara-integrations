@@ -5597,7 +5597,8 @@ pub struct ChatGetPermalinkInput {
     module = "slack-web-api",
     id = "chat-get-permalink",
     display_name = r##"Chat Get Permalink"##,
-    description = r##"Retrieve a permalink URL for a specific extant message"##
+    description = r##"Retrieve a permalink URL for a specific extant message"##,
+    summary = r##"Get a link to a Slack message."##
 )]
 pub async fn chat_get_permalink(
     input: ChatGetPermalinkInput,
@@ -6117,6 +6118,7 @@ pub struct ChatUpdateInput {
     id = "chat-update",
     display_name = r##"Chat Update"##,
     description = r##"Updates a message."##,
+    summary = r##"Change the text of a Slack message."##,
     side_effects = true
 )]
 pub async fn chat_update(input: ChatUpdateInput) -> Result<ChatUpdateSuccessSchema, AgentError> {
@@ -6411,7 +6413,8 @@ pub struct ConversationsInfoInput {
     module = "slack-web-api",
     id = "conversations-info",
     display_name = r##"Conversations Info"##,
-    description = r##"Retrieve information about a conversation."##
+    description = r##"Retrieve information about a conversation."##,
+    summary = r##"Get the details of a Slack channel or conversation."##
 )]
 pub async fn conversations_info(
     input: ConversationsInfoInput,
@@ -6660,7 +6663,8 @@ pub struct ConversationsMembersInput {
     module = "slack-web-api",
     id = "conversations-members",
     display_name = r##"Conversations Members"##,
-    description = r##"Retrieve members of a conversation."##
+    description = r##"Retrieve members of a conversation."##,
+    summary = r##"List the members of a Slack channel or conversation."##
 )]
 pub async fn conversations_members(
     input: ConversationsMembersInput,
@@ -6838,7 +6842,8 @@ pub struct ConversationsRepliesInput {
     module = "slack-web-api",
     id = "conversations-replies",
     display_name = r##"Conversations Replies"##,
-    description = r##"Retrieve a thread of messages posted to a conversation"##
+    description = r##"Retrieve a thread of messages posted to a conversation"##,
+    summary = r##"Get the replies in a Slack thread."##
 )]
 pub async fn conversations_replies(
     input: ConversationsRepliesInput,

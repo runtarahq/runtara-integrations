@@ -2704,6 +2704,7 @@ pub struct GetCustomerInput {
     id = "get-customer",
     display_name = r##"Get a Customer"##,
     description = r##"Retrieve a customer by its ID. You can expand the customer's relations or select the fields that should be returned."##,
+    summary = r##"Get a customer's details from your Medusa store."##,
     rate_limited = true
 )]
 pub async fn get_customer(input: GetCustomerInput) -> Result<AdminCustomerResponse, AgentError> {
@@ -2847,6 +2848,7 @@ pub struct ConvertDraftOrderInput {
     id = "convert-draft-order",
     display_name = r##"Convert a Draft Order to an Order"##,
     description = r##"Convert a draft order to an order. This will finalize the draft order and create a new order with the same details."##,
+    summary = r##"Finalise a draft order and turn it into a real order."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3002,6 +3004,7 @@ pub struct CreateDraftOrderInput {
     id = "create-draft-order",
     display_name = r##"Create Draft Order"##,
     description = r##"Create a draft order. This creates an order with the `is_draft_order` property enabled. You can later convert the draft order to an order."##,
+    summary = r##"Create a draft order."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3062,6 +3065,7 @@ without prefix it will replace the entire default fields."##
     id = "get-draft-order",
     display_name = r##"Get a Draft Order"##,
     description = r##"Retrieve a draft order by its ID. You can expand the draft order's relations or select the fields that should be returned using the query parameters."##,
+    summary = r##"Get the details of a draft order."##,
     rate_limited = true
 )]
 pub async fn get_draft_order(
@@ -3133,6 +3137,7 @@ pub struct ListInventoryLevelsInput {
     id = "list-inventory-levels",
     display_name = r##"List Inventory Levels"##,
     description = r##"Retrieve a list of inventory levels associated with an inventory item. The inventory levels can be filtered by fields like `location_id`. The inventory levels can also be paginated."##,
+    summary = r##"List how much stock of an item you have at each location."##,
     rate_limited = true
 )]
 pub async fn list_inventory_levels(
@@ -3210,6 +3215,7 @@ pub struct UpdateInventoryLevelInput {
     id = "update-inventory-level",
     display_name = r##"Update an Inventory Level of an Inventory Item"##,
     description = r##"Updates the details of an inventory item's inventory level using its associated location ID."##,
+    summary = r##"Change an inventory item's stock at a location."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3274,6 +3280,7 @@ pub struct CancelOrderInput {
 
 - The order has fulfillments that aren't canceled.
 "##,
+    summary = r##"Cancel an order."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3596,6 +3603,7 @@ pub struct GetOrderInput {
     id = "get-order",
     display_name = r##"Get an Order"##,
     description = r##"Retrieve an order by its ID. You can expand the order's relations or select the fields that should be returned."##,
+    summary = r##"Get the details of an order."##,
     rate_limited = true
 )]
 pub async fn get_order(input: GetOrderInput) -> Result<AdminOrderResponse, AgentError> {
@@ -3748,6 +3756,7 @@ pub struct UpdateOrderInput {
     description = r##"Update an order's details.
 
 Updating the order's shipping or billing address doesn't recalculate the order's taxes or totals; the existing tax lines are preserved as-is. You also can't change the address's `country_code`."##,
+    summary = r##"Update an order's details."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3803,6 +3812,7 @@ pub struct CapturePaymentInput {
     id = "capture-payment",
     display_name = r##"Capture Payment"##,
     description = r##"Capture an amount of a payment. This uses the `capturePayment` method of the payment provider associated with the payment's collection."##,
+    summary = r##"Capture an amount of a payment."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3847,6 +3857,7 @@ pub struct GetPaymentInput {
     id = "get-payment",
     display_name = r##"Get a Payment"##,
     description = r##"Retrieve a payment by its ID. You can expand the payment's relations or select the fields that should be returned."##,
+    summary = r##"Get the details of a payment."##,
     rate_limited = true
 )]
 pub async fn get_payment(input: GetPaymentInput) -> Result<AdminPaymentResponse, AgentError> {
@@ -3917,6 +3928,7 @@ pub struct RefundPaymentInput {
     id = "refund-payment",
     display_name = r##"Refund Payment"##,
     description = r##"Refund an amount of a payment. This uses the `refundPayment` method of the payment provider associated with the payment's collection."##,
+    summary = r##"Refund an amount of a payment."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4232,6 +4244,7 @@ pub struct GetProductInput {
     id = "get-product",
     display_name = r##"Get a Product"##,
     description = r##"Retrieve a product by its ID. You can expand the product's relations or select the fields that should be returned."##,
+    summary = r##"Get the details of a product."##,
     rate_limited = true
 )]
 pub async fn get_product(input: GetProductInput) -> Result<AdminProductResponse, AgentError> {
@@ -4336,6 +4349,7 @@ pub struct ListProductVariantsInput {
     id = "list-product-variants",
     display_name = r##"List Variants of a Product"##,
     description = r##"Retrieve a list of variants in a product. The variants can be filtered by fields like FILTER FIELDS. The variants can also be paginated."##,
+    summary = r##"List the variants of a product, such as sizes or colors."##,
     rate_limited = true
 )]
 pub async fn list_product_variants(
@@ -4578,6 +4592,7 @@ pub struct UpdateProductInput {
     id = "update-product",
     display_name = r##"Update a Product"##,
     description = r##"Update a product's details. If you pass `variants` in the request body, they replace the product's full variant list, and existing variants that aren't included are deleted."##,
+    summary = r##"Update a product's details."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4898,6 +4913,7 @@ pub struct ListStockLocationsInput {
     id = "list-stock-locations",
     display_name = r##"List Stock Locations"##,
     description = r##"Retrieve a list of stock locations. The stock locations can be filtered by fields such as `id`. The stock locations can also be sorted or paginated."##,
+    summary = r##"List the places you keep stock."##,
     rate_limited = true
 )]
 pub async fn list_stock_locations(

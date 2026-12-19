@@ -12055,6 +12055,7 @@ Use `CollectionAddProducts` to:
 The mutation processes multiple product additions and returns success status along with any errors encountered during the operation. Products are added to the collection while preserving existing collection settings.
 
 Learn more about collection management."##,
+    summary = r##"Add products to a collection in your store."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -12125,6 +12126,7 @@ pub struct AddTagsInput {
 Tags help merchants organize and filter resources. See the `tags` argument for supported input formats.
 
 Learn more about using tags to organize subscription orders."##,
+    summary = r##"Add tags to a product, order or customer."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -12257,6 +12259,7 @@ After you cancel an order, you can still make limited updates to certain fields 
 For partial refunds or more complex refund scenarios on active orders, such as refunding only specific line items while keeping the rest of the order fulfilled, consider using the `refundCreate` mutation instead of full order cancellation.
 
 Learn how to build apps that integrate with order management and fulfillment processes."##,
+    summary = r##"Cancels an order, with options for refunding, restocking inventory, and customer notification."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -12363,6 +12366,7 @@ You can complete a draft order with different payment scenarios:
 > Note:
 > When completing a draft order, inventory is committed
 for the items in the order. This means the items will no longer be available for other customers to purchase. Make sure to verify inventory availability before completing the draft order."##,
+    summary = r##"Completes a draft order and converts it into a regular order."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -12530,6 +12534,7 @@ Define membership with `sources` on the `collection` argument (`CollectionCreate
 use the `publishablePublish` mutation after creation.
 
 Learn more about using metafields with collection conditions."##,
+    summary = r##"Create a collection to group products in your store."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -12874,6 +12879,7 @@ After creating a draft order, you can:
 > However, you can reserve inventory using the `reserveInventoryUntil` input.
 
 A staff member needs the `apply_discounts_to_draft_orders` permission to add discounts."##,
+    summary = r##"Create a draft order to send to a customer or finish later."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -13054,6 +13060,7 @@ pub struct CreateFulfillmentInput {
 Use this mutation to mark items as fulfilled when they're ready to ship. You can specify tracking information, customer notification preferences, and which `FulfillmentOrderLineItem` objects to fulfill from each fulfillment order. If you don't specify line items, then the mutation fulfills all items in the fulfillment order.
 
 Learn more about building fulfillment solutions."##,
+    summary = r##"Mark the items of an order as fulfilled, ready to ship."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -13232,6 +13239,7 @@ Used to update a single product, such as changing the product's title, descripti
 Used to perform multiple operations on products, such as creating or modifying product options and variants.
 
 Learn more about the product model and adding product data."##,
+    summary = r##"Add a new product to your store."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -13363,6 +13371,7 @@ You can also specifically manage product options through related mutations:
 - `productOptionsDelete`
 
 Learn more about the product model and adding product data."##,
+    summary = r##"Add variants, such as sizes or colors, to a product."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -13467,6 +13476,7 @@ Delete specific variants while keeping the product.
 Delete the choices available for a product, such as size, color, or material.
 
 Learn more about the product model."##,
+    summary = r##"Permanently remove a product and its variants from your store."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -13523,6 +13533,7 @@ pub struct DeleteVariantsInput {
     id = "delete-variants",
     display_name = r##"Delete Variants"##,
     description = r##"Deletes multiple variants in a single `Product`. Specify the product ID and an array of variant IDs to remove variants in bulk. You can call this mutation directly or through the `bulkOperationRunMutation` mutation. Returns the updated product and any `UserError` objects."##,
+    summary = r##"Remove several variants of a product at once."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -13709,6 +13720,7 @@ Use the `order` query to retrieve information associated with the following proc
 You can only retrieve the last 60 days worth of orders from a store by default. If you want to access older orders, then you need to request access to all orders.
 
 For large order datasets, consider using bulk operations. Bulk operations handle pagination automatically and allow you to retrieve data asynchronously without being constrained by API rate limits. Learn more about creating orders and building order management apps."##,
+    summary = r##"Get an order with the fulfillment work still to be done for it."##,
     rate_limited = true
 )]
 pub async fn get_fulfillment_orders(
@@ -13823,6 +13835,7 @@ Use the `productVariant` query when you need to:
 - Manage product variants that are part of a bundle or selling plan.
 
 Learn more about working with Shopify's product model."##,
+    summary = r##"Get how much stock of a product variant you have at each location."##,
     rate_limited = true
 )]
 pub async fn get_inventory_levels(
@@ -13910,6 +13923,7 @@ Use the `order` query to retrieve information associated with the following proc
 You can only retrieve the last 60 days worth of orders from a store by default. If you want to access older orders, then you need to request access to all orders.
 
 For large order datasets, consider using bulk operations. Bulk operations handle pagination automatically and allow you to retrieve data asynchronously without being constrained by API rate limits. Learn more about creating orders and building order management apps."##,
+    summary = r##"Get an order from your store with its items, customer and payments."##,
     rate_limited = true
 )]
 pub async fn get_order(input: GetOrderInput) -> Result<GetOrderResult, AgentError> {
@@ -14154,6 +14168,7 @@ Use the `product` query when you need to:
 - Manage product variants and product options.
 
 Learn more about working with Shopify's product model."##,
+    summary = r##"Get a product from your store with its details."##,
     rate_limited = true
 )]
 pub async fn get_product(input: GetProductInput) -> Result<GetProductResult, AgentError> {
@@ -14321,6 +14336,7 @@ Use the `productVariant` query when you need to:
 - Manage product variants that are part of a bundle or selling plan.
 
 Learn more about working with Shopify's product model."##,
+    summary = r##"Get one version of a product, such as a size or colour, with its price."##,
     rate_limited = true
 )]
 pub async fn get_variant(input: GetVariantInput) -> Result<GetVariantResult, AgentError> {
@@ -14483,6 +14499,7 @@ You can apply one or more filters to a query. Learn more about Shopify API searc
     id = "list-customers",
     display_name = r##"List Customers"##,
     description = r##"Returns a list of customers in your Shopify store, including key information such as name, email, location, and purchase history. Use this query to segment your audience, personalize marketing campaigns, or analyze customer behavior by applying filters based on location, order history, marketing preferences and tags. The `customers` query supports pagination and sorting."##,
+    summary = r##"List the customers in your Shopify store."##,
     rate_limited = true
 )]
 pub async fn list_customers(input: ListCustomersInput) -> Result<ListCustomersResult, AgentError> {
@@ -14650,6 +14667,7 @@ You can apply one or more filters to a query. Learn more about Shopify API searc
     description = r##"A paginated list of inventory locations where merchants can stock `Product` items and fulfill `Order` items.
 
 Returns only active locations by default. Use the `includeInactive` argument to retrieve deactivated locations that can no longer stock inventory or fulfill orders. Use the `includeLegacy` argument to include locations that `FulfillmentService` apps manage. Use the `query` argument to filter by location attributes like name, address, and whether local pickup is enabled."##,
+    summary = r##"List the places where you keep stock and fulfill orders."##,
     rate_limited = true
 )]
 pub async fn list_locations(input: ListLocationsInput) -> Result<ListLocationsResult, AgentError> {
@@ -14824,6 +14842,7 @@ You can apply one or more filters to a query. Learn more about Shopify API searc
     id = "list-orders",
     display_name = r##"List Orders"##,
     description = r##"Returns a list of orders placed in the store, including data such as order status, customer, and line item details. Use the `orders` query to build reports, analyze sales performance, or automate fulfillment workflows. The `orders` query supports pagination, sorting, and filtering."##,
+    summary = r##"List the orders placed in your store."##,
     rate_limited = true
 )]
 pub async fn list_orders(input: ListOrdersInput) -> Result<ListOrdersResult, AgentError> {
@@ -15012,6 +15031,7 @@ The `products` query returns products with their associated metadata, including:
 - Product availability and publishing statuses
 
 Learn more about working with Shopify's product model."##,
+    summary = r##"Retrieves a list of products in a store."##,
     rate_limited = true
 )]
 pub async fn list_products(input: ListProductsInput) -> Result<ListProductsResult, AgentError> {
@@ -15203,6 +15223,7 @@ The `productVariants` query returns product variants with their associated metad
 - Associated products, selling plans, bundles, and metafields
 
 Learn more about working with Shopify's product model."##,
+    summary = r##"Retrieves a list of product variants associated with a product."##,
     rate_limited = true
 )]
 pub async fn list_variants(input: ListVariantsInput) -> Result<ListVariantsResult, AgentError> {
@@ -15312,6 +15333,7 @@ Use `CollectionRemoveProducts` to:
 The operation processes asynchronously to avoid timeouts and performance issues, especially for large product sets.
 
 Learn more about collection management."##,
+    summary = r##"Take products out of a collection."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -15377,6 +15399,7 @@ pub struct RemoveTagsInput {
     description = r##"Removes tags from a resource. If the resource type doesn't support tagging, the `id` argument returns a resource-not-found error.
 
 Tags are searchable keywords that help organize and filter these resources."##,
+    summary = r##"Remove tags from a product, order or customer."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -15437,6 +15460,7 @@ Allows a maximum of 25 metafields to be set at a time, with a maximum total requ
 This operation is atomic, meaning no changes are persisted if an error is encountered.
 
 As of `2024-07`, this operation supports compare-and-set functionality to better handle concurrent requests. If `compareDigest` is set for any metafield, the mutation will only set that metafield if the persisted metafield value matches the digest used on `compareDigest`. If the metafield doesn't exist yet, but you want to guarantee that the operation will run in a safe manner, set `compareDigest` to `null`. The `compareDigest` value can be acquired by querying the metafield object and selecting `compareDigest` as a field. If the `compareDigest` value does not match the digest for the persisted value, the mutation will return an error. You can opt out of write guarantees by not sending `compareDigest` in the request."##,
+    summary = r##"Sets metafield values."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -15773,6 +15797,7 @@ If you need to only manage product options, then use one of the following mutati
 - `productOptionsDelete`
 
 Learn more about syncing product data from an external source."##,
+    summary = r##"Create or update a product with all its details in one go."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -15936,6 +15961,7 @@ Create new file assets from external URLs or staged uploads.
 Remove files from your store when they are no longer needed.
 
 Learn how to manage product media and file assets in your app."##,
+    summary = r##"Change the name, alt text or content of files in your store."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -16091,6 +16117,7 @@ pub struct UpdateInventoryItemInput {
     id = "update-inventory-item",
     display_name = r##"Update Inventory Item"##,
     description = r##"Updates an `InventoryItem`'s properties including whether inventory is tracked, cost, SKU, and whether shipping is required. Inventory items represent the goods available to be shipped to customers."##,
+    summary = r##"Change an item's stock tracking, cost, SKU or shipping need."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -16282,6 +16309,7 @@ If you need to make significant updates to an order, such as adding or removing 
 If you need to remove a customer from an order, then use the `orderCustomerRemove` mutation instead.
 
 Learn how to build apps that integrate with order management and fulfillment processes."##,
+    summary = r##"Change an order's email, shipping address, tags or notes."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -16544,6 +16572,7 @@ Used to perform multiple operations on products, such as creating or modifying p
 Used to publish the product and make it available to customers, if the product is currently unpublished.
 
 Learn more about the product model and adding product data."##,
+    summary = r##"Change the details of a product in your store."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -16712,6 +16741,7 @@ After you update a product option, you can further manage a product's configurat
 - `productSet`
 
 Learn more about the product model and adding product data."##,
+    summary = r##"Change a product option, such as size or color, and its values."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -16818,6 +16848,7 @@ You can also specifically manage product options through related mutations:
 - `productOptionsDelete`
 
 Learn more about the product model and adding product data."##,
+    summary = r##"Change the price, stock or other details of a product's variants."##,
     side_effects = true,
     rate_limited = true
 )]

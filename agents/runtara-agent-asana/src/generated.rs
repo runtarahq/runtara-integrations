@@ -7779,6 +7779,7 @@ pub struct CreateProjectInput {
     id = "create-project",
     display_name = r##"Create a project"##,
     description = r##"Required scope: `projects:write` Create a new project in a workspace or team. Every project is required to be created in a specific workspace or organization, and this cannot be changed once set. Note that you can use the `workspace` parameter regardless of whether or not it is an organization. If the workspace for your project is an organization, you must also supply a `team` to share the project with. Returns the full record of the newly created project. **Deprecation notice:** The `team` parameter and the `private_to_team` value for `privacy_setting` are deprecated. When either is included in the request, the `Asana-Change` response header will indicate an affected deprecation. Clients should switch to using `POST /memberships` with `{ parent: project, member: team }` to share a project with a team after creation."##,
+    summary = r##"Create a new project in a workspace or team."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -7853,6 +7854,7 @@ pub struct DeleteProjectInput {
     id = "delete-project",
     display_name = r##"Delete a project"##,
     description = r##"Required scope: `projects:delete` A specific, existing project can be deleted by making a DELETE request on the URL for that project. Returns an empty data record."##,
+    summary = r##"Delete a project from your Asana workspace."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -7911,6 +7913,7 @@ Field  Required Scope
 `custom_type`  `custom_types:read`
 
 Returns the complete project record for a single project."##,
+    summary = r##"Get the details of an Asana project."##,
     rate_limited = true
 )]
 pub async fn get_project(input: GetProjectInput) -> Result<CreateProject201Response, AgentError> {
@@ -7999,6 +8002,7 @@ pub struct GetProjectsInput {
     id = "get-projects",
     display_name = r##"Get multiple projects"##,
     description = r##"Required scope: `projects:read` Returns the compact project records for some filtered set of projects. Use one or more of the parameters provided to filter the projects returned. *Note: This endpoint may timeout for large domains. Try filtering by team!* **The `team` filter is deprecated.** Please use `GET /memberships` with `{ member: team, resource_subtype: project_membership }` to find projects shared with a team."##,
+    summary = r##"List the projects in a workspace or team."##,
     rate_limited = true
 )]
 pub async fn get_projects(input: GetProjectsInput) -> Result<GetProjects200Response, AgentError> {
@@ -8289,6 +8293,7 @@ pub struct UpdateProjectInput {
     id = "update-project",
     display_name = r##"Update a project"##,
     description = r##"Required scope: `projects:write` A specific, existing project can be updated by making a PUT request on the URL for that project. Only the fields provided in the `data` block will be updated; any unspecified fields will remain unchanged. When using this method, it is best to specify only those fields you wish to change, or else you may overwrite changes made by another user since you last retrieved the task. Returns the complete updated project record. **Deprecation notice:** Updating the `team` field is deprecated. When this field is included in the request, the `Asana-Change` response header will indicate an affected deprecation. Clients should switch to using `POST /memberships` with `{ parent: project, member: team }` to share a project with a team."##,
+    summary = r##"Change the details of an existing Asana project."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8394,6 +8399,7 @@ pub struct AddTaskForSectionInput {
     id = "add-task-for-section",
     display_name = r##"Add task to section"##,
     description = r##"Required scope: `tasks:write` Add a task to a specific, existing section. This will remove the task from other sections of the project. The task will be inserted at the top of a section unless an insert_before or insert_after parameter is declared. This does not work for separators (tasks with the resource_subtype of section)."##,
+    summary = r##"Add a task to a specific, existing section."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8482,6 +8488,7 @@ pub struct CreateSectionForProjectInput {
     id = "create-section-for-project",
     display_name = r##"Create a section in a project"##,
     description = r##"Required scope: `projects:write` Creates a new section in a project. Returns the full record of the newly created section."##,
+    summary = r##"Add a new section to an Asana project."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8555,6 +8562,7 @@ pub struct GetSectionsForProjectInput {
     id = "get-sections-for-project",
     display_name = r##"Get sections in a project"##,
     description = r##"Required scope: `projects:read` Returns the compact records for all sections in the specified project."##,
+    summary = r##"List the sections of an Asana project."##,
     rate_limited = true
 )]
 pub async fn get_sections_for_project(
@@ -8652,6 +8660,7 @@ pub struct CreateStoryForTaskInput {
     id = "create-story-for-task",
     display_name = r##"Create a story on a task"##,
     description = r##"Required scope: `stories:write` Adds a story to a task. This endpoint currently only allows for comment stories to be created. The comment will be authored by the currently authenticated user, and timestamped when the server receives the request. Omit `parent_comment` to create a top-level comment. To create a threaded reply, pass the top-level comment's `comment_gid`, not its story `gid`. Retrieve it with `GET /stories/{story_gid}?opt_fields=comment_gid` or `GET /tasks/{task_gid}/stories?opt_fields=comment_gid,text,anchor_gid`. The parent must belong to this task and must not itself be a reply. A top-level comment's `anchor_gid` is the task GID; a reply's `anchor_gid` is its parent comment's envelope GID. Returns the full record for the new story added to the task."##,
+    summary = r##"Adds a story to a task."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8761,6 +8770,7 @@ pub struct GetStoriesForTaskInput {
     id = "get-stories-for-task",
     display_name = r##"Get stories from a task"##,
     description = r##"Required scope: `stories:read` Returns the compact records for all stories on the task."##,
+    summary = r##"List the comments and history of an Asana task."##,
     rate_limited = true
 )]
 pub async fn get_stories_for_task(
@@ -8850,6 +8860,7 @@ pub struct CreateTagForWorkspaceInput {
     id = "create-tag-for-workspace",
     display_name = r##"Create a tag in a workspace"##,
     description = r##"Required scope: `tags:write` Creates a new tag in a workspace or organization. Every tag is required to be created in a specific workspace or organization, and this cannot be changed once set. Note that you can use the workspace parameter regardless of whether or not it is an organization. Returns the full record of the newly created tag."##,
+    summary = r##"Create a new tag in an Asana workspace."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8924,6 +8935,7 @@ pub struct GetTagsForWorkspaceInput {
     id = "get-tags-for-workspace",
     display_name = r##"Get tags in a workspace"##,
     description = r##"Required scope: `tags:read` Returns the compact tag records for some filtered set of tags. Use one or more of the parameters provided to filter the tags returned."##,
+    summary = r##"List the tags in an Asana workspace."##,
     rate_limited = true
 )]
 pub async fn get_tags_for_workspace(
@@ -9011,6 +9023,7 @@ pub struct AddProjectForTaskInput {
     id = "add-project-for-task",
     display_name = r##"Add a project to a task"##,
     description = r##"Required scope: `tasks:write` Adds the task to the specified project, in the optional location specified. If no location arguments are given, the task will be added to the end of the project. `addProject` can also be used to reorder a task within a project or section that already contains it. **Positioning the task:** - Use `insert_before` or `insert_after` with a task ID to position relative to another task - Use `section` alone to add the task to the end of a section - Use `section` with `insert_after: null` to add to the **beginning** of a section - Use `section` with `insert_before: null` to add to the **end** of a section - Use `section` with `insert_before` or `insert_after` (non-null) to position relative to a task within that section. The anchor task must be in the specified section. At most one of `insert_before` or `insert_after` should be specified (both cannot be used together). A task can have at most 20 projects multi-homed to it. Returns an empty data block."##,
+    summary = r##"Add a task to another Asana project."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -9068,6 +9081,7 @@ pub struct AddTagForTaskInput {
     id = "add-tag-for-task",
     display_name = r##"Add a tag to a task"##,
     description = r##"Required scope: `tasks:write` Adds a tag to a task. Returns an empty data block."##,
+    summary = r##"Adds a tag to a task."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -9358,6 +9372,7 @@ pub struct CreateSubtaskForTaskInput {
     id = "create-subtask-for-task",
     display_name = r##"Create a subtask"##,
     description = r##"Required scope: `tasks:write` Creates a new subtask and adds it to the parent task. Returns the full record for the newly created subtask."##,
+    summary = r##"Add a new subtask under an Asana task."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -9667,6 +9682,7 @@ pub struct CreateTaskInput {
     id = "create-task",
     display_name = r##"Create a task"##,
     description = r##"Required scope: `tasks:write` Creating a new task is as easy as POSTing to the `/tasks` endpoint with a data block containing the fields you’d like to set on the task. Any unspecified fields will take on default values. Every task is required to be created in a specific workspace, and this workspace cannot be changed once set. The workspace need not be set explicitly if you specify `projects` or a `parent` task instead."##,
+    summary = r##"Add a new task to Asana."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -9733,6 +9749,7 @@ pub struct DeleteTaskInput {
     id = "delete-task",
     display_name = r##"Delete a task"##,
     description = r##"Required scope: `tasks:delete` A specific, existing task can be deleted by making a DELETE request on the URL for that task. Deleted tasks go into the “trash” of the user making the delete request. Tasks can be recovered from the trash within a period of 30 days; afterward they are completely removed from the system. Returns an empty data record."##,
+    summary = r##"Delete an Asana task, moving it to the trash."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -9797,6 +9814,7 @@ pub struct GetSubtasksForTaskInput {
     id = "get-subtasks-for-task",
     display_name = r##"Get subtasks from a task"##,
     description = r##"Required scope: `tasks:read` Returns a compact representation of all of the subtasks of a task."##,
+    summary = r##"List the subtasks of an Asana task."##,
     rate_limited = true
 )]
 pub async fn get_subtasks_for_task(
@@ -9860,6 +9878,7 @@ Field  Required Scope
 `actual_time_minutes`  `time_tracking_entries:read`
 
 Returns the complete task record for a single task."##,
+    summary = r##"Get the full details of an Asana task."##,
     rate_limited = true
 )]
 pub async fn get_task(input: GetTaskInput) -> Result<CreateTask201Response, AgentError> {
@@ -9977,6 +9996,7 @@ pub struct GetTasksInput {
     id = "get-tasks",
     display_name = r##"Get multiple tasks"##,
     description = r##"Required scope: `tasks:read` Returns the compact task records for some filtered set of tasks. Use one or more of the parameters provided to filter the tasks returned. You must specify a `project` or `tag` if you do not specify `assignee` and `workspace`. For more complex task retrieval, use [workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace)."##,
+    summary = r##"List tasks by project, section, assignee or workspace."##,
     rate_limited = true
 )]
 pub async fn get_tasks(input: GetTasksInput) -> Result<GetTasksForProject200Response, AgentError> {
@@ -10058,6 +10078,7 @@ pub struct GetTasksForProjectInput {
     id = "get-tasks-for-project",
     display_name = r##"Get tasks from a project"##,
     description = r##"Required scope: `tasks:read` Returns the compact task records for all tasks within the given project, ordered by their priority within the project. Tasks can exist in more than one project at a time."##,
+    summary = r##"List the tasks in an Asana project, in priority order."##,
     rate_limited = true
 )]
 pub async fn get_tasks_for_project(
@@ -10110,6 +10131,7 @@ pub struct RemoveProjectForTaskInput {
     id = "remove-project-for-task",
     display_name = r##"Remove a project from a task"##,
     description = r##"Required scope: `tasks:write` Removes the task from the specified project. The task will still exist in the system, but it will not be in the project anymore. Returns an empty data block."##,
+    summary = r##"Take a task out of a project, keeping the task."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -10164,6 +10186,7 @@ pub struct RemoveTagForTaskInput {
     id = "remove-tag-for-task",
     display_name = r##"Remove a tag from a task"##,
     description = r##"Required scope: `tasks:write` Removes a tag from a task. Returns an empty data block."##,
+    summary = r##"Removes a tag from a task."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -10775,6 +10798,7 @@ pub struct SearchTasksForWorkspaceInput {
     id = "search-tasks-for-workspace",
     display_name = r##"Search tasks in a workspace"##,
     description = r##"Required scope: `tasks:read` To mirror the functionality of the Asana web app's advanced search feature, the Asana API has a task search endpoint that allows you to build complex filters to find and retrieve the exact data you need. #### Premium access Like the Asana web product's advance search feature, this search endpoint will only be available to premium Asana users. A user is premium if any of the following is true: - The workspace in which the search is being performed is a premium workspace - The user is a member of a premium team inside the workspace Even if a user is only a member of a premium team inside a non-premium workspace, search will allow them to find data anywhere in the workspace, not just inside the premium team. Making a search request using credentials of a non-premium user will result in a `402 Payment Required` error. #### Pagination Search results are not stable; repeating the same query multiple times may return the data in a different order, even if the data do not change. Because of this, the traditional [pagination](/docs/pagination) available elsewhere in the Asana API is not available here. However, you can paginate manually by sorting the search results by their creation time and then modifying each subsequent query to exclude data you have already seen. Page sizes are limited to a maximum of 100 items, and can be specified by the `limit` query parameter. #### Eventual consistency Changes in Asana (regardless of whether they’re made though the web product or the API) are forwarded to our search infrastructure to be indexed. This process can take between 10 and 60 seconds to complete under normal operation, and longer during some production incidents. Making a change to a task that would alter its presence in a particular search query will not be reflected immediately. This is also true of the advanced search feature in the web product. Because of this delay, the search endpoint is not suited for use cases that require immediate consistency after writes. If you need read-your-write behavior or strongly consistent results, we recommend using [Get multiple tasks](/reference/gettasks) instead. #### Rate limits You may receive a `429 Too Many Requests` response if you hit any of our [rate limits](/docs/rate-limits). #### Custom field parameters | Parameter name | Custom field type | Accepted type | |---|---|---| | custom_fields.{gid}.is_set | All | Boolean | | custom_fields.{gid}.value | Text | String | | custom_fields.{gid}.value | Number | Number | | custom_fields.{gid}.value | Enum | Enum option ID | | custom_fields.{gid}.value | Date | ISO 8601 date string (yyyy-mm-dd) | | custom_fields.{gid}.starts_with | Text only | String | | custom_fields.{gid}.ends_with | Text only | String | | custom_fields.{gid}.contains | Text only | String | | custom_fields.{gid}.less_than | Number only | Number | | custom_fields.{gid}.greater_than | Number only | Number | | custom_fields.{gid}.before | Date only | ISO 8601 date string (yyyy-mm-dd) | | custom_fields.{gid}.after | Date only | ISO 8601 date string (yyyy-mm-dd) | For example, if the gid of the custom field is 12345, the query parameter to find tasks where it is set would be `custom_fields.12345.is_set=true`. To match an exact value for an enum custom field, use the gid of the desired enum option and not the name of the enum option: `custom_fields.12345.value=67890`. To find tasks with a date custom field before April 21, 2026, use `custom_fields.12345.before=2026-04-21`. **Not Supported**: searching for multiple exact matches of a custom field, searching for multi-enum custom field #### Custom task type parameters | Parameter name | Accepted type | |---|---| | custom_types.{gid}.custom_type_status_option.gid | Enum option GID | This parameter filters tasks by their custom task status option. The `{gid}` is the GID of the custom task type, and the value is the GID of a valid status option for that type's status field. **Requirements**: - `resource_subtype=custom` must be set when using this parameter. - Only one `custom_types.*` parameter may be specified per request. - The provided custom task type GID must reference a valid custom object type. - The status option GID must be a valid option for the custom type's status field. - Cannot be combined with `custom_fields.{status_field_gid}.value` when `{status_field_gid}` is the status field belonging to the same custom task type. For example, to find custom tasks of type `12345` with status option `67890`: `custom_types.12345.custom_type_status_option.gid=67890&resource_subtype=custom`. *Note: If you specify `projects.any` and `sections.any`, you will receive tasks for the project **and** tasks for the section. If you're looking for only tasks in a section, omit the `projects.any` from the request.*"##,
+    summary = r##"Find tasks in an Asana workspace using detailed filters."##,
     rate_limited = true
 )]
 pub async fn search_tasks_for_workspace(
@@ -11091,6 +11115,7 @@ pub struct UpdateTaskInput {
     id = "update-task",
     display_name = r##"Update a task"##,
     description = r##"Required scope: `tasks:write` A specific, existing task can be updated by making a PUT request on the URL for that task. Only the fields provided in the `data` block will be updated; any unspecified fields will remain unchanged. When using this method, it is best to specify only those fields you wish to change, or else you may overwrite changes made by another user since you last retrieved the task. Returns the complete updated task record."##,
+    summary = r##"Change the details of an existing Asana task."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -11180,6 +11205,7 @@ pub struct GetTeamsForWorkspaceInput {
     id = "get-teams-for-workspace",
     display_name = r##"Get teams in a workspace"##,
     description = r##"Required scope: `teams:read` Returns the compact records for all teams in the workspace visible to the authorized user."##,
+    summary = r##"List the teams in an Asana workspace."##,
     rate_limited = true
 )]
 pub async fn get_teams_for_workspace(
@@ -11241,6 +11267,7 @@ pub struct GetUserInput {
     id = "get-user",
     display_name = r##"Get a user"##,
     description = r##"Required scope: `users:read` Returns the full user record for the single user with the provided ID."##,
+    summary = r##"Get the profile of a person in your Asana workspace."##,
     rate_limited = true
 )]
 pub async fn get_user(input: GetUserInput) -> Result<GetUser200Response, AgentError> {
@@ -11299,6 +11326,7 @@ pub struct GetUsersForWorkspaceInput {
     id = "get-users-for-workspace",
     display_name = r##"Get users in a workspace or organization"##,
     description = r##"Required scope: `users:read` Returns the compact records for all users in the specified workspace or organization. Results are sorted alphabetically and limited to 2000. For more results use the `/users` endpoint."##,
+    summary = r##"List the people in an Asana workspace."##,
     rate_limited = true
 )]
 pub async fn get_users_for_workspace(
@@ -11352,6 +11380,7 @@ pub struct GetWorkspaceInput {
     id = "get-workspace",
     display_name = r##"Get a workspace"##,
     description = r##"Required scope: `workspaces:read` Returns the full workspace record for a single workspace."##,
+    summary = r##"Returns the full workspace record for a single workspace."##,
     rate_limited = true
 )]
 pub async fn get_workspace(
@@ -11410,6 +11439,7 @@ pub struct GetWorkspacesInput {
     id = "get-workspaces",
     display_name = r##"Get multiple workspaces"##,
     description = r##"Required scope: `workspaces:read` Returns the compact records for all workspaces visible to the authorized user."##,
+    summary = r##"List the Asana workspaces you can see."##,
     rate_limited = true
 )]
 pub async fn get_workspaces(

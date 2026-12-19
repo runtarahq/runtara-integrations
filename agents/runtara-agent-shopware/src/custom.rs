@@ -165,6 +165,7 @@ pub fn entity_path(entity: &str) -> Result<String, AgentError> {
 #[capability(
     module = "shopware",
     display_name = "Search Entities",
+    summary = "Search any kind of record in your Shopware store.",
     description = "Searches any kind of Shopware record (`entity`: `tax`, `currency`, `sales-channel`, `customer-group`, `country`, `order-delivery`, …) with Shopware's search criteria, a page at a time. Finds the IDs other steps need: a product's `taxId` and price `currencyId`, a customer's `groupId`, `salesChannelId` and `countryId`."
 )]
 pub async fn search_entities(

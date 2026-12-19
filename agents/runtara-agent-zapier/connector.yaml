@@ -252,3 +252,27 @@ specs:
       - leaseTriggerInboxMessages
       - acknowledgeTriggerInboxMessages
       - releaseTriggerInboxMessages
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  deleteStoredAction: "Delete a saved Zapier action you no longer need."
+  deleteTable: "Delete a Zapier table or one of its views."
+  getActionRunResult: "Get the result of a Zapier action run, waiting if needed."
+  getStoredAction: "Get how a saved Zapier action is set up."
+  getTable: "Get how a Zapier table or view is set up."
+  getTableRecord: "Get one record from a Zapier table."
+  getTriggerInbox: "Get how a Zapier trigger inbox is set up and its status."
+  runStoredAction: "Start a saved Zapier action and get a reference to its run."
+  updateTriggerInbox: "Change where a Zapier trigger inbox sends its notifications."
+  createStoredAction: "Save a Zapier action with its inputs to run later."
+  createTable: "Create a new Zapier table or a copy of one."
+  createTableRecords: "Add rows to a Zapier table."
+  createTriggerInbox: "Collect what a Zapier trigger sends, to read in a workflow."
+  ensureTriggerInbox: "Collect what a Zapier trigger sends, reusing the inbox if it exists."
+  listTriggerInboxMessages: "List what a Zapier trigger has sent to an inbox."
+  queryTableRecords: "Find rows in a Zapier table, filtered and sorted."
+  updateStoredAction: "Change the inputs of a saved Zapier action."
+  updateTable: "Rename a Zapier table or change its settings."
+  updateTableFields: "Change the columns of a Zapier table."
+  updateTableRecords: "Change rows in a Zapier table."

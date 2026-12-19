@@ -153,3 +153,19 @@ operations:
   # Disputes
   - searchDisputes
   - acceptDispute
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  addPackageTracking: "Add a shipment's tracking number and carrier to a PayPal payment."
+  authorizePaymentMethod: "Hold an amount on a payment method without charging it yet."
+  captureTransaction: "Collect all or part of a payment that was held earlier."
+  chargePaymentMethod: "Charge a payment method and send the payment for settlement."
+  getTransaction: "Get a payment's status, amount and history."
+  ping: "Check that your Braintree connection works, without changing anything."
+  refundTransaction: "Refund all or part of a settled payment."
+  sandboxSettleTransaction: "Settle a payment straight away, for testing in the sandbox only."
+  searchDisputes: "Find chargebacks and other disputes, optionally by status."
+  searchTransactions: "Find payments by order, date range or status."
+  vaultPaymentMethod: "Save a customer's payment method so it can be charged again later."
+  createCustomer: "Add a customer to save payment methods under."

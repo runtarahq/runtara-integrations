@@ -11795,7 +11795,8 @@ Possible values:
     module = "zoho-crm",
     id = "execute-coql-query",
     display_name = r##"Retrieve records using a COQL query"##,
-    description = r##"To retrieve records from one or more Zoho CRM modules using a COQL SELECT query, with support for cross-module joins, aggregate functions, and flexible filtering."##
+    description = r##"To retrieve records from one or more Zoho CRM modules using a COQL SELECT query, with support for cross-module joins, aggregate functions, and flexible filtering."##,
+    summary = r##"Find records across your Zoho CRM modules with a search."##
 )]
 pub async fn execute_coql_query(
     input: ExecuteCoqlQueryInput,
@@ -11858,7 +11859,8 @@ pub struct GetModulesInput {
     module = "zoho-crm",
     id = "get-modules",
     display_name = r##"Retrieve modules"##,
-    description = r##"Retrieves the list of all modules available in the Zoho CRM account, including standard, custom, subform, and linking (MxN) modules. Supports optional filtering by `status`, `feature_name`, and `include` to control the scope and depth of the response. When both `status` and `feature_name` are provided, modules must satisfy both criteria. Returns all matching modules in a single response without pagination."##
+    description = r##"Retrieves the list of all modules available in the Zoho CRM account, including standard, custom, subform, and linking (MxN) modules. Supports optional filtering by `status`, `feature_name`, and `include` to control the scope and depth of the response. When both `status` and `feature_name` are provided, modules must satisfy both criteria. Returns all matching modules in a single response without pagination."##,
+    summary = r##"List the modules, such as leads or deals, in your Zoho CRM."##
 )]
 pub async fn get_modules(input: GetModulesInput) -> Result<GetModules200Response, AgentError> {
     let connection = kit::require_connection(&input._connection, "ZOHO")?;
@@ -11947,7 +11949,8 @@ Digital Employee - Automated or digital worker account. One of: Sandbox Develope
     module = "zoho-crm",
     id = "get-single-user",
     display_name = r##"Get a specific user"##,
-    description = r##"To retrieve the details of a specific user in Zoho CRM, use the unique user ID as the path parameter."##
+    description = r##"To retrieve the details of a specific user in Zoho CRM, use the unique user ID as the path parameter."##,
+    summary = r##"Get the details of one user in your Zoho CRM."##
 )]
 pub async fn get_single_user(
     input: GetSingleUserInput,
@@ -12070,7 +12073,8 @@ Possible values:
     module = "zoho-crm",
     id = "get-users",
     display_name = r##"Get users"##,
-    description = r##"To retrieve all users in your Zoho CRM organization based on the specified filter parameters, including type, role, query criteria, and field selection."##
+    description = r##"To retrieve all users in your Zoho CRM organization based on the specified filter parameters, including type, role, query criteria, and field selection."##,
+    summary = r##"List the users in your Zoho CRM organization."##
 )]
 pub async fn get_users(input: GetUsersInput) -> Result<GetUsers200Response, AgentError> {
     let connection = kit::require_connection(&input._connection, "ZOHO")?;
@@ -12145,7 +12149,8 @@ pub struct GetDeletedRecordsInput {
     module = "zoho-crm",
     id = "get-deleted-records",
     display_name = r##"Get deleted records from a specified module"##,
-    description = r##"To retrieve the list of deleted records from the specified module in your Zoho CRM organization, including records in the recycle bin and permanently deleted records. Use the [Get Modules API](modules.yaml#$.paths./settings/modules.get) to retrieve the module ID and API name."##
+    description = r##"To retrieve the list of deleted records from the specified module in your Zoho CRM organization, including records in the recycle bin and permanently deleted records. Use the [Get Modules API](modules.yaml#$.paths./settings/modules.get) to retrieve the module ID and API name."##,
+    summary = r##"List the records deleted from a Zoho CRM module."##
 )]
 pub async fn get_deleted_records(
     input: GetDeletedRecordsInput,
@@ -12222,6 +12227,7 @@ pub struct CreateRecordsInput {
     id = "create-records",
     display_name = r##"Create records in a specified module"##,
     description = r##"Creates one or more records in the specified module in your Zoho CRM organization. Use the [Get Modules API](modules.yaml#$.paths./settings/modules.get) to retrieve the module API name. Use the [Get Fields Metadata API](fields.yaml#$.paths./settings/fields.get) to retrieve the available field API names and data types. You can create up to 100 records in a single API call. Specify the required field API names and their corresponding values in the request body."##,
+    summary = r##"Add records to a Zoho CRM module."##,
     side_effects = true
 )]
 pub async fn create_records(
@@ -12273,6 +12279,7 @@ pub struct DeleteRecordInput {
     id = "delete-record",
     display_name = r##"Delete a specific record by ID"##,
     description = r##"To permanently delete a specific record by its unique ID from the specified module in your Zoho CRM organization. Use the [Get Records API](record.yaml#$.paths./module.get) to retrieve the record IDs."##,
+    summary = r##"Permanently delete one record from a Zoho CRM module."##,
     side_effects = true
 )]
 pub async fn delete_record(
@@ -12321,6 +12328,7 @@ pub struct DeleteRecordsInput {
     id = "delete-records",
     display_name = r##"Delete records from a specified module"##,
     description = r##"To permanently delete more records from the specified module in your Zoho CRM organization, use the [Get Records API](record.yaml#$.paths./module.get) to retrieve the record IDs. A maximum of 100 records can be deleted per API call. By default, all workflows related to this API are executed. All subforms related to the deleted records are also deleted."##,
+    summary = r##"Permanently delete several records from a Zoho CRM module."##,
     side_effects = true
 )]
 pub async fn delete_records(
@@ -12364,7 +12372,8 @@ pub struct GetRecordInput {
     module = "zoho-crm",
     id = "get-record",
     display_name = r##"Get a record by ID from a specified module"##,
-    description = r##"To retrieve the details of a specific record by its unique ID from the specified module in your Zoho CRM organization. Use the [Get Modules API](modules.yaml#$.paths./settings/modules.get) to retrieve the module ID and API name. Use the [Get Records API](record.yaml#$.paths./module.get) to retrieve the record IDs."##
+    description = r##"To retrieve the details of a specific record by its unique ID from the specified module in your Zoho CRM organization. Use the [Get Modules API](modules.yaml#$.paths./settings/modules.get) to retrieve the module ID and API name. Use the [Get Records API](record.yaml#$.paths./module.get) to retrieve the record IDs."##,
+    summary = r##"Get the details of one record from a Zoho CRM module."##
 )]
 pub async fn get_record(input: GetRecordInput) -> Result<RecordIdgetSuccessResponse, AgentError> {
     let connection = kit::require_connection(&input._connection, "ZOHO")?;
@@ -12491,7 +12500,8 @@ pub struct GetRecordsInput {
     module = "zoho-crm",
     id = "get-records",
     display_name = r##"Get records from a specified module"##,
-    description = r##"Retrieves records from the specified module in your Zoho CRM organization. Use the [Get Modules API](modules.yaml#$.paths./settings/modules.get) to retrieve the module ID and API name. Use "sort_by" and "sort_order" to control the sorting of records. To fetch up to 2000 records, use "page" (1-10) and "per_page" (maximum 200). To fetch more than 2000 records, use the "page_token" returned in the response. Consecutive page tokens can be used to navigate through up to 100,000 records. The "$has_more" key is returned when fetching a specific record and indicates whether more records are available in subforms, multi-select lookup fields, and multi-user lookup fields. To retrieve details of a related list, use the [Get Related Records API](related_records.yaml#$.paths./{parentRecordModule}/{parentRecord}/{relatedList}.get)."##
+    description = r##"Retrieves records from the specified module in your Zoho CRM organization. Use the [Get Modules API](modules.yaml#$.paths./settings/modules.get) to retrieve the module ID and API name. Use "sort_by" and "sort_order" to control the sorting of records. To fetch up to 2000 records, use "page" (1-10) and "per_page" (maximum 200). To fetch more than 2000 records, use the "page_token" returned in the response. Consecutive page tokens can be used to navigate through up to 100,000 records. The "$has_more" key is returned when fetching a specific record and indicates whether more records are available in subforms, multi-select lookup fields, and multi-user lookup fields. To retrieve details of a related list, use the [Get Related Records API](related_records.yaml#$.paths./{parentRecordModule}/{parentRecord}/{relatedList}.get)."##,
+    summary = r##"List records from a Zoho CRM module, such as leads or deals."##
 )]
 pub async fn get_records(input: GetRecordsInput) -> Result<RecordGetSuccessResponse, AgentError> {
     let connection = kit::require_connection(&input._connection, "ZOHO")?;
@@ -12577,6 +12587,7 @@ pub struct UpdateRecordInput {
     id = "update-record",
     display_name = r##"Update a specific record by ID"##,
     description = r##"To update the field values of a specific record in the specified module in your Zoho CRM organization. Use the [Get Modules API](modules.yaml#$.paths./settings/modules.get) to retrieve the module ID and API name. Use the [Get Fields Metadata API](fields.yaml#$.paths./settings/fields.get) to retrieve the field IDs and API names."##,
+    summary = r##"Change one record in a Zoho CRM module."##,
     side_effects = true
 )]
 pub async fn update_record(input: UpdateRecordInput) -> Result<RecordSuccessResponse, AgentError> {
@@ -12662,6 +12673,7 @@ To update multiple subform records, specify the subform API name as a key within
 Use the [Modules API](modules.yaml#$.paths./settings/modules.get) and [Fields Metadata API](fields.yaml#$.paths./settings/fields.get) to retrieve the API names of the subform and its fields. To update an existing subform record, include its record ID in the subform JSON array. Use the [Get Records API](record.yaml#$.paths./module.get) with the subform API name to retrieve subform record IDs.
 When adding a new subform record, it is appended to the existing records. Passing an empty JSON array for a subform deletes all its records. To delete a specific subform record, specify its record ID and set "_delete" to "null". Deleting the parent record also deletes all its subform records.
   "##,
+    summary = r##"Change several records in a Zoho CRM module."##,
     side_effects = true
 )]
 pub async fn update_records(
@@ -12754,6 +12766,7 @@ User-defined unique fields are fields for which the "Do not allow duplicate valu
 You can specify the order in which the system checks for duplicate records using the "duplicate_check_fields" array in the API request. The array can contain system-defined duplicate check fields, such as "Email" for the Leads module, and user-defined unique fields, such as "Phone" and "Fax".
 For example, in the Leads module, you can specify: "duplicate_check_fields": ["Email", "Phone", "Fax"].
 If "duplicate_check_fields" is not specified, the system checks duplicate records in the following order: 1. System-defined duplicate check fields. 2. User-defined unique fields."##,
+    summary = r##"Add new records, or update them if a matching one already exists."##,
     side_effects = true
 )]
 pub async fn upsert_records(
@@ -13092,7 +13105,8 @@ To retrieve multi-select lookup (MxN) records that match your search criteria, u
     module = "zoho-crm",
     id = "search-records",
     display_name = r##"Search Records by Criteria, Word, Email, or Phone"##,
-    description = r##"To search for records within a specified module in your Zoho CRM organization using criteria-based conditions, full-text word search, or lookup by email or phone number."##
+    description = r##"To search for records within a specified module in your Zoho CRM organization using criteria-based conditions, full-text word search, or lookup by email or phone number."##,
+    summary = r##"Find records by conditions, a word, an email or a phone number."##
 )]
 pub async fn search_records(
     input: SearchRecordsInput,

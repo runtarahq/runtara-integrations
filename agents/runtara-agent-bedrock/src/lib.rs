@@ -174,6 +174,7 @@ pub struct BedrockInvokeModelOutput {
 #[capability(
     module = "bedrock",
     display_name = "Invoke Model",
+    summary = "Run any AWS Bedrock model with your own instructions and settings.",
     description = "Directly invoke any AWS Bedrock model with custom request body"
 )]
 pub async fn bedrock_invoke_model(

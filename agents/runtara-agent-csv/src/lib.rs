@@ -306,6 +306,7 @@ fn default_true() -> bool {
 /// - Without headers: Returns Vec<Vec<String>>
 #[capability(
     id = "from-csv",
+    summary = "Turn CSV text into rows of data that later steps can use.",
     module = "csv",
     display_name = "Parse CSV",
     description = "Parse CSV bytes into a JSON array of objects or arrays"
@@ -397,6 +398,7 @@ pub fn from_csv(input: FromCsvInput) -> Result<Vec<Value>, String> {
 /// Converts JSON data to CSV bytes
 #[capability(
     id = "to-csv",
+    summary = "Turn rows of data into a CSV file.",
     module = "csv",
     display_name = "Generate CSV",
     description = "Convert JSON data to CSV bytes"

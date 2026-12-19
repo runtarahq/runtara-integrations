@@ -74,3 +74,19 @@ operations:
   - revokeSharedLink
   - getCurrentAccount
   - getSpaceUsage
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  checkSaveUrlStatus: "Check whether saving a file from a web link to Dropbox has finished."
+  createFolder: "Create a folder in your Dropbox, with any missing parent folders."
+  createSharedLink: "Create a link to share a Dropbox file or folder, with optional limits."
+  deleteItem: "Delete a file or folder, with everything inside it, from Dropbox."
+  getMetadata: "Get the details of a file or folder in your Dropbox."
+  listFolderContinue: "Get the next page of folder contents or changes in Dropbox."
+  listRevisions: "List the earlier versions of a file in Dropbox."
+  listSharedLinks: "List your Dropbox shared links, optionally for one file or folder."
+  searchFilesContinue: "Get the next page of file search results in Dropbox."
+  getTemporaryLink: "Get a download link for a file that works for four hours."
+  saveUrl: "Save a file from a web address into your Dropbox."
+  searchFiles: "Find files and folders in your Dropbox by name or content."

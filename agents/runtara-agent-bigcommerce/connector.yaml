@@ -147,3 +147,28 @@ specs:
       - customers_getCustomers
       - customers_createCustomers
       - customers_updateCustomers
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  locations_getLocations: "List your store's locations, such as warehouses and shops."
+  orderProducts_getOrderProducts: "List the products bought in an order."
+  orderShipments_createOrderShipments: "Record a shipment for an order, with its tracking details."
+  orderShippingAddresses_getOrderShippingAddresses: "List the shipping addresses on an order."
+  orders_createOrder: "Create a new order in your BigCommerce store."
+  orders_getOrder: "Get the details of an order in your store."
+  orders_updateOrder: "Change the details of an existing order in your store."
+  paymentActions_createOrderRefundQuotes: "Work out the refund total, tax and payment options for an order."
+  paymentActions_getOrderRefunds: "List the refunds made for an order."
+  products_createProduct: "Add a new product to your store."
+  products_getProduct: "Get the details of a product in your store."
+  products_getProducts: "List the products in your store, with optional filters."
+  products_updateProduct: "Change the details of a product in your store."
+  transactions_getOrderTransactions: "List the payment transactions for an order."
+  variantsBatch_updateVariantsBatch: "Update many product variants at once, such as price or stock."
+  customers_createCustomers: "Add up to ten new customers to your store."
+  customers_updateCustomers: "Change the details of customers in your store."
+  orderShipments_updateOrderShipment: "Change the details of a shipment on an order."
+  orderStatus_getOrderStatuses: "List the statuses an order can have in your store."
+  orders_getOrders: "Find orders in your store by status, date or customer."
+  paymentActions_createOrderRefund: "Refund all or part of an order."

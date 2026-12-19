@@ -78,3 +78,23 @@ specs:
       - deleteDraft
       - listHistory
       - getProfile
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  deleteLabel: "Permanently delete a Gmail label and remove it from all emails."
+  sendDraft: "Send a saved Gmail draft to its recipients."
+  batchModifyMessages: "Add or remove labels on several emails at once."
+  createLabel: "Create a new Gmail label."
+  deleteDraft: "Permanently delete a Gmail draft."
+  getAttachment: "Get an attachment from an email."
+  getDraft: "Get a Gmail draft with its contents."
+  getLabel: "Get a Gmail label with its message counts."
+  getMessage: "Get an email from your Gmail account."
+  getThread: "Get a Gmail conversation with all its emails."
+  modifyMessage: "Add or remove labels on an email."
+  trashMessage: "Move an email to the trash."
+  trashThread: "Move a whole conversation to the trash."
+  untrashMessage: "Take an email back out of the trash."
+  untrashThread: "Take a whole conversation back out of the trash."
+  updateLabel: "Rename a Gmail label or change how it shows."

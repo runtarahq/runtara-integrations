@@ -113,6 +113,7 @@ pub struct SendEmailOutput {
 #[capability(
     module = "mailgun",
     display_name = "Send Email (Mailgun)",
+    summary = "Send an email through your Mailgun account.",
     description = "Send an email via Mailgun REST API. Credentials are injected server-side by the runtara HTTP proxy."
 )]
 pub async fn send_email(input: SendEmailInput) -> Result<SendEmailOutput, AgentError> {
@@ -346,6 +347,7 @@ fn parse_blob_id(val: &Value) -> Result<String, AgentError> {
 
 #[capability(
     id = "send-email-with-blob",
+    summary = "Send an email through Mailgun with a saved file attached.",
     module = "mailgun",
     display_name = "Send Email With Blob Attachment (Mailgun)",
     description = "Send an email via Mailgun streaming a stored BlobRef directly as a multipart attachment on the host without buffering file bytes in WASM memory.",

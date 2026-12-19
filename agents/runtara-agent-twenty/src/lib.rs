@@ -296,6 +296,7 @@ fn records_output(answer: &Value) -> RecordsOutput {
     id = "list-records",
     module = "twenty",
     display_name = "List Records",
+    summary = "Find records in your Twenty CRM, a page at a time.",
     description = "Find an object's records by a filter, a page at a time"
 )]
 pub async fn list_records(input: ListRecordsInput) -> Result<RecordsOutput, AgentError> {
@@ -347,6 +348,7 @@ pub struct RecordOutput {
 
 #[capability(
     id = "get-record",
+    summary = "Get one record from your Twenty CRM by its reference.",
     module = "twenty",
     display_name = "Get a Record",
     description = "Read a record by its id"
@@ -414,6 +416,7 @@ fn upsert_query(upsert: bool) -> Vec<(&'static str, String)> {
     id = "create-record",
     module = "twenty",
     display_name = "Create a Record",
+    summary = "Add a record to your Twenty CRM, or update the matching one.",
     description = "Create a record of an object, or update the one with the same unique field",
     side_effects = true
 )]
@@ -472,6 +475,7 @@ pub struct CreatedRecordsOutput {
 
 #[capability(
     id = "create-records",
+    summary = "Create several records in your Twenty CRM at once.",
     module = "twenty",
     display_name = "Create Records",
     description = "Create several records of an object in one request",

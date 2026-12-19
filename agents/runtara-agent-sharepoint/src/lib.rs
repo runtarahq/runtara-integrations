@@ -663,6 +663,7 @@ pub struct GetItemOutput {
 #[capability(
     module = "sharepoint",
     display_name = "Get Item",
+    summary = "Get the details of a SharePoint file or folder.",
     description = "Get metadata for a file or folder by drive and item ID"
 )]
 pub async fn sharepoint_get_item(input: GetItemInput) -> Result<GetItemOutput, AgentError> {
@@ -699,6 +700,7 @@ pub struct GetItemByPathInput {
 #[capability(
     module = "sharepoint",
     display_name = "Get Item By Path",
+    summary = "Get the details of a SharePoint file or folder by its path.",
     description = "Resolve a path within a drive to a driveItem and return its metadata"
 )]
 pub async fn sharepoint_get_item_by_path(
@@ -762,6 +764,7 @@ pub struct DownloadFileOutput {
 #[capability(
     module = "sharepoint",
     display_name = "Download File",
+    summary = "Download a file's contents.",
     description = "Download a file's contents. Returns base64 by default; pass as_text=true for UTF-8 text."
 )]
 pub async fn sharepoint_download_file(
@@ -1191,6 +1194,7 @@ pub struct DeleteItemOutput {
 #[capability(
     module = "sharepoint",
     display_name = "Delete Item",
+    summary = "Delete a file or folder from SharePoint.",
     description = "Delete a file or folder by driveItem ID",
     side_effects = true
 )]
@@ -1238,6 +1242,7 @@ pub struct MoveItemInput {
 #[capability(
     module = "sharepoint",
     display_name = "Move / Rename Item",
+    summary = "Move or rename a file or folder.",
     description = "Move and/or rename a file or folder. At least one of new_parent_id or new_name is required.",
     side_effects = true
 )]
@@ -1320,6 +1325,7 @@ pub struct CopyItemOutput {
 #[capability(
     module = "sharepoint",
     display_name = "Copy Item",
+    summary = "Start copying a file or folder in SharePoint.",
     description = "Start an async copy of a file/folder. Returns a monitor URL — poll with Get Copy Status.",
     side_effects = true
 )]
@@ -1398,6 +1404,7 @@ pub struct GetCopyStatusOutput {
 #[capability(
     module = "sharepoint",
     display_name = "Get Copy Status",
+    summary = "Check whether a SharePoint copy has finished.",
     description = "Poll a copy operation's monitor URL. The monitor URL is absolute and skips connection auth."
 )]
 pub async fn sharepoint_get_copy_status(
@@ -1615,6 +1622,7 @@ pub struct SearchGlobalOutput {
 #[capability(
     module = "sharepoint",
     display_name = "Search (Global)",
+    summary = "Search across all of your Microsoft 365 sites and files.",
     description = "Cross-tenant search via the Microsoft Search API. Use this when per-drive Search returns 403 under app-only auth. Region is required under app-only."
 )]
 pub async fn sharepoint_search_global(
@@ -1756,6 +1764,7 @@ pub struct DownloadFileToBlobOutput {
 
 #[capability(
     id = "download-file-to-blob",
+    summary = "Save a SharePoint file so later steps can use it.",
     module = "sharepoint",
     display_name = "Download File to BlobRef",
     description = "Stream a SharePoint file directly into Runtara BlobStore on the host without loading file bytes into WASM memory, returning an opaque BlobRef.",
@@ -1893,6 +1902,7 @@ fn parse_blob_id(val: &Value) -> Result<String, AgentError> {
 
 #[capability(
     id = "upload-file-from-blob",
+    summary = "Upload a saved file to SharePoint.",
     module = "sharepoint",
     display_name = "Upload File From BlobRef",
     description = "Stream a stored BlobRef directly to SharePoint via Microsoft Graph on the host without loading file bytes into WASM memory.",

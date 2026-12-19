@@ -209,6 +209,7 @@ pub struct HashResult {
 
 #[capability(
     id = "hash",
+    summary = "Hash data using SHA-256, SHA-512, SHA-1, or MD5.",
     module = "crypto",
     display_name = "Hash",
     description = "Hash data using SHA-256, SHA-512, SHA-1, or MD5. Accepts strings or base64-encoded files."
@@ -230,6 +231,7 @@ pub fn hash(input: HashInput) -> Result<HashResult, String> {
 
 #[capability(
     id = "hmac",
+    summary = "Create HMAC authentication code using HMAC-SHA256 or HMAC-SHA512.",
     module = "crypto",
     display_name = "HMAC",
     description = "Create HMAC authentication code using HMAC-SHA256 or HMAC-SHA512. Accepts strings or base64-encoded files."

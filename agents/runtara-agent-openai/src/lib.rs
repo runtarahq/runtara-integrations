@@ -168,6 +168,7 @@ pub struct OpenaiModerateContentOutput {
 #[capability(
     module = "openai",
     display_name = "Moderate Content",
+    summary = "Check text for harmful or rule-breaking content with OpenAI.",
     description = "Check content for policy violations using OpenAI moderation API"
 )]
 pub async fn openai_moderate_content(
