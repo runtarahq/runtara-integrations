@@ -145,6 +145,7 @@ impl ExecuteWqlQueryInput {
 #[capability(
     module = "workday",
     id = "execute-wql-query",
+    summary = "Look up rows in Workday without changing anything.",
     display_name = "Execute WQL Query",
     description = "Executes a read-only Workday Query Language (WQL) query via POST /wql/v1/data and returns matching rows.",
     side_effects = false,

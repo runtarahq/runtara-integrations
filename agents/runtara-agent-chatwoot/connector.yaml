@@ -47,3 +47,17 @@ operations:
   - get-account-agents
   - list-all-teams
   - list-all-labels
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  contactDetails: "Get the details of a contact in your Chatwoot account."
+  contactUpdate: "Change the details of a contact in your Chatwoot account."
+  newConversation: "Start a new conversation with a contact in Chatwoot."
+  contactFilter: "Find contacts that match the conditions you choose."
+  contactList: "List the contacts in your Chatwoot account."
+  contactSearch: "Find contacts by name, email or phone number."
+  conversationFilter: "Find conversations that match the conditions you choose."
+  conversationList: "List the conversations in your Chatwoot account."
+  toggle-status-of-a-conversation: "Open, resolve or snooze a conversation."
+  update-custom-attributes-of-a-conversation: "Set your own extra details on a conversation."

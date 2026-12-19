@@ -2,6 +2,7 @@
   "integrationId": "chatwoot_access_token",
   "displayName": "Chatwoot",
   "description": "Connect to a Chatwoot account (Chatwoot Cloud or your own) with an access token",
+  "summary": "Handle conversations and contacts in your Chatwoot inbox.",
   "category": "messaging",
   "authType": "api_key",
   "fields": [

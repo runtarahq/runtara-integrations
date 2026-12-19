@@ -2,6 +2,7 @@
   "integrationId": "bigcommerce_api_token",
   "displayName": "BigCommerce",
   "description": "Connect to a BigCommerce store with the access token of a store-level API account",
+  "summary": "Manage your BigCommerce store's products, orders and customers.",
   "category": "ecommerce",
   "authType": "api_key",
   "fields": [

@@ -1307,7 +1307,10 @@
       ],
       "trimmedFields": [
         "client_secret"
-      ]
+      ],
+      "summary": "Store and read files in Dropbox after signing in to it.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

@@ -222,3 +222,22 @@ operations:
   - getCustomer
   - createCustomer
   - updateCustomer
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  createCustomer: "Add a new customer with their name, email and billing address."
+  createProduct: "Add a new product with its name, number, stock and price."
+  getCustomer: "Get a customer's details from your Shopware store."
+  getOrder: "Get an order's number, amounts and dates from your store."
+  getProduct: "Get a product or one of its variants from your store."
+  searchCustomers: "Find customers in your store that match what you look for."
+  searchOrders: "Find orders by number, date or other details."
+  searchProducts: "Find products in your store by number or other details."
+  transitionDeliveryState: "Mark an order's delivery as shipped, cancelled or another state."
+  transitionOrderState: "Move an order on to in progress, completed or cancelled."
+  transitionPaymentState: "Mark an order's payment as paid, refunded or cancelled."
+  updateOrder: "Change an order's details, such as the customer's comment."
+  updateOrderDelivery: "Change an order's delivery details, such as its tracking codes."
+  updateProduct: "Change a product's stock, price, name or other details."
+  updateCustomer: "Change a customer's details in your store."

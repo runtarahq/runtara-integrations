@@ -295,7 +295,10 @@
       "trimmedFields": [
         "api_key",
         "webhook_secret"
-      ]
+      ],
+      "summary": "Read and update contacts, accounts and deals in your EspoCRM.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

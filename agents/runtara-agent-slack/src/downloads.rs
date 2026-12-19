@@ -27,6 +27,7 @@ pub struct GetFileInfoOutput {
 #[capability(
     module = "slack",
     display_name = "Get File Info",
+    summary = "Get a Slack file's name, size and type, without downloading it.",
     description = "Read Slack file metadata without downloading content. Requires files:read.",
     side_effects = false,
     rate_limited = true
@@ -89,6 +90,7 @@ pub struct DownloadFileOutput {
 #[capability(
     module = "slack",
     display_name = "Download File",
+    summary = "Download a file shared in Slack.",
     description = "Download a Slack-hosted file by ID with files:read. Returns base64 content; never stores it automatically.",
     side_effects = false,
     rate_limited = true
@@ -198,6 +200,7 @@ pub struct DownloadFileToBlobOutput {
 
 #[capability(
     id = "download-file-to-blob",
+    summary = "Save a file shared in Slack so later steps can use it.",
     module = "slack",
     display_name = "Download File to BlobRef",
     description = "Stream a Slack-hosted file directly into Runtara BlobStore on the host without loading file bytes into WASM memory, returning an opaque BlobRef. Requires files:read.",

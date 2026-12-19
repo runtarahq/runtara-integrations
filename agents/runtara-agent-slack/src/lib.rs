@@ -259,6 +259,7 @@ pub struct SendMessageOutput {
 #[capability(
     module = "slack",
     display_name = "Send Message",
+    summary = "Send a message to a Slack channel or user.",
     description = "Send a message to a Slack channel or user. Supports plain text with mrkdwn formatting and Block Kit for rich layouts."
 )]
 pub async fn send_message(input: SendMessageInput) -> Result<SendMessageOutput, AgentError> {
@@ -477,6 +478,7 @@ pub struct UploadFileOutput {
 #[capability(
     module = "slack",
     display_name = "Upload File",
+    summary = "Upload a file to a Slack channel.",
     description = "Upload a file to a Slack channel. Accepts base64-encoded content. Uses the Slack V2 upload API (files.getUploadURLExternal → raw POST → files.completeUploadExternal)."
 )]
 pub async fn upload_file(input: UploadFileInput) -> Result<UploadFileOutput, AgentError> {
@@ -710,6 +712,7 @@ fn parse_blob_id(val: &Value) -> Result<String, AgentError> {
 
 #[capability(
     id = "upload-file-from-blob",
+    summary = "Upload a saved file to a Slack channel.",
     module = "slack",
     display_name = "Upload File From BlobRef",
     description = "Upload a stored BlobRef to a Slack channel using Slack V2 upload API, streaming file bytes directly from Runtara BlobStore on the host without loading bytes into WASM memory.",

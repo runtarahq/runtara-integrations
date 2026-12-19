@@ -412,3 +412,24 @@ specs:
       - id: listPurchaseOrders
         method: get
         path: /purchaseOrders
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  approveBusinessProcessStep: "Approve a step waiting for you in a Workday process."
+  cancelRequisition: "Cancel a purchase requisition in Workday."
+  denyBusinessProcessStep: "Turn down a step waiting for you in a Workday process."
+  getBusinessProcessEvent: "Get the details of a business process in Workday."
+  getCustomerInvoice: "Get a customer invoice or adjustment from Workday."
+  getExpenseReport: "Get an expense report from Workday."
+  getJobProfile: "Get a job profile from Workday."
+  getRequisition: "Get a purchase requisition from Workday."
+  getSupervisoryOrganization: "Get a supervisory organization, such as a team, from Workday."
+  getSupplierInvoiceRequest: "Get an invoice a supplier submitted for payment in Workday."
+  getWorker: "Get a worker's staffing details from Workday."
+  listWorkerEligibleAbsenceTypes: "List the types of time off a worker can ask for."
+  createExpenseReport: "Start a draft expense report."
+  createRequisition: "Create a purchase requisition."
+  listJobProfiles: "List the job profiles in Workday."
+  listSupervisoryOrganizations: "List the teams and their managers in Workday."
+  listWorkerTimeOffDetails: "List a worker's time off and its status."

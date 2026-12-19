@@ -121,3 +121,16 @@ custom_capabilities:
   - function: search
     input: SearchWebInput
     outputs: []
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  answer: "Search the web and answer a question, with cited sources."
+  getAgentRun: "Get the details and progress of an Exa agent run."
+  websets-get: "Get an Exa webset with its status, searches and enrichments."
+  websets-searches-get: "Get the details of a search within an Exa webset."
+  createAgentRun: "Start an Exa agent researching a task for you."
+  searchAdvanced: "Search the web with Exa and get the most relevant pages."
+  websets-cancel: "Stop everything a webset is still doing."
+  websets-create: "Start a webset: a collection of web results Exa gathers for you."
+  websets-searches-create: "Run a new search to add results to a webset."

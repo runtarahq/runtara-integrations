@@ -2,6 +2,7 @@
   "integrationId": "mattermost_bot_token",
   "displayName": "Mattermost",
   "description": "Connect to a Mattermost server as a bot account",
+  "summary": "Post and read messages in Mattermost as your bot.",
   "category": "messaging",
   "authType": "api_key",
   "fields": [

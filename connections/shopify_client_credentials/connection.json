@@ -2,6 +2,7 @@
   "integrationId": "shopify_client_credentials",
   "displayName": "Shopify (Client Credentials)",
   "description": "Connect to Shopify Admin API using OAuth2 client credentials (client ID and secret)",
+  "summary": "Manage your Shopify store using your app's client ID and secret.",
   "category": "ecommerce",
   "fields": [
     {

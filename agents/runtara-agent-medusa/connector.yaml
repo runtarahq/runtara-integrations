@@ -112,3 +112,17 @@ custom_capabilities:
   - function: list_payments
     input: ListPaymentsFilteredInput
     outputs: [MedusaPage]
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  convertDraftOrder: "Finalise a draft order and turn it into a real order."
+  getCustomer: "Get a customer's details from your Medusa store."
+  getDraftOrder: "Get the details of a draft order."
+  getOrder: "Get the details of an order."
+  getPayment: "Get the details of a payment."
+  getProduct: "Get the details of a product."
+  updateInventoryLevel: "Change an inventory item's stock at a location."
+  listInventoryLevels: "List how much stock of an item you have at each location."
+  listProductVariants: "List the variants of a product, such as sizes or colors."
+  listStockLocations: "List the places you keep stock."

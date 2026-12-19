@@ -177,7 +177,10 @@
       ],
       "trimmedFields": [
         "api_token"
-      ]
+      ],
+      "summary": "Work with deals, people and organizations in Pipedrive.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

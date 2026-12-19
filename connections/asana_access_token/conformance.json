@@ -4046,7 +4046,10 @@
       ],
       "trimmedFields": [
         "access_token"
-      ]
+      ],
+      "summary": "Work with Asana tasks and projects using a personal access token.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

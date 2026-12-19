@@ -2,6 +2,7 @@
   "integrationId": "stripe_api_key",
   "displayName": "Stripe",
   "description": "Connect to Stripe API for payments, invoices, and subscriptions",
+  "summary": "Take payments and manage invoices and subscriptions in Stripe.",
   "category": "payment",
   "authType": "api_key",
   "fields": [

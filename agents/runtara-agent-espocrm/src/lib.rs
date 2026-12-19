@@ -303,6 +303,7 @@ fn records_output(answer: &Value) -> RecordsOutput {
     id = "list-records",
     module = "espocrm",
     display_name = "List Records",
+    summary = "Find records in your EspoCRM by the conditions you choose.",
     description = "Find an entity type's records by conditions"
 )]
 pub async fn list_records(input: ListRecordsInput) -> Result<RecordsOutput, AgentError> {
@@ -347,6 +348,7 @@ pub struct RecordOutput {
 
 #[capability(
     id = "get-record",
+    summary = "Get one record from your EspoCRM by its reference.",
     module = "espocrm",
     display_name = "Get a Record",
     description = "Read a record by its id"
@@ -396,6 +398,7 @@ pub struct CreateRecordInput {
     id = "create-record",
     module = "espocrm",
     display_name = "Create a Record",
+    summary = "Add a new record, such as a contact or account, to your EspoCRM.",
     description = "Create a record of an entity type",
     side_effects = true
 )]

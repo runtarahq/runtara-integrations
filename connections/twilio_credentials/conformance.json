@@ -1653,7 +1653,10 @@
       ],
       "trimmedFields": [
         "auth_token"
-      ]
+      ],
+      "summary": "Send text messages and WhatsApp messages, and make calls, with Twilio.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

@@ -2,6 +2,7 @@
   "integrationId": "asana_oauth",
   "displayName": "Asana (OAuth 2.0)",
   "description": "Connect to Asana with OAuth 2.0 authorization",
+  "summary": "Work with Asana tasks and projects after signing in to Asana.",
   "category": "api",
   "authType": "oauth2_authorization_code",
   "fields": [

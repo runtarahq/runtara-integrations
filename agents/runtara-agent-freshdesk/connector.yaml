@@ -49,3 +49,22 @@ operations:
   - listGroups
   - listTicketFields
   - getCurrentAgent
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  deleteCompany: "Delete a company from your Freshdesk helpdesk."
+  getCompany: "Get the details of a company in Freshdesk."
+  getContact: "Get the details of a contact in Freshdesk."
+  getCurrentAgent: "Get the profile of the Freshdesk agent this connection uses."
+  getTicket: "Get a Freshdesk ticket, optionally with its conversations."
+  listTicketFields: "List the standard and custom fields used on your Freshdesk tickets."
+  searchCompanies: "Find Freshdesk companies by name, domain or other details."
+  searchContacts: "Find Freshdesk contacts by name, company or other details."
+  searchTickets: "Find Freshdesk tickets by status, priority, tag and more."
+  createCompany: "Add a customer company to Freshdesk."
+  createContact: "Add a new contact to Freshdesk."
+  createTicket: "Open a new Freshdesk ticket."
+  updateCompany: "Change the details of a Freshdesk company."
+  updateContact: "Change the details of a Freshdesk contact."
+  updateTicket: "Change a ticket's status, priority or other details."

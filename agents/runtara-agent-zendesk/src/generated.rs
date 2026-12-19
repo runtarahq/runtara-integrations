@@ -5144,7 +5144,8 @@ Returns a maximum of 100 records per page.
 
 * Admins
 * Agents
-"##
+"##,
+    summary = r##"List the groups of agents in your Zendesk account."##
 )]
 pub async fn list_groups(input: ListGroupsInput) -> Result<GroupsResponse, AgentError> {
     let connection = kit::require_connection(&input._connection, "ZENDESK")?;
@@ -5312,6 +5313,7 @@ organization names.
 * Admins
 * Agents assigned to a custom role with permissions to manage organizations (Enterprise only)
 "##,
+    summary = r##"Add a new organization with a unique name to Zendesk."##,
     side_effects = true
 )]
 pub async fn create_organization(
@@ -5402,7 +5404,8 @@ Only valid with cursor pagination (page[size], page[after], page[before]).
 
 * Admins
 * Agents
-"##
+"##,
+    summary = r##"Get the details of an organization in Zendesk."##
 )]
 pub async fn show_organization(
     input: ShowOrganizationInput,
@@ -5565,6 +5568,7 @@ Agents with no permissions restrictions can only update "notes" on organizations
 }
 ```
 "##,
+    summary = r##"Change the details of an organization in Zendesk."##,
     side_effects = true
 )]
 pub async fn update_organization(
@@ -5704,7 +5708,8 @@ The response is similar to the response of `GET /api/v2/search?`, with a few cha
 * `meta` - Has the following nested properties: `has_more` and `after_cursor`. The `has_more` property indicates whether the next page has more results. The `after_cursor` property is the cursor used to paginate to the next page. It expires after one hour.
 
 There's no `count` property.
-"##
+"##,
+    summary = r##"Exports a set of results."##
 )]
 pub async fn export_search_results(
     input: ExportSearchResultsInput,
@@ -5841,7 +5846,8 @@ Errors are represented as JSON objects which have the following keys:
   "description": "Sorry, we could not complete your search query. Please try again in a moment."
 }
 ```
-"##
+"##,
+    summary = r##"Returns the search results."##
 )]
 pub async fn list_search_results(
     input: ListSearchResultsInput,
@@ -5991,7 +5997,8 @@ When using offset pagination, use the following parameters to change the sort or
 #### Allowed For
 
 * Agents
-"##
+"##,
+    summary = r##"Returns the comments added to the ticket."##
 )]
 pub async fn list_ticket_comments(
     input: ListTicketCommentsInput,
@@ -6190,7 +6197,8 @@ The following sideloads are supported:
 #### Allowed For
 
 * Anyone
-"##
+"##,
+    summary = r##"Returns a list of all system and custom ticket fields in your account."##
 )]
 pub async fn list_ticket_fields(
     input: ListTicketFieldsInput,
@@ -6794,6 +6802,7 @@ The rate limiting mechanism behaves as described in
 [Rate limits](/api-reference/introduction/rate-limits/) in the API introduction.
 Zendesk recommends that you obey the Retry-After header values.
 To delete many tickets, you may use [Bulk Delete Tickets](/api-reference/ticketing/tickets/tickets/#bulk-delete-tickets)."##,
+    summary = r##"Delete a support ticket from Zendesk."##,
     side_effects = true
 )]
 pub async fn delete_ticket(input: DeleteTicketInput) -> Result<Value, AgentError> {
@@ -7011,7 +7020,8 @@ See [Sideloading](/documentation/api-basics/working-with-data/side_loading/#supp
     description = r##"Returns a number of ticket properties, but doesn't include the full comment thread. The initial comment is available in the ticket's [description property](/api-reference/ticketing/tickets/tickets/#json-format). To retrieve all the ticket's comments, use [List Comments](/api-reference/ticketing/tickets/ticket_comments/#list-comments).
 
 #### Allowed For
-* Agents"##
+* Agents"##,
+    summary = r##"Returns a number of ticket properties, but doesn't include the full comment thread."##
 )]
 pub async fn show_ticket(input: ShowTicketInput) -> Result<TicketResponse, AgentError> {
     let connection = kit::require_connection(&input._connection, "ZENDESK")?;
@@ -7970,6 +7980,7 @@ Example response:
 
 * Admins and [agents in custom roles with permission](https://support.zendesk.com/hc/en-us/articles/4408882153882#topic_cxn_hig_bd) to manage end users or team members
 "##,
+    summary = r##"Add a Zendesk user, or update them if they already exist."##,
     side_effects = true
 )]
 pub async fn create_or_update_user(
@@ -8554,7 +8565,8 @@ See [Using Offset Pagination](/api-reference/introduction/pagination/#using-offs
 #### Allowed For
 
 * Agents
-"##
+"##,
+    summary = r##"Returns an array of users who meet the search criteria."##
 )]
 pub async fn search_users(input: SearchUsersInput) -> Result<UsersResponse, AgentError> {
     let connection = kit::require_connection(&input._connection, "ZENDESK")?;
@@ -8608,7 +8620,8 @@ See [Sideloading](/documentation/api-basics/working-with-data/side_loading/#supp
 Zendesk API calls made by end users from a Zendesk help center must include `authenticity_token` in the `X-CSRF-Token` HTTP header. This helps prevent [cross-site request forgery (CSRF)](https://en.wikipedia.org/wiki/Cross-site_request_forgery) attacks.
 
 For an example using an authenticity token, see the AJAX request in the [Upgrading from Templating API v1](https://developer.zendesk.com/documentation/help_center/help-center-templates/v1#jquery) documentation.
-"##
+"##,
+    summary = r##"Get the details of the Zendesk user you are signed in as."##
 )]
 pub async fn show_current_user(
     input: ShowCurrentUserInput,
@@ -8657,7 +8670,8 @@ See [Sideloading](/documentation/api-basics/working-with-data/side_loading/#supp
     description = r##"#### Allowed For
 
 * Agents
-"##
+"##,
+    summary = r##"Get the details of a person in your Zendesk account."##
 )]
 pub async fn show_user(input: ShowUserInput) -> Result<UserResponse, AgentError> {
     let connection = kit::require_connection(&input._connection, "ZENDESK")?;

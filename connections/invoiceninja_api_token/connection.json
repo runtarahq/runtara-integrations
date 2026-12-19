@@ -2,6 +2,7 @@
   "integrationId": "invoiceninja_api_token",
   "displayName": "Invoice Ninja",
   "description": "Connect to Invoice Ninja (invoicing.co or your own server) with an API token",
+  "summary": "Manage invoices, clients and payments in Invoice Ninja.",
   "category": "erp",
   "authType": "api_key",
   "fields": [

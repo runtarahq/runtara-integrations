@@ -34,3 +34,21 @@ operations:
   - GetOrder
   - ListOrders
   - ListCarrierAccounts
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  CreateTransaction: "Buy a shipping label using a rate you chose."
+  GetAddress: "Get the details of an address saved in Shippo."
+  GetOrder: "Get the details of an order saved in Shippo."
+  GetRate: "Get the price and service details of a shipping rate."
+  GetRefund: "Get the details of a refund for a shipping label."
+  GetShipment: "Get the details of a shipment, including its rates."
+  GetTransaction: "Get a shipping label you bought, with a fresh link to download it."
+  ValidateAddress: "Check that a saved address is valid for shipping."
+  CreateAddress: "Save an address to ship from or to."
+  CreateOrder: "Create an order to ship with Shippo."
+  CreateRefund: "Ask for a refund of an unused shipping label."
+  CreateShipment: "Create a shipment to get rates for."
+  CreateTrack: "Get told when a parcel's tracking status changes."
+  ListShipmentRates: "List the shipping rates available for a shipment."

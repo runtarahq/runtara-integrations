@@ -1532,7 +1532,10 @@
       ],
       "trimmedFields": [
         "client_secret"
-      ]
+      ],
+      "summary": "Use Gmail, Google Sheets and Google Drive after signing in to Google.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

@@ -541,6 +541,7 @@ fn send_message_batch_body(input: &SendMessageBatchInput) -> Value {
 
 #[capability(
     id = "queue-send-message-batch",
+    summary = "Send up to 10 messages to an Amazon SQS queue at once.",
     module = "sqs",
     display_name = "Send Message Batch",
     description = "Send up to 10 messages to an SQS queue in a single request.",
@@ -780,6 +781,7 @@ fn delete_message_batch_body(input: &DeleteMessageBatchInput) -> Value {
 
 #[capability(
     id = "queue-delete-message-batch",
+    summary = "Remove up to 10 messages from an Amazon SQS queue at once.",
     module = "sqs",
     display_name = "Delete Message Batch",
     description = "Delete up to 10 messages from an SQS queue in a single request.",
@@ -910,6 +912,7 @@ fn change_visibility_batch_body(input: &ChangeMessageVisibilityBatchInput) -> Va
 
 #[capability(
     id = "queue-change-message-visibility-batch",
+    summary = "Change how long up to 10 queue messages stay hidden from others.",
     module = "sqs",
     display_name = "Change Message Visibility Batch",
     description = "Change the visibility timeout of up to 10 messages in a single request.",
@@ -1178,6 +1181,7 @@ fn list_queues_body(input: &ListQueuesInput) -> Value {
     id = "queue-list-queues",
     module = "sqs",
     display_name = "List Queues",
+    summary = "List your Amazon SQS queues.",
     description = "List SQS queue URLs, optionally filtered by name prefix.",
     side_effects = false,
     idempotent = true
@@ -1241,6 +1245,7 @@ pub struct GetQueueUrlInput {
     id = "queue-get-queue-url",
     module = "sqs",
     display_name = "Get Queue URL",
+    summary = "Find an Amazon SQS queue's address from its name.",
     description = "Resolve a queue name to its URL.",
     side_effects = false,
     idempotent = true

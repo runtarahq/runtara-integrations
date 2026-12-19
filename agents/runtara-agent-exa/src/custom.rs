@@ -317,6 +317,7 @@ impl SearchWebInput {
 #[capability(
     module = "exa",
     display_name = "Search",
+    summary = "Search the web with Exa and get the best matching pages.",
     description = "Search the web with Exa: ranked pages for a query, optionally with each page's text, highlights or summary.",
     side_effects = false,
     rate_limited = true

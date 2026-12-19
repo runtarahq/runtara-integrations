@@ -2,6 +2,7 @@
   "integrationId": "sendgrid_api_key",
   "displayName": "SendGrid",
   "description": "Connect to Twilio SendGrid v3 API for transactional email, dynamic templates, suppressions, and marketing contacts/lists",
+  "summary": "Send email and manage contacts with your SendGrid account.",
   "category": "email",
   "authType": "api_key",
   "fields": [

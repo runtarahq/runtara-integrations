@@ -516,7 +516,10 @@
       ],
       "trimmedFields": [
         "consumer_secret"
-      ]
+      ],
+      "summary": "Manage your WooCommerce store's products, orders and customers.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

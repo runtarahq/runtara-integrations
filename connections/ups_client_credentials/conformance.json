@@ -980,7 +980,10 @@
       ],
       "trimmedFields": [
         "client_secret"
-      ]
+      ],
+      "summary": "Rate, ship and track parcels with UPS.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

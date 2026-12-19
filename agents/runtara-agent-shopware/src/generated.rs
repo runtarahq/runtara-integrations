@@ -6680,6 +6680,7 @@ pub struct CreateCustomerInput {
     id = "create-customer",
     display_name = r##"Create Customer"##,
     description = r##"Creates a customer: their `customerNumber`, `firstName`, `lastName` and `email`, the `groupId` and `salesChannelId` they belong to, and their `defaultBillingAddress` and `defaultShippingAddress` (each with `firstName`, `lastName`, `street`, `zipcode`, `city` and `countryId`). Search Entities finds the `customer-group`, `sales-channel` and `country` records."##,
+    summary = r##"Add a new customer with their name, email and billing address."##,
     side_effects = true
 )]
 pub async fn create_customer(
@@ -6779,7 +6780,8 @@ pub struct GetCustomerInput {
     module = "shopware",
     id = "get-customer",
     display_name = r##"Get Customer"##,
-    description = r##"Reads a customer by their ID."##
+    description = r##"Reads a customer by their ID."##,
+    summary = r##"Get a customer's details from your Shopware store."##
 )]
 pub async fn get_customer(
     input: GetCustomerInput,
@@ -6895,7 +6897,8 @@ pub struct SearchCustomersInput {
     module = "shopware",
     id = "search-customers",
     display_name = r##"Search Customers"##,
-    description = r##"Searches customers with Shopware's search criteria: `filter` (as `[{"type": "equals", "field": "email", "value": "jane@example.com"}]`), `sort`, `limit` and `page` (from 1), or `ids`. Their addresses come back only when `associations` asks for them (`{"addresses": {}}`)."##
+    description = r##"Searches customers with Shopware's search criteria: `filter` (as `[{"type": "equals", "field": "email", "value": "jane@example.com"}]`), `sort`, `limit` and `page` (from 1), or `ids`. Their addresses come back only when `associations` asks for them (`{"addresses": {}}`)."##,
+    summary = r##"Find customers in your store that match what you look for."##
 )]
 pub async fn search_customers(
     input: SearchCustomersInput,
@@ -7407,6 +7410,7 @@ pub struct UpdateCustomerInput {
     id = "update-customer",
     display_name = r##"Update Customer"##,
     description = r##"Updates a customer with the fields given."##,
+    summary = r##"Change a customer's details in your store."##,
     side_effects = true
 )]
 pub async fn update_customer(
@@ -7505,7 +7509,8 @@ pub struct GetOrderInput {
     module = "shopware",
     id = "get-order",
     display_name = r##"Get Order"##,
-    description = r##"Reads an order by its ID: its number, amounts, dates and the IDs of what it refers to. Its line items, deliveries and payments come back only from Search Orders with the order's ID in `ids` and `associations`."##
+    description = r##"Reads an order by its ID: its number, amounts, dates and the IDs of what it refers to. Its line items, deliveries and payments come back only from Search Orders with the order's ID in `ids` and `associations`."##,
+    summary = r##"Get an order's number, amounts and dates from your store."##
 )]
 pub async fn get_order(input: GetOrderInput) -> Result<GetOrder200Response, AgentError> {
     let connection = kit::require_connection(&input._connection, "SHOPWARE")?;
@@ -7619,7 +7624,8 @@ pub struct SearchOrdersInput {
     module = "shopware",
     id = "search-orders",
     display_name = r##"Search Orders"##,
-    description = r##"Searches orders with Shopware's search criteria: `filter` (as `[{"type": "equals", "field": "orderNumber", "value": "10001"}]`, or a `range` of `orderDateTime`), `sort`, `limit` and `page` (from 1), or `ids`. What an order refers to comes back only when `associations` asks for it: `{"lineItems": {}, "deliveries": {}, "transactions": {}}` for its line items, its deliveries (with their tracking codes and state) and its payments."##
+    description = r##"Searches orders with Shopware's search criteria: `filter` (as `[{"type": "equals", "field": "orderNumber", "value": "10001"}]`, or a `range` of `orderDateTime`), `sort`, `limit` and `page` (from 1), or `ids`. What an order refers to comes back only when `associations` asks for it: `{"lineItems": {}, "deliveries": {}, "transactions": {}}` for its line items, its deliveries (with their tracking codes and state) and its payments."##,
+    summary = r##"Find orders by number, date or other details."##
 )]
 pub async fn search_orders(
     input: SearchOrdersInput,
@@ -8064,6 +8070,7 @@ pub struct UpdateOrderInput {
     id = "update-order",
     display_name = r##"Update Order"##,
     description = r##"Updates an order with the fields given, such as its `customerComment`, `affiliateCode` or `customFields`. Its state is changed by Transition Order State."##,
+    summary = r##"Change an order's details, such as the customer's comment."##,
     side_effects = true
 )]
 pub async fn update_order(input: UpdateOrderInput) -> Result<GetOrder200Response, AgentError> {
@@ -8317,6 +8324,7 @@ pub struct UpdateOrderDeliveryInput {
     id = "update-order-delivery",
     display_name = r##"Update Order Delivery"##,
     description = r##"Updates a delivery of an order (its ID among the order's `deliveries`) with the fields given, such as its `trackingCodes`, a list that replaces the delivery's."##,
+    summary = r##"Change an order's delivery details, such as its tracking codes."##,
     side_effects = true
 )]
 pub async fn update_order_delivery(
@@ -8429,6 +8437,7 @@ Note: If you choose a transition which is not possible, you will get an error th
     id = "transition-delivery-state",
     display_name = r##"Transition Delivery State"##,
     description = r##"Moves a delivery of an order (its ID among the order's `deliveries`) to another state with a `transition`, such as `ship` (shipped) or `cancel`. Answers the delivery's new state (`technicalName`). A transition the delivery's state does not allow is refused, naming the ones it does."##,
+    summary = r##"Mark an order's delivery as shipped, cancelled or another state."##,
     side_effects = true
 )]
 pub async fn transition_delivery_state(
@@ -8529,6 +8538,7 @@ Note: If you choose a transition that is not available, you will get an error th
     id = "transition-order-state",
     display_name = r##"Transition Order State"##,
     description = r##"Moves an order to another state with a `transition`, as the Administration does: from open, `process` (in progress) or `cancel`; from in progress, `complete`. Shopware mails the customer as its flows say, unless `sendMail` is false. Answers the order's new state, whose `technicalName` is `in_progress`, `completed`, `cancelled`, … A transition the order's state does not allow is refused, naming the ones it does."##,
+    summary = r##"Move an order on to in progress, completed or cancelled."##,
     side_effects = true
 )]
 pub async fn transition_order_state(input: TransitionOrderStateInput) -> Result<Value, AgentError> {
@@ -8627,6 +8637,7 @@ Note: If you choose a transition that is not available, you will get an error th
     id = "transition-payment-state",
     display_name = r##"Transition Payment State"##,
     description = r##"Moves a payment of an order (its ID among the order's `transactions`) to another state with a `transition`, such as `paid`, `refund` or `cancel`. It records the payment's state; it moves no money. Answers the payment's new state (`technicalName`). A transition the payment's state does not allow is refused, naming the ones it does."##,
+    summary = r##"Mark an order's payment as paid, refunded or cancelled."##,
     side_effects = true
 )]
 pub async fn transition_payment_state(
@@ -9434,6 +9445,7 @@ pub struct CreateProductInput {
     id = "create-product",
     display_name = r##"Create Product"##,
     description = r##"Creates a product: its `productNumber`, `stock`, `name`, `taxId` and `price` (per currency, its `currencyId`, `gross`, `net` and `linked`; Search Entities finds the `tax` and `currency` records). A variant gives its product's ID as `parentId`, and inherits what it leaves out. An `id` of your own (32 hex digits) lets a workflow look the product up when a create's outcome is unknown."##,
+    summary = r##"Add a new product with its name, number, stock and price."##,
     side_effects = true
 )]
 pub async fn create_product(
@@ -9612,7 +9624,8 @@ pub struct GetProductInput {
     module = "shopware",
     id = "get-product",
     display_name = r##"Get Product"##,
-    description = r##"Reads a product or a variant by its ID. A variant leaves empty what it inherits from its parent product."##
+    description = r##"Reads a product or a variant by its ID. A variant leaves empty what it inherits from its parent product."##,
+    summary = r##"Get a product or one of its variants from your store."##
 )]
 pub async fn get_product(input: GetProductInput) -> Result<CreateProduct200Response, AgentError> {
     let connection = kit::require_connection(&input._connection, "SHOPWARE")?;
@@ -9726,7 +9739,8 @@ pub struct SearchProductsInput {
     module = "shopware",
     id = "search-products",
     display_name = r##"Search Products"##,
-    description = r##"Searches products with Shopware's search criteria: `filter` (as `[{"type": "equals", "field": "productNumber", "value": "SW10001"}]`), `sort`, `limit` and `page` (from 1), or `ids`. A variant's `parentId` is its product's; it inherits what it leaves empty. What a product refers to comes back only when `associations` asks for it (`{"categories": {}, "media": {}}`)."##
+    description = r##"Searches products with Shopware's search criteria: `filter` (as `[{"type": "equals", "field": "productNumber", "value": "SW10001"}]`), `sort`, `limit` and `page` (from 1), or `ids`. A variant's `parentId` is its product's; it inherits what it leaves empty. What a product refers to comes back only when `associations` asks for it (`{"categories": {}, "media": {}}`)."##,
+    summary = r##"Find products in your store by number or other details."##
 )]
 pub async fn search_products(
     input: SearchProductsInput,
@@ -10541,6 +10555,7 @@ pub struct UpdateProductInput {
     id = "update-product",
     display_name = r##"Update Product"##,
     description = r##"Updates a product or a variant with the fields given: `stock`, `price`, `active`, `name` or any other."##,
+    summary = r##"Change a product's stock, price, name or other details."##,
     side_effects = true
 )]
 pub async fn update_product(

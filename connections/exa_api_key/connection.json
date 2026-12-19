@@ -2,6 +2,7 @@
   "integrationId": "exa_api_key",
   "displayName": "Exa",
   "description": "Connect to the Exa API for web search, page contents, cited answers, research agent runs and Websets",
+  "summary": "Search the web and read pages, with cited answers, using Exa.",
   "category": "api",
   "authType": "api_key",
   "fields": [

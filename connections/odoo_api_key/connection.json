@@ -2,6 +2,7 @@
   "integrationId": "odoo_api_key",
   "displayName": "Odoo",
   "description": "Connect to Odoo 19 or later through its External JSON-2 API, with a user's API key",
+  "summary": "Read and update records in your Odoo database.",
   "category": "erp",
   "authType": "api_key",
   "fields": [

@@ -127,3 +127,32 @@ operations:
   - getCreditNote
   - createCreditNote
   - updateCreditNote
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  createExpense: "Record an expense in a category for a member of your team."
+  createTax: "Create a tax that can be applied to invoice lines."
+  getClient: "Get a client's details from your FreshBooks account."
+  getCreditNote: "Get a credit note from your FreshBooks account."
+  getEstimate: "Get an estimate from your FreshBooks account."
+  getExpense: "Get an expense from your FreshBooks account."
+  getExpenseCategory: "Get an expense category from your FreshBooks account."
+  getInvoice: "Get an invoice from your FreshBooks account."
+  getItem: "Get an item you sell from your FreshBooks account."
+  getPayment: "Get a payment from your FreshBooks account."
+  getTax: "Get a tax from your FreshBooks account."
+  listClients: "List the clients in your FreshBooks account, a page at a time."
+  createClient: "Add a new client to your FreshBooks account."
+  createCreditNote: "Give a client credit they can use against invoices."
+  createEstimate: "Create a draft estimate for a client."
+  createInvoice: "Create a draft invoice for a client."
+  createItem: "Add something you sell to your FreshBooks items."
+  updateClient: "Change a client's details."
+  updateCreditNote: "Change a credit note or its lines."
+  updateEstimate: "Change an estimate or its lines."
+  updateExpense: "Change the details of an expense."
+  updateInvoice: "Change an invoice or its lines."
+  updateItem: "Change the details of an item you sell."
+  updatePayment: "Change the details of a payment."
+  updateTax: "Change the name or rate of a tax."

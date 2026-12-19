@@ -2,6 +2,7 @@
   "integrationId": "twilio_credentials",
   "displayName": "Twilio",
   "description": "Connect to Twilio (SMS, WhatsApp, Voice, Lookup, Verify) using Account SID and Auth Token, or an API Key SID and Secret",
+  "summary": "Send text messages and WhatsApp messages, and make calls, with Twilio.",
   "category": "messaging",
   "authType": "api_key",
   "fields": [

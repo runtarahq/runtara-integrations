@@ -13264,6 +13264,7 @@ If both, TrackingNumber and MailInnovationsTrackingNumber are provided, the requ
     id = "label-recovery",
     display_name = r##"Label Recovery"##,
     description = r##"The Label Shipping API allows us to retrieve forward and return labels."##,
+    summary = r##"Get a UPS shipping label again, for sending or for returns."##,
     side_effects = true
 )]
 pub async fn label_recovery(
@@ -13344,6 +13345,7 @@ city = validation will include city.Length 15"##
     display_name = r##"Shipment"##,
     description = r##"The Shipping API makes UPS shipping services available to client applications that communicate with UPS 
 using the Internet"##,
+    summary = r##"Create a UPS shipment and get its shipping label."##,
     side_effects = true
 )]
 pub async fn shipment(input: ShipmentInput) -> Result<ShipResponseWrapper, AgentError> {
@@ -13419,6 +13421,7 @@ upper case. Length 18"##
     id = "void-shipment",
     display_name = r##"Void Shipment"##,
     description = r##"The Void Shipping API is used to cancel the previously scheduled shipment"##,
+    summary = r##"Cancel a UPS shipment you already scheduled."##,
     side_effects = true
 )]
 pub async fn void_shipment(

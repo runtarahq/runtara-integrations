@@ -62,3 +62,28 @@ operations:
   - storeProduct
   - showProduct
   - updateProduct
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  bulkClients: "Archive, restore, delete or update many clients at once."
+  bulkInvoices: "Apply one action to several invoices at once."
+  bulkQuotes: "Apply one action to several quotes at once."
+  getClients: "List the clients in your Invoice Ninja account, with filters."
+  getInvoices: "List your invoices, with filters to narrow them down."
+  getProducts: "List the products in your company, with optional filters."
+  getQuotes: "List your quotes, with filters to narrow them down."
+  showClient: "Get a client's details from Invoice Ninja."
+  showCredit: "Get the details of a credit note."
+  showInvoice: "Get the details of an invoice."
+  showPayment: "Get the details of a payment."
+  showProduct: "Get the details of a product."
+  showQuote: "Get the details of a quote."
+  storeClient: "Add a new client, with their contacts, to Invoice Ninja."
+  storeInvoice: "Create a new invoice for a client."
+  storeProduct: "Add a new product to your company."
+  storeQuote: "Create a new quote for a client."
+  updateClient: "Change a client's details and contacts."
+  updateInvoice: "Change the details of an existing invoice."
+  updateProduct: "Change the details of a product."
+  updateQuote: "Change the details of an existing quote."

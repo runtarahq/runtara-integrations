@@ -206,3 +206,27 @@ operations:
   - GetV1CustomersCustomerId
   - PostV1Customers
   - PutV1CustomersCustomerId
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  addShipmentTrack: "Add a tracking number to an order's shipment."
+  getCustomer: "Get a customer's details from your Magento store."
+  getStockItem: "Get the stock quantity and in-stock status of a SKU."
+  getStoreConfigs: "Get each store view's settings, such as locale, currency and time zone."
+  invoiceOrder: "Invoice an order, and capture its payment where possible."
+  refundOrder: "Refund an order offline with a credit memo."
+  searchSources: "Find the inventory sources that match your criteria."
+  shipOrder: "Ship an order's items, with optional tracking numbers."
+  updateCustomer: "Change a customer's details in your store."
+  updateProduct: "Change a product's details, or rename its SKU."
+  addOrderComment: "Add a comment to an order's history."
+  cancelOrder: "Cancel an order in your store."
+  getOrder: "Get an order with its items, payment and addresses."
+  holdOrder: "Put an order on hold."
+  searchCreditMemos: "Find credit memos in your store."
+  searchCustomers: "Find customers in your store."
+  searchInvoices: "Find invoices in your store."
+  searchOrders: "Find orders in your store."
+  searchShipments: "Find shipments in your store."
+  unholdOrder: "Take an order off hold."

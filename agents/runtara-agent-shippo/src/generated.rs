@@ -7959,6 +7959,7 @@ Postal code of an Address. When creating a Quote Address, sending a ZIP is optio
     id = "create-address",
     display_name = r##"Create a new address"##,
     description = r##"Creates a new address object. You can use address objects to create new shipments, calculate rates, and to create orders."##,
+    summary = r##"Save an address to ship from or to."##,
     side_effects = true
 )]
 pub async fn create_address(input: CreateAddressInput) -> Result<Address, AgentError> {
@@ -8022,7 +8023,8 @@ pub struct GetAddressInput {
     module = "shippo",
     id = "get-address",
     display_name = r##"Retrieve an address"##,
-    description = r##"Returns an existing address using an object ID."##
+    description = r##"Returns an existing address using an object ID."##,
+    summary = r##"Get the details of an address saved in Shippo."##
 )]
 pub async fn get_address(input: GetAddressInput) -> Result<Address, AgentError> {
     let connection = kit::require_connection(&input._connection, "SHIPPO")?;
@@ -8070,7 +8072,8 @@ pub struct ValidateAddressInput {
     module = "shippo",
     id = "validate-address",
     display_name = r##"Validate an address"##,
-    description = r##"Validates an existing address using an object ID"##
+    description = r##"Validates an existing address using an object ID"##,
+    summary = r##"Check that a saved address is valid for shipping."##
 )]
 pub async fn validate_address(input: ValidateAddressInput) -> Result<Address, AgentError> {
     let connection = kit::require_connection(&input._connection, "SHIPPO")?;
@@ -8156,7 +8159,8 @@ pub struct ListCarrierAccountsInput {
 
 Additionally, you can get information about the service levels associated with each carrier account by passing in the `?service_levels=true` query parameter.
 Using it appends the property `service_levels` to each carrier account.
-By default, if the query parameter is omitted, the `service_levels` property will not be included in the response."##
+By default, if the query parameter is omitted, the `service_levels` property will not be included in the response."##,
+    summary = r##"Returns a list of all carrier accounts connected to your Shippo account."##
 )]
 pub async fn list_carrier_accounts(
     input: ListCarrierAccountsInput,
@@ -8348,6 +8352,7 @@ This value can be different from the shipping method the seller will actually ch
     id = "create-order",
     display_name = r##"Create a new order"##,
     description = r##"Creates a new order object."##,
+    summary = r##"Create an order to ship with Shippo."##,
     side_effects = true
 )]
 pub async fn create_order(input: CreateOrderInput) -> Result<Order, AgentError> {
@@ -8412,7 +8417,8 @@ pub struct GetOrderInput {
     module = "shippo",
     id = "get-order",
     display_name = r##"Retrieve an order"##,
-    description = r##"Retrieves an existing order using an object ID."##
+    description = r##"Retrieves an existing order using an object ID."##,
+    summary = r##"Get the details of an order saved in Shippo."##
 )]
 pub async fn get_order(input: GetOrderInput) -> Result<Order, AgentError> {
     let connection = kit::require_connection(&input._connection, "SHIPPO")?;
@@ -8552,7 +8558,8 @@ pub struct GetRateInput {
     module = "shippo",
     id = "get-rate",
     display_name = r##"Retrieve a rate"##,
-    description = r##"Returns an existing rate using a rate object ID. Rates older than 390 days are not returned."##
+    description = r##"Returns an existing rate using a rate object ID. Rates older than 390 days are not returned."##,
+    summary = r##"Get the price and service details of a shipping rate."##
 )]
 pub async fn get_rate(input: GetRateInput) -> Result<Rate, AgentError> {
     let connection = kit::require_connection(&input._connection, "SHIPPO")?;
@@ -8611,7 +8618,8 @@ pub struct ListShipmentRatesInput {
     module = "shippo",
     id = "list-shipment-rates",
     display_name = r##"Retrieve shipment rates"##,
-    description = r##"Returns a paginated list of rates associated with a shipment. Rates for shipments older than 390 days are not returned."##
+    description = r##"Returns a paginated list of rates associated with a shipment. Rates for shipments older than 390 days are not returned."##,
+    summary = r##"List the shipping rates available for a shipment."##
 )]
 pub async fn list_shipment_rates(
     input: ListShipmentRatesInput,
@@ -8667,6 +8675,7 @@ pub struct CreateRefundInput {
     id = "create-refund",
     display_name = r##"Create a refund"##,
     description = r##"Creates a new refund object."##,
+    summary = r##"Ask for a refund of an unused shipping label."##,
     side_effects = true
 )]
 pub async fn create_refund(input: CreateRefundInput) -> Result<Refund, AgentError> {
@@ -8717,7 +8726,8 @@ pub struct GetRefundInput {
     module = "shippo",
     id = "get-refund",
     display_name = r##"Retrieve a refund"##,
-    description = r##"Returns an existing rate using a rate object ID."##
+    description = r##"Returns an existing rate using a rate object ID."##,
+    summary = r##"Get the details of a refund for a shipping label."##
 )]
 pub async fn get_refund(input: GetRefundInput) -> Result<Refund, AgentError> {
     let connection = kit::require_connection(&input._connection, "SHIPPO")?;
@@ -8826,6 +8836,7 @@ Defaults to current date and time if no value is provided. Please note that some
     id = "create-shipment",
     display_name = r##"Create a new shipment"##,
     description = r##"Creates a new shipment object."##,
+    summary = r##"Create a shipment to get rates for."##,
     side_effects = true
 )]
 pub async fn create_shipment(input: CreateShipmentInput) -> Result<Shipment, AgentError> {
@@ -8884,7 +8895,8 @@ pub struct GetShipmentInput {
     module = "shippo",
     id = "get-shipment",
     display_name = r##"Retrieve a shipment"##,
-    description = r##"Returns an existing shipment using an object ID. Shipment objects older than 390 days are not returned."##
+    description = r##"Returns an existing shipment using an object ID. Shipment objects older than 390 days are not returned."##,
+    summary = r##"Get the details of a shipment, including its rates."##
 )]
 pub async fn get_shipment(input: GetShipmentInput) -> Result<Shipment, AgentError> {
     let connection = kit::require_connection(&input._connection, "SHIPPO")?;
@@ -9003,7 +9015,8 @@ Date format examples: `2017-01-01`, `2017-01-01T03:30:30` (or `2017-01-01T03:30:
 
 Example URL: `https://api.goshippo.com/shipments/?object_created_gte=2017-01-01T00:00:30&object_created_lt=2017-04-01T00:00:30`
 
-Note: Shipment objects older than 390 days are not returned."##
+Note: Shipment objects older than 390 days are not returned."##,
+    summary = r##"Returns a list of all shipment objects."##
 )]
 pub async fn list_shipments(
     input: ListShipmentsInput,
@@ -9073,6 +9086,7 @@ pub struct CreateTrackInput {
     id = "create-track",
     display_name = r##"Register a tracking webhook"##,
     description = r##"Registers a webhook that will send HTTP notifications to you when the status of your tracked package changes. For more details on creating a webhook, see our guides on [Webhooks](https://docs.goshippo.com/docs/tracking/webhooks/) and [Tracking](https://docs.goshippo.com/docs/tracking/tracking/)."##,
+    summary = r##"Get told when a parcel's tracking status changes."##,
     side_effects = true
 )]
 pub async fn create_track(input: CreateTrackInput) -> Result<Track, AgentError> {
@@ -9232,6 +9246,7 @@ pub struct CreateTransactionInput {
     description = r##"Creates a new transaction object and purchases the shipping label using a rate object that has previously been created.
 
 Alternatively, creates a new transaction object and purchases the shipping label instantly using shipment details, an existing carrier account, and an existing service level token."##,
+    summary = r##"Buy a shipping label using a rate you chose."##,
     side_effects = true
 )]
 pub async fn create_transaction(input: CreateTransactionInput) -> Result<Transaction, AgentError> {
@@ -9289,7 +9304,8 @@ pub struct GetTransactionInput {
     id = "get-transaction",
     display_name = r##"Retrieve a shipping label"##,
     description = r##"Returns an existing transaction using an object ID.
-Each call returns a new `label_url` with a new expiration time. Use this endpoint to get a new `label_url` when the `Expires` value on the current `label_url` is in the past. Send one call for each transaction. If the transaction `object_created` is more than one year ago, this endpoint does not return a new `label_url`."##
+Each call returns a new `label_url` with a new expiration time. Use this endpoint to get a new `label_url` when the `Expires` value on the current `label_url` is in the past. Send one call for each transaction. If the transaction `object_created` is more than one year ago, this endpoint does not return a new `label_url`."##,
+    summary = r##"Get a shipping label you bought, with a fresh link to download it."##
 )]
 pub async fn get_transaction(input: GetTransactionInput) -> Result<Transaction, AgentError> {
     let connection = kit::require_connection(&input._connection, "SHIPPO")?;
@@ -9423,7 +9439,8 @@ Provide at most one lower bound (`object_created_gt` or `object_created_gte`) an
 
 Date format examples: `2017-01-01`, `2017-01-01T03:30:30` (or `2017-01-01T03:30:30.5`), `2017-01-01T03:30:30Z`
 
-Example URL: `https://api.goshippo.com/transactions/?object_created_gte=2017-01-01T00:00:30&object_created_lt=2017-04-01T00:00:30`"##
+Example URL: `https://api.goshippo.com/transactions/?object_created_gte=2017-01-01T00:00:30&object_created_lt=2017-04-01T00:00:30`"##,
+    summary = r##"Returns a list of all transaction objects."##
 )]
 pub async fn list_transactions(
     input: ListTransactionsInput,

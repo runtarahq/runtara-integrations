@@ -13863,6 +13863,7 @@ pub struct AuthorizationsCaptureInput {
     id = "authorizations-capture",
     display_name = r##"Capture authorized payment"##,
     description = r##"Captures an authorized payment, by ID."##,
+    summary = r##"Take the money from a payment you have authorized."##,
     side_effects = true
 )]
 pub async fn authorizations_capture(
@@ -13913,7 +13914,8 @@ pub struct AuthorizationsGetInput {
     module = "paypal",
     id = "authorizations-get",
     display_name = r##"Show details for authorized payment"##,
-    description = r##"Shows details for an authorized payment, by ID."##
+    description = r##"Shows details for an authorized payment, by ID."##,
+    summary = r##"Get the details of a payment authorized but not yet taken."##
 )]
 pub async fn authorizations_get(
     input: AuthorizationsGetInput,
@@ -13987,6 +13989,7 @@ A reauthorized payment itself has a new honor period of three days.
 You can reauthorize an authorized payment from 4 to 29 days after the 3-day honor period. The allowed amount depends on context and geography, for example in US it is up to 115% of the original authorized amount, not to exceed an increase of $75 USD.
 
 Supports only the `amount` request parameter."##,
+    summary = r##"Authorize a payment again to make sure the funds are still there."##,
     side_effects = true
 )]
 pub async fn authorizations_reauthorize(
@@ -14049,6 +14052,7 @@ pub struct AuthorizationsVoidInput {
     id = "authorizations-void",
     display_name = r##"Void authorized payment"##,
     description = r##"Voids, or cancels, an authorized payment, by ID. You cannot void an authorized payment that has been fully captured."##,
+    summary = r##"Cancel an authorized payment that has not been taken in full."##,
     side_effects = true
 )]
 pub async fn authorizations_void(
@@ -14107,7 +14111,8 @@ pub struct BalancesGetInput {
     description = r##"List all balances. Specify date time to list balances for that time that appear in the response.Notes:
 
 - It takes a maximum of three hours for balances to appear in the list balances call.
-- This call lists balances upto the previous three years."##
+- This call lists balances upto the previous three years."##,
+    summary = r##"List your PayPal balances, optionally as of a given time."##
 )]
 pub async fn balances_get(input: BalancesGetInput) -> Result<BalancesResponse, AgentError> {
     let connection = kit::require_connection(&input._connection, "PAYPAL")?;
@@ -14143,7 +14148,8 @@ pub struct CapturesGetInput {
     module = "paypal",
     id = "captures-get",
     display_name = r##"Show captured payment details"##,
-    description = r##"Shows details for a captured payment, by ID."##
+    description = r##"Shows details for a captured payment, by ID."##,
+    summary = r##"Get the details of a payment you have taken."##
 )]
 pub async fn captures_get(input: CapturesGetInput) -> Result<PaymentCapture, AgentError> {
     let connection = kit::require_connection(&input._connection, "PAYPAL")?;
@@ -14243,6 +14249,7 @@ pub struct CapturesRefundInput {
     id = "captures-refund",
     display_name = r##"Refund captured payment"##,
     description = r##"Refunds a captured payment, by ID. For a full refund, include an empty payload in the JSON request body. For a partial refund, include an `amount` object in the JSON request body."##,
+    summary = r##"Refund all or part of a payment you have taken."##,
     side_effects = true
 )]
 pub async fn captures_refund(input: CapturesRefundInput) -> Result<PaymentsRefund, AgentError> {
@@ -14290,7 +14297,8 @@ pub struct DisputesGetInput {
     module = "paypal",
     id = "disputes-get",
     display_name = r##"Show dispute details"##,
-    description = r##"Shows details for a dispute, by ID.Note: The fields that appear in the response depend on the access. For example, if the merchant requests shows dispute details, the customer's email ID does not appear."##
+    description = r##"Shows details for a dispute, by ID.Note: The fields that appear in the response depend on the access. For example, if the merchant requests shows dispute details, the customer's email ID does not appear."##,
+    summary = r##"Get the full details of a PayPal dispute."##
 )]
 pub async fn disputes_get(input: DisputesGetInput) -> Result<Dispute, AgentError> {
     let connection = kit::require_connection(&input._connection, "PAYPAL")?;
@@ -14403,7 +14411,8 @@ To list multiple disputes, set these query parameters in the request:
 - `page_size=2`
 - `start_time` instead of `disputed_transaction_id`
 
-If the response contains more than two disputes, it lists two disputes and includes a HATEOAS link to the next page of results."##
+If the response contains more than two disputes, it lists two disputes and includes a HATEOAS link to the next page of results."##,
+    summary = r##"List your PayPal disputes with their reason and status."##
 )]
 pub async fn disputes_list(input: DisputesListInput) -> Result<DisputeSearch, AgentError> {
     let connection = kit::require_connection(&input._connection, "PAYPAL")?;
@@ -14475,6 +14484,7 @@ pub struct OrdersAuthorizeInput {
     id = "orders-authorize",
     display_name = r##"Authorize payment for order"##,
     description = r##"Authorizes payment for an order. To successfully authorize payment for an order, the buyer must first approve the order or a valid payment_source must be provided in the request. A buyer can approve the order upon being redirected to the rel:approve URL that was returned in the HATEOAS links in the create order response.Note: For error handling and troubleshooting, see Orders v2 errors."##,
+    summary = r##"Authorizes payment for an order."##,
     side_effects = true
 )]
 pub async fn orders_authorize(
@@ -14547,6 +14557,7 @@ pub struct OrdersCaptureInput {
     id = "orders-capture",
     display_name = r##"Capture payment for order"##,
     description = r##"Captures payment for an order. To successfully capture payment for an order, the buyer must first approve the order or a valid payment_source must be provided in the request. A buyer can approve the order upon being redirected to the rel:approve URL that was returned in the HATEOAS links in the create order response.Note: For error handling and troubleshooting, see Orders v2 errors."##,
+    summary = r##"Captures payment for an order."##,
     side_effects = true
 )]
 pub async fn orders_capture(input: OrdersCaptureInput) -> Result<Order, AgentError> {
@@ -14642,6 +14653,7 @@ payment_source.paypal 2.9"##
     id = "orders-create",
     display_name = r##"Create order"##,
     description = r##"Creates an order. Merchants and partners can add Level 2 and 3 data to payments to reduce risk and payment processing costs. For more information about processing payments, see checkout or multiparty checkout.Note: For error handling and troubleshooting, see Orders v2 errors."##,
+    summary = r##"Create a PayPal order for a buyer to approve and pay."##,
     side_effects = true
 )]
 pub async fn orders_create(input: OrdersCreateInput) -> Result<Order, AgentError> {
@@ -14692,7 +14704,8 @@ pub struct OrdersGetInput {
     module = "paypal",
     id = "orders-get",
     display_name = r##"Show order details"##,
-    description = r##"Shows details for an order, by ID.Note: For error handling and troubleshooting, see Orders v2 errors."##
+    description = r##"Shows details for an order, by ID.Note: For error handling and troubleshooting, see Orders v2 errors."##,
+    summary = r##"Get the details of a PayPal order."##
 )]
 pub async fn orders_get(input: OrdersGetInput) -> Result<Order, AgentError> {
     let connection = kit::require_connection(&input._connection, "PAYPAL")?;
@@ -14757,6 +14770,7 @@ Attribute Op Notes
 `purchase_units[].supplementary_data.airline` replace, add, remove
 `purchase_units[].supplementary_data.card` replace, add, remove
 `application_context.client_configuration` replace, add"##,
+    summary = r##"Change a PayPal order that has not been completed yet."##,
     side_effects = true
 )]
 pub async fn orders_patch(input: OrdersPatchInput) -> Result<Value, AgentError> {
@@ -14883,7 +14897,8 @@ pub struct RefundsGetInput {
     module = "paypal",
     id = "refunds-get",
     display_name = r##"Show refund details"##,
-    description = r##"Shows details for a refund, by ID."##
+    description = r##"Shows details for a refund, by ID."##,
+    summary = r##"Get the details of a refund."##
 )]
 pub async fn refunds_get(input: RefundsGetInput) -> Result<PaymentsRefund, AgentError> {
     let connection = kit::require_connection(&input._connection, "PAYPAL")?;
@@ -14935,6 +14950,7 @@ Attribute Op Notes
 `items` replace Using replace op for `items` will replace the entire `items` object with the value sent in request.
 `notify_payer` replace, add
 `status` replace Only patching status to CANCELLED is currently supported."##,
+    summary = r##"Update or cancel the shipment tracking for a PayPal order."##,
     side_effects = true
 )]
 pub async fn orders_trackers_patch(input: OrdersTrackersPatchInput) -> Result<Value, AgentError> {
@@ -14983,7 +14999,8 @@ pub struct TrackersGetInput {
     module = "paypal",
     id = "trackers-get",
     display_name = r##"Show tracking information"##,
-    description = r##"Shows tracking information, by tracker ID, for a PayPal transaction."##
+    description = r##"Shows tracking information, by tracker ID, for a PayPal transaction."##,
+    summary = r##"Get the shipment tracking for a PayPal transaction."##
 )]
 pub async fn trackers_get(input: TrackersGetInput) -> Result<TrackingTracker, AgentError> {
     let connection = kit::require_connection(&input._connection, "PAYPAL")?;
@@ -15122,6 +15139,7 @@ pub struct TrackersPutInput {
     id = "trackers-put",
     display_name = r##"Update or cancel tracking information for PayPal transaction"##,
     description = r##"Updates or cancels the tracking information for a PayPal transaction, by ID. To cancel tracking information, call this method and set the status to CANCELLED. For more information, see Update or cancel tracking information."##,
+    summary = r##"Update or cancel the shipment tracking for a PayPal transaction."##,
     side_effects = true
 )]
 pub async fn trackers_put(input: TrackersPutInput) -> Result<Value, AgentError> {
@@ -15174,6 +15192,7 @@ pub struct TrackersBatchPostInput {
     id = "trackers-batch-post",
     display_name = r##"Add tracking information for multiple PayPal transactions"##,
     description = r##"Deprecation notice: Adding tracking details for an order through `/v1/shipping/trackers-batch` is deprecated as its a legacy way of integration. Use the new Orders v2 API to share tracking details with PayPal.Adds tracking information, with or without tracking numbers, for multiple PayPal transactions. Accepts up to 20 tracking IDs. For more information, see Add tracking information with tracking numbers and Add tracking information without tracking numbers."##,
+    summary = r##"Add shipment tracking to several PayPal transactions at once."##,
     side_effects = true
 )]
 pub async fn trackers_batch_post(
@@ -15353,7 +15372,8 @@ If you omit this parameter, the API does not apply this filter."##
 
 - If you specify one or more optional query parameters, the `ending_balance` response field is empty.
 - It takes a maximum of three hours for executed transactions to appear in the list transactions call.
-- This call lists transaction for the previous three years."##
+- This call lists transaction for the previous three years."##,
+    summary = r##"Lists transactions."##
 )]
 pub async fn search_get(input: SearchGetInput) -> Result<SearchResponse, AgentError> {
     let connection = kit::require_connection(&input._connection, "PAYPAL")?;

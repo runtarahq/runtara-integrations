@@ -794,6 +794,7 @@ async fn resolve_sender_defaults(from: Option<&str>, connection: &RawConnection)
 #[capability(
     module = "sendgrid",
     display_name = "Send Email",
+    summary = "Send an email through SendGrid, with copies and attachments.",
     description = "Sends a transactional email (plain text and/or HTML, with optional CC/BCC, attachments, categories, custom args, and scheduling) via SendGrid `POST /v3/mail/send`. Returns the `X-Message-Id` header. Set `sandbox_mode` to true to validate without delivering mail.",
     side_effects = true,
     rate_limited = true
@@ -813,6 +814,7 @@ pub async fn send_email(input: SendEmailInput) -> Result<SendEmailOutput, AgentE
 #[capability(
     module = "sendgrid",
     display_name = "Send Template Email",
+    summary = "Send an email built from one of your SendGrid templates.",
     description = "Sends an email using a SendGrid template (`template_id`) and optional `dynamic_template_data` JSON object via `POST /v3/mail/send`. Returns the `X-Message-Id` header. Set `sandbox_mode` to true to validate without delivering mail.",
     side_effects = true,
     rate_limited = true
@@ -912,6 +914,7 @@ impl GetListInput {
 #[capability(
     module = "sendgrid",
     display_name = "Get Marketing List",
+    summary = "Get a SendGrid contact list, with some sample contacts if wanted.",
     description = "Reads a Marketing Campaigns contact list by `id`, optionally including up to 50 sample contacts when `contact_sample` is true.",
     side_effects = false,
     rate_limited = true

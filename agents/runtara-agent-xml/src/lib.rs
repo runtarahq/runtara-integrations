@@ -155,6 +155,7 @@ fn default_true() -> bool {
 /// Returns a nested object representing the XML tree
 #[capability(
     id = "from-xml",
+    summary = "Turn XML content into structured data that later steps can use.",
     module = "xml",
     display_name = "Parse XML",
     description = "Parse XML bytes into a JSON structure",

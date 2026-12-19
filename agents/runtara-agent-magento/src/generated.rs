@@ -8829,7 +8829,8 @@ pub struct GetStockItemInput {
     module = "magento",
     id = "get-stock-item",
     display_name = r##"Get Stock Item"##,
-    description = r##"The stock item of a SKU in Magento's single-source stock: its quantity, whether it is in stock, and its thresholds."##
+    description = r##"The stock item of a SKU in Magento's single-source stock: its quantity, whether it is in stock, and its thresholds."##,
+    summary = r##"Get the stock quantity and in-stock status of a SKU."##
 )]
 pub async fn get_stock_item(
     input: GetStockItemInput,
@@ -9055,6 +9056,7 @@ pub struct SaveProductInput {
     id = "save-product",
     display_name = r##"Save Product"##,
     description = r##"Saves a product by its SKU: creates it, or updates the product that has the SKU already. Answers the saved product."##,
+    summary = r##"Saves a product by its SKU: creates it, or updates the product that has the SKU already."##,
     side_effects = true
 )]
 pub async fn save_product(
@@ -9255,6 +9257,7 @@ pub struct UpdateProductInput {
     id = "update-product",
     display_name = r##"Update Product"##,
     description = r##"Updates the product that has `current_sku` with the fields given; a `sku` renames it. Answers the saved product."##,
+    summary = r##"Change a product's details, or rename its SKU."##,
     side_effects = true
 )]
 pub async fn update_product(
@@ -9441,6 +9444,7 @@ pub struct CreateCustomerInput {
     id = "create-customer",
     display_name = r##"Create Customer"##,
     description = r##"Create customer account. Perform necessary business operations like sending email."##,
+    summary = r##"Create customer account."##,
     side_effects = true
 )]
 pub async fn create_customer(
@@ -9501,7 +9505,8 @@ pub struct GetCustomerInput {
     module = "magento",
     id = "get-customer",
     display_name = r##"Get Customer"##,
-    description = r##"Get customer by Customer ID."##
+    description = r##"Get customer by Customer ID."##,
+    summary = r##"Get a customer's details from your Magento store."##
 )]
 pub async fn get_customer(
     input: GetCustomerInput,
@@ -9540,7 +9545,8 @@ pub struct SearchCustomersInput {
     module = "magento",
     id = "search-customers",
     display_name = r##"Search Customers"##,
-    description = r##"Retrieve customers which match a specified criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://developer.adobe.com/commerce/webapi/rest/attributes#CustomerRepositoryInterface to determine which call to use to get detailed information about all attributes for an object."##
+    description = r##"Retrieve customers which match a specified criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://developer.adobe.com/commerce/webapi/rest/attributes#CustomerRepositoryInterface to determine which call to use to get detailed information about all attributes for an object."##,
+    summary = r##"Find customers in your store."##
 )]
 pub async fn search_customers(
     input: SearchCustomersInput,
@@ -9706,6 +9712,7 @@ pub struct UpdateCustomerInput {
     id = "update-customer",
     display_name = r##"Update Customer"##,
     description = r##"Saves the customer that has the ID with the fields given. Magento needs the customer's email, first name and last name in every update. Answers the saved customer."##,
+    summary = r##"Change a customer's details in your store."##,
     side_effects = true
 )]
 pub async fn update_customer(
@@ -9844,7 +9851,8 @@ pub struct SearchSourcesInput {
     module = "magento",
     id = "search-sources",
     display_name = r##"Search Sources"##,
-    description = r##"Lists the inventory sources that match the search criteria; `{}` lists all."##
+    description = r##"Lists the inventory sources that match the search criteria; `{}` lists all."##,
+    summary = r##"Find the inventory sources that match your criteria."##
 )]
 pub async fn search_sources(
     input: SearchSourcesInput,
@@ -9881,7 +9889,8 @@ pub struct SearchCreditMemosInput {
     module = "magento",
     id = "search-credit-memos",
     display_name = r##"Search Credit Memos"##,
-    description = r##"Lists credit memos that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://developer.adobe.com/commerce/webapi/rest/attributes#CreditmemoRepositoryInterface to determine which call to use to get detailed information about all attributes for an object."##
+    description = r##"Lists credit memos that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://developer.adobe.com/commerce/webapi/rest/attributes#CreditmemoRepositoryInterface to determine which call to use to get detailed information about all attributes for an object."##,
+    summary = r##"Find credit memos in your store."##
 )]
 pub async fn search_credit_memos(
     input: SearchCreditMemosInput,
@@ -9938,6 +9947,7 @@ pub struct InvoiceOrderInput {
     id = "invoice-order",
     display_name = r##"Invoice Order"##,
     description = r##"Invoices an order: every item not invoiced yet, or the `items` given. `capture` captures the payment online where its method can. Answers the new invoice's ID."##,
+    summary = r##"Invoice an order, and capture its payment where possible."##,
     side_effects = true
 )]
 pub async fn invoice_order(input: InvoiceOrderInput) -> Result<i64, AgentError> {
@@ -9984,7 +9994,8 @@ pub struct SearchInvoicesInput {
     module = "magento",
     id = "search-invoices",
     display_name = r##"Search Invoices"##,
-    description = r##"Lists invoices that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://developer.adobe.com/commerce/webapi/rest/attributes#InvoiceRepositoryInterface to determine which call to use to get detailed information about all attributes for an object."##
+    description = r##"Lists invoices that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://developer.adobe.com/commerce/webapi/rest/attributes#InvoiceRepositoryInterface to determine which call to use to get detailed information about all attributes for an object."##,
+    summary = r##"Find invoices in your store."##
 )]
 pub async fn search_invoices(
     input: SearchInvoicesInput,
@@ -10081,6 +10092,7 @@ pub struct AddOrderCommentInput {
     id = "add-order-comment",
     display_name = r##"Add Order Comment"##,
     description = r##"Adds a comment to a specified order."##,
+    summary = r##"Add a comment to an order's history."##,
     side_effects = true
 )]
 pub async fn add_order_comment(input: AddOrderCommentInput) -> Result<bool, AgentError> {
@@ -10129,6 +10141,7 @@ pub struct CancelOrderInput {
     id = "cancel-order",
     display_name = r##"Cancel Order"##,
     description = r##"Cancels a specified order."##,
+    summary = r##"Cancel an order in your store."##,
     side_effects = true
 )]
 pub async fn cancel_order(input: CancelOrderInput) -> Result<bool, AgentError> {
@@ -10164,6 +10177,7 @@ pub struct HoldOrderInput {
     id = "hold-order",
     display_name = r##"Hold Order"##,
     description = r##"Holds a specified order."##,
+    summary = r##"Put an order on hold."##,
     side_effects = true
 )]
 pub async fn hold_order(input: HoldOrderInput) -> Result<bool, AgentError> {
@@ -10199,6 +10213,7 @@ pub struct UnholdOrderInput {
     id = "unhold-order",
     display_name = r##"Unhold Order"##,
     description = r##"Releases a specified order from hold status."##,
+    summary = r##"Take an order off hold."##,
     side_effects = true
 )]
 pub async fn unhold_order(input: UnholdOrderInput) -> Result<bool, AgentError> {
@@ -10233,7 +10248,8 @@ pub struct GetOrderInput {
     module = "magento",
     id = "get-order",
     display_name = r##"Get Order"##,
-    description = r##"Loads a specified order."##
+    description = r##"Loads a specified order."##,
+    summary = r##"Get an order with its items, payment and addresses."##
 )]
 pub async fn get_order(input: GetOrderInput) -> Result<SalesDataOrderInterface, AgentError> {
     let connection = kit::require_connection(&input._connection, "MAGENTO")?;
@@ -10267,7 +10283,8 @@ pub struct SearchOrdersInput {
     module = "magento",
     id = "search-orders",
     display_name = r##"Search Orders"##,
-    description = r##"Lists orders that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://developer.adobe.com/commerce/webapi/rest/attributes#OrderRepositoryInterface to determine which call to use to get detailed information about all attributes for an object."##
+    description = r##"Lists orders that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://developer.adobe.com/commerce/webapi/rest/attributes#OrderRepositoryInterface to determine which call to use to get detailed information about all attributes for an object."##,
+    summary = r##"Find orders in your store."##
 )]
 pub async fn search_orders(
     input: SearchOrdersInput,
@@ -10321,6 +10338,7 @@ pub struct RefundOrderInput {
     id = "refund-order",
     display_name = r##"Refund Order"##,
     description = r##"Refunds an order offline (a credit memo): every refundable item, or the `items` given, with the shipping amount and adjustments in `arguments`. Answers the new credit memo's ID."##,
+    summary = r##"Refund an order offline with a credit memo."##,
     side_effects = true
 )]
 pub async fn refund_order(input: RefundOrderInput) -> Result<i64, AgentError> {
@@ -10389,6 +10407,7 @@ pub struct ShipOrderInput {
     id = "ship-order",
     display_name = r##"Ship Order"##,
     description = r##"Ships an order: every item not shipped yet, or the `items` given, with the `tracks` given. Answers the new shipment's ID."##,
+    summary = r##"Ship an order's items, with optional tracking numbers."##,
     side_effects = true
 )]
 pub async fn ship_order(input: ShipOrderInput) -> Result<i64, AgentError> {
@@ -10436,7 +10455,8 @@ pub struct SearchShipmentsInput {
     module = "magento",
     id = "search-shipments",
     display_name = r##"Search Shipments"##,
-    description = r##"Lists shipments that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://developer.adobe.com/commerce/webapi/rest/attributes#ShipmentRepositoryInterface to determine which call to use to get detailed information about all attributes for an object."##
+    description = r##"Lists shipments that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://developer.adobe.com/commerce/webapi/rest/attributes#ShipmentRepositoryInterface to determine which call to use to get detailed information about all attributes for an object."##,
+    summary = r##"Find shipments in your store."##
 )]
 pub async fn search_shipments(
     input: SearchShipmentsInput,
@@ -10535,6 +10555,7 @@ pub struct AddShipmentTrackInput {
     id = "add-shipment-track",
     display_name = r##"Add Shipment Track"##,
     description = r##"Adds a tracking number to a shipment (`parent_id`) of an order (`order_id`). Answers the saved track."##,
+    summary = r##"Add a tracking number to an order's shipment."##,
     side_effects = true
 )]
 pub async fn add_shipment_track(
@@ -10588,7 +10609,8 @@ pub struct GetStoreConfigsInput {
     module = "magento",
     id = "get-store-configs",
     display_name = r##"Get Store Configs"##,
-    description = r##"The configuration of each store view (its base URLs, locale, currencies and time zone), or of the views named in `storeCodes`."##
+    description = r##"The configuration of each store view (its base URLs, locale, currencies and time zone), or of the views named in `storeCodes`."##,
+    summary = r##"Get each store view's settings, such as locale, currency and time zone."##
 )]
 pub async fn get_store_configs(
     input: GetStoreConfigsInput,

@@ -251,7 +251,10 @@
       ],
       "trimmedFields": [
         "access_token"
-      ]
+      ],
+      "summary": "Manage your Shopify store's products, orders and customers.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

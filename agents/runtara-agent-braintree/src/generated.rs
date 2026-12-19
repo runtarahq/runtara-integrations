@@ -3574,6 +3574,7 @@ pub struct AddPackageTrackingInput {
     id = "add-package-tracking",
     display_name = r##"Add Package Tracking"##,
     description = r##"Adds a shipment's tracking number and carrier to a PayPal transaction, which must have been submitted for settlement. PayPal uses it for seller protection and can notify the payer."##,
+    summary = r##"Add a shipment's tracking number and carrier to a PayPal payment."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3687,6 +3688,7 @@ If an initial request is made with an `apiRequestKey`, but the request receives 
     id = "authorize-payment-method",
     display_name = r##"Authorize Payment Method"##,
     description = r##"Authorizes a payment method for an amount without submitting it for settlement; capture it later, or reverse it. A declined or rejected authorization fails as BRAINTREE_PAYMENT_DECLINED, with the transaction's ID and status. The same idempotency key with the same input answers the first request's transaction."##,
+    summary = r##"Hold an amount on a payment method without charging it yet."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3825,6 +3827,7 @@ If an initial request is made with an `apiRequestKey`, but the request receives 
     id = "capture-transaction",
     display_name = r##"Capture Transaction"##,
     description = r##"Submits an authorized transaction for settlement, for its whole amount or a smaller `amount`."##,
+    summary = r##"Collect all or part of a payment that was held earlier."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3978,6 +3981,7 @@ If an initial request is made with an `apiRequestKey`, but the request receives 
     id = "charge-payment-method",
     display_name = r##"Charge Payment Method"##,
     description = r##"Charges a payment method (a vaulted payment method's ID, or a nonce from a client SDK) and submits the transaction for settlement. A charge the processor declines or the gateway rejects fails as BRAINTREE_PAYMENT_DECLINED, with the transaction's ID and status. The same idempotency key with the same input answers the transaction the first request made instead of charging again."##,
+    summary = r##"Charge a payment method and send the payment for settlement."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4137,6 +4141,7 @@ pub struct CreateCustomerInput {
     id = "create-customer",
     display_name = r##"Create Customer"##,
     description = r##"Creates a customer in the vault, to store payment methods under."##,
+    summary = r##"Add a customer to save payment methods under."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4254,6 +4259,7 @@ pub struct GetTransactionInput {
     id = "get-transaction",
     display_name = r##"Get Transaction"##,
     description = r##"A transaction by its ID: its status and status history, amount, order ID, the payment method it was made with, the processor's response, the customer and its refunds. An ID that names no transaction fails as BRAINTREE_NOT_FOUND."##,
+    summary = r##"Get a payment's status, amount and history."##,
     rate_limited = true
 )]
 pub async fn get_transaction(
@@ -4363,6 +4369,7 @@ pub struct PingInput {
     id = "ping",
     display_name = r##"Check Connection"##,
     description = r##"Answers `pong` when the connection's keys are accepted: a check of the connection that reads and changes nothing."##,
+    summary = r##"Check that your Braintree connection works, without changing anything."##,
     rate_limited = true
 )]
 pub async fn ping(input: PingInput) -> Result<String, AgentError> {
@@ -4445,6 +4452,7 @@ If an initial request is made with an `apiRequestKey`, but the request receives 
     id = "refund-transaction",
     display_name = r##"Refund Transaction"##,
     description = r##"Refunds a settled (or settling) transaction, in full or for `amount`. Answers the refund, itself a transaction with its own ID and status."##,
+    summary = r##"Refund all or part of a settled payment."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4538,6 +4546,7 @@ If an initial request is made with an `apiRequestKey`, but the request receives 
     id = "reverse-transaction",
     display_name = r##"Reverse Transaction"##,
     description = r##"Undoes a transaction whatever its state: voids it if it is not settled yet, refunds it in full otherwise. Answers the voided transaction or the refund (`__typename` says which)."##,
+    summary = r##"Undoes a transaction whatever its state: voids it if it is not settled yet, refunds it in full otherwise."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4614,6 +4623,7 @@ pub struct SandboxSettleTransactionInput {
     id = "sandbox-settle-transaction",
     display_name = r##"Settle Transaction (Sandbox Only)"##,
     description = r##"Settles a transaction that was submitted for settlement, at once, in Braintree's sandbox only (for testing a refund); fails in production."##,
+    summary = r##"Settle a payment straight away, for testing in the sandbox only."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -4686,6 +4696,7 @@ pub struct SearchCustomersInput {
     id = "search-customers",
     display_name = r##"Search Customers"##,
     description = r##"Customers whose email is the one given (all customers without it). A page at a time: pass the previous page's `endCursor` as `after` while `hasNextPage` is true."##,
+    summary = r##"Customers whose email is the one given (all customers without it)."##,
     rate_limited = true
 )]
 pub async fn search_customers(
@@ -4775,6 +4786,7 @@ pub struct SearchDisputesInput {
     id = "search-disputes",
     display_name = r##"Search Disputes"##,
     description = r##"Disputes (chargebacks, retrievals, pre-arbitrations) in the statuses given (all disputes without them), with the transaction each is about. A page at a time: pass the previous page's `endCursor` as `after` while `hasNextPage` is true."##,
+    summary = r##"Find chargebacks and other disputes, optionally by status."##,
     rate_limited = true
 )]
 pub async fn search_disputes(
@@ -4903,6 +4915,7 @@ pub struct SearchTransactionsInput {
     id = "search-transactions",
     display_name = r##"Search Transactions"##,
     description = r##"Transactions matching every filter given: an order ID, a creation time range and statuses. A page at a time: pass the previous page's `endCursor` as `after` while `hasNextPage` is true."##,
+    summary = r##"Find payments by order, date range or status."##,
     rate_limited = true
 )]
 pub async fn search_transactions(
@@ -5043,6 +5056,7 @@ pub struct VaultPaymentMethodInput {
     id = "vault-payment-method",
     display_name = r##"Vault Payment Method"##,
     description = r##"Stores a single-use payment method (a nonce from a client SDK) in the vault, for the customer given, so that it can be charged again later. Braintree verifies a card first: one whose verification is declined or rejected is not stored, and fails as BRAINTREE_PAYMENT_DECLINED with the verification's ID, status and the processor's response. Answers the stored payment method's ID and the verification."##,
+    summary = r##"Save a customer's payment method so it can be charged again later."##,
     side_effects = true,
     rate_limited = true
 )]

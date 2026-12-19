@@ -2,6 +2,7 @@
   "integrationId": "zapier_client_credentials",
   "displayName": "Zapier (OAuth Client Credentials)",
   "description": "Connect to the Zapier public APIs (Tables, Stored Actions, Trigger Inboxes) using SDK OAuth client credentials",
+  "summary": "Use Zapier Tables and stored actions from your workflows.",
   "category": "api",
   "authType": "oauth2_client_credentials",
   "fields": [

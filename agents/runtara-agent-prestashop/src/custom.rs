@@ -168,6 +168,7 @@ pub fn decode_search_customers(value: Value) -> Result<SearchCustomersOutput, Ag
 #[capability(
     module = "prestashop",
     display_name = "Search Customers",
+    summary = "Find PrestaShop customers by name, email or company.",
     description = "Searches customers by one or more phrases matching first name, last name, email, company name, or customer ID. Returns a list of matching customers."
 )]
 pub async fn search_customers(

@@ -2,6 +2,7 @@
   "integrationId": "shopware_client_credentials",
   "displayName": "Shopware",
   "description": "Connect to a Shopware 6 store's Admin API with an integration's access key",
+  "summary": "Manage your Shopware store's products, orders and customers.",
   "category": "ecommerce",
   "authType": "oauth2_client_credentials",
   "fields": [

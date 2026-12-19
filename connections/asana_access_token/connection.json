@@ -2,6 +2,7 @@
   "integrationId": "asana_access_token",
   "displayName": "Asana (Access Token)",
   "description": "Connect to Asana using a Personal Access Token or Enterprise Service Account Token",
+  "summary": "Work with Asana tasks and projects using a personal access token.",
   "category": "api",
   "authType": "api_key",
   "fields": [

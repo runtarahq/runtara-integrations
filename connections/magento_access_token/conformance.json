@@ -368,7 +368,10 @@
       ],
       "trimmedFields": [
         "access_token"
-      ]
+      ],
+      "summary": "Manage your Magento or Adobe Commerce store's catalog and orders.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

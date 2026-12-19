@@ -41,3 +41,24 @@ specs:
     url: https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/90e8041ffe02d80c452d2b476bedd59a8d219bdc/openapi/customer_disputes_v1.json
     sha256: a72134c1a48d800f4da69d5c331b5b74ddde3eb71c97fc61c8e221f3aebf035f
     operations: [disputes.list, disputes.get]
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  authorizations.capture: "Take the money from a payment you have authorized."
+  authorizations.get: "Get the details of a payment authorized but not yet taken."
+  authorizations.reauthorize: "Authorize a payment again to make sure the funds are still there."
+  authorizations.void: "Cancel an authorized payment that has not been taken in full."
+  balances.get: "List your PayPal balances, optionally as of a given time."
+  captures.get: "Get the details of a payment you have taken."
+  captures.refund: "Refund all or part of a payment you have taken."
+  disputes.get: "Get the full details of a PayPal dispute."
+  disputes.list: "List your PayPal disputes with their reason and status."
+  orders.get: "Get the details of a PayPal order."
+  orders.patch: "Change a PayPal order that has not been completed yet."
+  orders.trackers.patch: "Update or cancel the shipment tracking for a PayPal order."
+  refunds.get: "Get the details of a refund."
+  trackers-batch.post: "Add shipment tracking to several PayPal transactions at once."
+  trackers.get: "Get the shipment tracking for a PayPal transaction."
+  trackers.put: "Update or cancel the shipment tracking for a PayPal transaction."
+  orders.create: "Create a PayPal order for a buyer to approve and pay."

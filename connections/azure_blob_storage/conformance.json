@@ -347,7 +347,10 @@
       ],
       "trimmedFields": [
         "account_key"
-      ]
+      ],
+      "summary": "Store and read files in your Azure Blob Storage account.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

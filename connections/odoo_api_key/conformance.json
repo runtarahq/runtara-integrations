@@ -375,7 +375,10 @@
       ],
       "trimmedFields": [
         "api_key"
-      ]
+      ],
+      "summary": "Read and update records in your Odoo database.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

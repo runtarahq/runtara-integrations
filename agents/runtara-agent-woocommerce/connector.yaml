@@ -188,3 +188,26 @@ operations:
   - getCustomer
   - createCustomer
   - updateCustomer
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  createOrderRefund: "Refund all or part of an order, and put items back in stock."
+  createProduct: "Add a new product with its price, SKU and stock."
+  createProductVariation: "Add a variation, such as a size or colour, to a product."
+  deleteOrder: "Move an order to the trash or delete it for good."
+  deleteProduct: "Move a product to the trash or delete it for good."
+  getCustomer: "Get a customer's details with their billing and shipping addresses."
+  getOrder: "Get an order with its items, shipping, fees, coupons and refunds."
+  getProduct: "Get a product from your store with its details."
+  listCustomers: "List the customers in your WooCommerce store."
+  listOrderNotes: "List the notes on an order, for the customer or internal."
+  listOrders: "List the orders in your store, newest first."
+  listProductCategories: "List the categories you sort your products into."
+  listProducts: "List the products in your WooCommerce store."
+  updateProduct: "Change a product's prices, stock or other details."
+  updateProductVariation: "Change a product variation's price, SKU or stock."
+  createCustomer: "Add a customer account to your store."
+  createOrder: "Create an order in your store."
+  updateCustomer: "Change a customer's details in your store."
+  updateOrder: "Change an order, such as its status or items."

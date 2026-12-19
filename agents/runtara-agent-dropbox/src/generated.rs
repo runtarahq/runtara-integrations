@@ -2221,6 +2221,7 @@ pub struct CheckSaveUrlStatusInput {
     id = "check-save-url-status",
     display_name = r##"Check Save URL Status"##,
     description = r##"Checks the status of an asynchronous `save-url` job. Returns `".tag"` as `"in_progress"`, `"complete"` (with file metadata fields), or `"failed"` (with `failed` reason)."##,
+    summary = r##"Check whether saving a file from a web link to Dropbox has finished."##,
     rate_limited = true
 )]
 pub async fn check_save_url_status(
@@ -2334,6 +2335,7 @@ pub struct CreateFolderInput {
     id = "create-folder",
     display_name = r##"Create Folder"##,
     description = r##"Creates a folder at the given path (for example `"/Projects/Q1"`). Missing parent folders are created automatically."##,
+    summary = r##"Create a folder in your Dropbox, with any missing parent folders."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2386,6 +2388,7 @@ pub struct DeleteItemInput {
     id = "delete-item",
     display_name = r##"Delete File or Folder"##,
     description = r##"Deletes the file or folder at the given path (or `id:...`). Deleting a folder removes all of its contents as well. Returns the metadata of the item at the time of deletion."##,
+    summary = r##"Delete a file or folder, with everything inside it, from Dropbox."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2450,6 +2453,7 @@ pub struct GetMetadataInput {
     id = "get-metadata",
     display_name = r##"Get Metadata"##,
     description = r##"Returns metadata for a file or folder by path, file ID (`id:...`), or revision (`rev:...`). Metadata for the root folder (`""`) is not supported by Dropbox."##,
+    summary = r##"Get the details of a file or folder in your Dropbox."##,
     rate_limited = true
 )]
 pub async fn get_metadata(input: GetMetadataInput) -> Result<Metadata, AgentError> {
@@ -2495,6 +2499,7 @@ pub struct GetTemporaryLinkInput {
     id = "get-temporary-link",
     display_name = r##"Get Temporary Link"##,
     description = r##"Returns a direct temporary download link for a file (valid for 4 hours) along with the file's metadata. Useful for files larger than the direct `download-file` size limit."##,
+    summary = r##"Get a download link for a file that works for four hours."##,
     rate_limited = true
 )]
 pub async fn get_temporary_link(
@@ -2601,6 +2606,7 @@ pub struct ListFolderInput {
     id = "list-folder",
     display_name = r##"List Folder"##,
     description = r##"Lists the files and subfolders in a Dropbox folder. Pass an empty string `""` for `path` to list the root folder (or the app folder root for an App Folder app). When `has_more` is true, pass `cursor` to `list-folder-continue` to fetch the next page."##,
+    summary = r##"Lists the files and subfolders in a Dropbox folder."##,
     rate_limited = true
 )]
 pub async fn list_folder(input: ListFolderInput) -> Result<ListFolderResult, AgentError> {
@@ -2653,6 +2659,7 @@ pub struct ListFolderContinueInput {
     id = "list-folder-continue",
     display_name = r##"List Folder Continue"##,
     description = r##"Fetches the next page of folder entries or subsequent changes using the `cursor` returned by `list-folder` or a previous `list-folder-continue`."##,
+    summary = r##"Get the next page of folder contents or changes in Dropbox."##,
     rate_limited = true
 )]
 pub async fn list_folder_continue(
@@ -2715,6 +2722,7 @@ pub struct ListRevisionsInput {
     id = "list-revisions",
     display_name = r##"List File Revisions"##,
     description = r##"Lists previous revisions of a file by path or file ID (`id:...`)."##,
+    summary = r##"List the earlier versions of a file in Dropbox."##,
     rate_limited = true
 )]
 pub async fn list_revisions(input: ListRevisionsInput) -> Result<ListRevisionsResult, AgentError> {
@@ -2787,6 +2795,7 @@ pub struct MoveItemInput {
     id = "move-item",
     display_name = r##"Move File or Folder"##,
     description = r##"Moves or renames a file or folder to a new path. Moving a folder moves all of its contents. Case-only renames are not supported by Dropbox."##,
+    summary = r##"Moves or renames a file or folder to a new path."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2838,6 +2847,7 @@ pub struct SaveUrlInput {
     id = "save-url",
     display_name = r##"Save URL to Dropbox"##,
     description = r##"Downloads the content at a public HTTP/HTTPS URL directly into a Dropbox file path. Returns either `".tag": "complete"` with file metadata or `".tag": "async_job_id"` with a job ID to poll via `check-save-url-status`."##,
+    summary = r##"Save a file from a web address into your Dropbox."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -2896,6 +2906,7 @@ pub struct SearchFilesInput {
     id = "search-files",
     display_name = r##"Search Files"##,
     description = r##"Searches for files and folders matching a query string. Newly uploaded or renamed files can take a short moment to appear in search results. When `has_more` is true, pass `cursor` to `search-files-continue`."##,
+    summary = r##"Find files and folders in your Dropbox by name or content."##,
     rate_limited = true
 )]
 pub async fn search_files(input: SearchFilesInput) -> Result<SearchV2Result, AgentError> {
@@ -2937,6 +2948,7 @@ pub struct SearchFilesContinueInput {
     id = "search-files-continue",
     display_name = r##"Search Files Continue"##,
     description = r##"Fetches the next page of search results using the `cursor` returned by `search-files` or a previous `search-files-continue`."##,
+    summary = r##"Get the next page of file search results in Dropbox."##,
     rate_limited = true
 )]
 pub async fn search_files_continue(
@@ -2981,6 +2993,7 @@ pub struct CreateSharedLinkInput {
     id = "create-shared-link",
     display_name = r##"Create Shared Link"##,
     description = r##"Creates a shared link for a file or folder with optional visibility, audience, expiration, password, and download settings. Fails with a conflict if a shared link already exists (use `list-shared-links` to retrieve it)."##,
+    summary = r##"Create a link to share a Dropbox file or folder, with optional limits."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -3041,6 +3054,7 @@ pub struct ListSharedLinksInput {
     id = "list-shared-links",
     display_name = r##"List Shared Links"##,
     description = r##"Lists shared links for the authenticated user, optionally filtered to a specific `path` (or `id:...`). Set `direct_only` to true to return only links pointing directly to `path` rather than parent folders."##,
+    summary = r##"List your Dropbox shared links, optionally for one file or folder."##,
     rate_limited = true
 )]
 pub async fn list_shared_links(

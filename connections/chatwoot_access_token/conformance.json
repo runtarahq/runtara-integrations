@@ -316,7 +316,10 @@
       "trimmedFields": [
         "access_token",
         "webhook_secret"
-      ]
+      ],
+      "summary": "Handle conversations and contacts in your Chatwoot inbox.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

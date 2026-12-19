@@ -2,6 +2,7 @@
   "integrationId": "shippo_api_token",
   "displayName": "Shippo",
   "description": "Connect to the Shippo shipping API with an API token",
+  "summary": "Buy shipping labels and track parcels with Shippo.",
   "category": "ecommerce",
   "authType": "api_key",
   "fields": [

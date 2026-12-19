@@ -461,6 +461,7 @@ pub struct PostInput {
 
 #[capability(
     id = "get-post",
+    summary = "Read a post.",
     module = "mattermost",
     display_name = "Get a Post",
     description = "Read a post"
@@ -638,6 +639,7 @@ pub struct UserOutput {
 
 #[capability(
     id = "find-user",
+    summary = "Find a Mattermost user by username or email.",
     module = "mattermost",
     display_name = "Find a User",
     description = "Find a user by username, email or id"

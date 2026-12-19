@@ -4082,6 +4082,7 @@ This operation can be accessed anonymously.
 
  *  *Browse projects* and *Add comments* [ project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue containing the comment is in.
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##,
+    summary = r##"Adds a comment to an issue."##,
     side_effects = true
 )]
 pub async fn add_comment(input: AddCommentInput) -> Result<Comment, AgentError> {
@@ -4136,6 +4137,7 @@ pub struct DeleteCommentInput {
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
  *  *Delete all comments*[ project permission](https://confluence.atlassian.com/x/yodKLg) to delete any comment or *Delete own comments* to delete comment created by the user,
  *  If the comment has visibility restrictions, the user belongs to the group or has the role visibility is restricted to."##,
+    summary = r##"Deletes a comment."##,
     side_effects = true
 )]
 pub async fn delete_comment(input: DeleteCommentInput) -> Result<Value, AgentError> {
@@ -4191,7 +4193,8 @@ This operation can be accessed anonymously.
 
  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project containing the comment.
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
- *  If the comment has visibility restrictions, the user belongs to the group or has the role visibility is restricted to."##
+ *  If the comment has visibility restrictions, the user belongs to the group or has the role visibility is restricted to."##,
+    summary = r##"Returns a comment."##
 )]
 pub async fn get_comment(input: GetCommentInput) -> Result<Comment, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -4267,7 +4270,8 @@ This operation can be accessed anonymously.
 
  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project containing the comment.
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
- *  If the comment has visibility restrictions, belongs to the group or has the role visibility is role visibility is restricted to."##
+ *  If the comment has visibility restrictions, belongs to the group or has the role visibility is role visibility is restricted to."##,
+    summary = r##"Returns all comments for an issue."##
 )]
 pub async fn get_comments(input: GetCommentsInput) -> Result<PageOfComments, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -4374,6 +4378,7 @@ This operation can be accessed anonymously.
  *  If the comment has visibility restrictions, the user belongs to the group or has the role visibility is restricted to.
 
 **WARNING:** Child comments inherit visibility from their parent comment. Attempting to update a child comment's visibility will result in a 400 (Bad Request) error."##,
+    summary = r##"Change the text of a comment on an issue."##,
     side_effects = true
 )]
 pub async fn update_comment(input: UpdateCommentInput) -> Result<Comment, AgentError> {
@@ -4425,7 +4430,8 @@ pub struct GetFieldsInput {
 
 This operation can be accessed anonymously.
 
-**[Permissions](#permissions) required:** None."##
+**[Permissions](#permissions) required:** None."##,
+    summary = r##"Returns system and custom issue fields according to the following rules:."##
 )]
 pub async fn get_fields(input: GetFieldsInput) -> Result<Vec<FieldDetails>, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -4459,7 +4465,8 @@ To use this operation, the site must have [issue linking](https://confluence.atl
 
 This operation can be accessed anonymously.
 
-**[Permissions](#permissions) required:** *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for a project in the site."##
+**[Permissions](#permissions) required:** *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for a project in the site."##,
+    summary = r##"Returns a list of all issue link types."##
 )]
 pub async fn get_issue_link_types(
     input: GetIssueLinkTypesInput,
@@ -4515,6 +4522,7 @@ This operation can be accessed anonymously.
  *  *Link issues* [project permission](https://confluence.atlassian.com/x/yodKLg) on the project containing the from (outward) issue,
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
  *  If the comment has visibility restrictions, belongs to the group or has the role visibility is restricted to."##,
+    summary = r##"Link two Jira issues, such as one blocking the other."##,
     side_effects = true
 )]
 pub async fn link_issues(input: LinkIssuesInput) -> Result<Value, AgentError> {
@@ -4619,7 +4627,8 @@ pub struct SearchPrioritiesInput {
 
 **Deprecation notice:** The `isDefault` property of priorities is deprecated and will be removed at a later date. See [CHANGE-1655](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-1655).
 
-**[Permissions](#permissions) required:** Permission to access Jira."##
+**[Permissions](#permissions) required:** Permission to access Jira."##,
+    summary = r##"List the priorities issues can have."##
 )]
 pub async fn search_priorities(
     input: SearchPrioritiesInput,
@@ -4790,7 +4799,8 @@ If the JQL query expression is too large to be encoded as a query parameter, use
 **[Permissions](#permissions) required:** Issues are included in the response where the user has:
 
  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project containing the issue.
- *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##
+ *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##,
+    summary = r##"Searches for issues using JQL."##
 )]
 pub async fn search_and_reconsile_issues_using_jql(
     input: SearchAndReconsileIssuesUsingJqlInput,
@@ -4848,6 +4858,7 @@ This operation requires the **Allow users to watch issues** option to be *ON*. T
  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
  *  To add users other than themselves to the watchlist, *Manage watcher list* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in."##,
+    summary = r##"Add a person as a watcher of an issue."##,
     side_effects = true
 )]
 pub async fn add_watcher(input: AddWatcherInput) -> Result<Value, AgentError> {
@@ -4895,7 +4906,8 @@ This operation can be accessed anonymously.
 
  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is ini
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
- *  To see details of users on the watchlist other than themselves, *View voters and watchers* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in."##
+ *  To see details of users on the watchlist other than themselves, *View voters and watchers* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in."##,
+    summary = r##"Returns the watchers for an issue."##
 )]
 pub async fn get_issue_watchers(input: GetIssueWatchersInput) -> Result<Watchers, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -5051,6 +5063,7 @@ This operation can be accessed anonymously.
 
  *  *Browse projects* and *Work on issues* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##,
+    summary = r##"Adds a worklog to an issue."##,
     side_effects = true
 )]
 pub async fn add_worklog(input: AddWorklogInput) -> Result<Worklog, AgentError> {
@@ -5158,7 +5171,8 @@ This operation can be accessed anonymously.
 
  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
- *  If the worklog has visibility restrictions, belongs to the group or has the role visibility is restricted to."##
+ *  If the worklog has visibility restrictions, belongs to the group or has the role visibility is restricted to."##,
+    summary = r##"List the time logged against an issue."##
 )]
 pub async fn get_issue_worklog(input: GetIssueWorklogInput) -> Result<PageOfWorklogs, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -5236,6 +5250,7 @@ This operation can be accessed anonymously.
 
  *  *Browse Projects* and *Assign Issues* [ project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##,
+    summary = r##"Assigns an issue to a user."##,
     side_effects = true
 )]
 pub async fn assign_issue(input: AssignIssueInput) -> Result<Value, AgentError> {
@@ -5347,6 +5362,7 @@ Creating a subtask differs from creating an issue as follows:
  *  `parent` must contain the ID or key of the parent issue.
 
 **[Permissions](#permissions) required:** *Browse projects* and *Create issues* [project permissions](https://confluence.atlassian.com/x/yodKLg) for the project in which the issue or subtask is created."##,
+    summary = r##"Create a new Jira issue or subtask."##,
     side_effects = true
 )]
 pub async fn create_issue(input: CreateIssueInput) -> Result<CreatedIssue, AgentError> {
@@ -5415,6 +5431,7 @@ This operation can be accessed anonymously.
 
  *  *Browse projects* and *Delete issues* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project containing the issue.
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##,
+    summary = r##"Deletes an issue."##,
     side_effects = true
 )]
 pub async fn delete_issue(input: DeleteIssueInput) -> Result<Value, AgentError> {
@@ -5516,6 +5533,7 @@ This operation can be accessed anonymously.
 
  *  *Browse projects* and *Transition issues* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##,
+    summary = r##"Move an issue to another status, filling in any fields it asks for."##,
     side_effects = true
 )]
 pub async fn do_transition(input: DoTransitionInput) -> Result<Value, AgentError> {
@@ -5673,6 +5691,7 @@ This operation can be accessed anonymously.
 
  *  *Browse projects* and *Edit issues* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##,
+    summary = r##"Edits an issue."##,
     side_effects = true
 )]
 pub async fn edit_issue(input: EditIssueInput) -> Result<Value, AgentError> {
@@ -5748,7 +5767,8 @@ This operation can be accessed anonymously.
 **[Permissions](#permissions) required:**
 
  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.
- *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##
+ *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##,
+    summary = r##"List the changes made to a Jira issue, oldest first."##
 )]
 pub async fn get_change_logs(input: GetChangeLogsInput) -> Result<PageBeanChangelog, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -5815,7 +5835,8 @@ pub struct GetCreateIssueMetaIssueTypeIdInput {
 
 This operation can be accessed anonymously.
 
-**[Permissions](#permissions) required:** *Create issues* [project permission](https://confluence.atlassian.com/x/yodKLg) in the requested projects."##
+**[Permissions](#permissions) required:** *Create issues* [project permission](https://confluence.atlassian.com/x/yodKLg) in the requested projects."##,
+    summary = r##"Get the fields needed to create an issue of a given type in a project."##
 )]
 pub async fn get_create_issue_meta_issue_type_id(
     input: GetCreateIssueMetaIssueTypeIdInput,
@@ -5879,7 +5900,8 @@ pub struct GetCreateIssueMetaIssueTypesInput {
 
 This operation can be accessed anonymously.
 
-**[Permissions](#permissions) required:** *Create issues* [project permission](https://confluence.atlassian.com/x/yodKLg) in the requested projects."##
+**[Permissions](#permissions) required:** *Create issues* [project permission](https://confluence.atlassian.com/x/yodKLg) in the requested projects."##,
+    summary = r##"List the issue types you can create in a project."##
 )]
 pub async fn get_create_issue_meta_issue_types(
     input: GetCreateIssueMetaIssueTypesInput,
@@ -6013,7 +6035,8 @@ This operation can be accessed anonymously.
 **[Permissions](#permissions) required:**
 
  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.
- *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##
+ *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue."##,
+    summary = r##"Returns the details for an issue."##
 )]
 pub async fn get_issue(input: GetIssueInput) -> Result<IssueBean, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -6116,7 +6139,8 @@ This operation can be accessed anonymously.
  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.
  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
 
-However, if the user does not have the *Transition issues* [ project permission](https://confluence.atlassian.com/x/yodKLg) the response will not list any transitions."##
+However, if the user does not have the *Transition issues* [ project permission](https://confluence.atlassian.com/x/yodKLg) the response will not list any transitions."##,
+    summary = r##"List the status changes you can make to an issue."##
 )]
 pub async fn get_transitions(input: GetTransitionsInput) -> Result<Transitions, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -6166,7 +6190,8 @@ pub struct GetCurrentUserInput {
     display_name = r##"Get current user"##,
     description = r##"Returns details for the current user.
 
-**[Permissions](#permissions) required:** Permission to access Jira."##
+**[Permissions](#permissions) required:** Permission to access Jira."##,
+    summary = r##"Returns details for the current user."##
 )]
 pub async fn get_current_user(input: GetCurrentUserInput) -> Result<User, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -6217,7 +6242,8 @@ If your project uses Compass components, this API will return a paginated list o
 
 This operation can be accessed anonymously.
 
-**[Permissions](#permissions) required:** *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project."##
+**[Permissions](#permissions) required:** *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project."##,
+    summary = r##"Returns all components in a project."##
 )]
 pub async fn get_project_components(
     input: GetProjectComponentsInput,
@@ -6267,7 +6293,8 @@ pub struct GetProjectVersionsInput {
 
 This operation can be accessed anonymously.
 
-**[Permissions](#permissions) required:** *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project."##
+**[Permissions](#permissions) required:** *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project."##,
+    summary = r##"Returns all versions in a project."##
 )]
 pub async fn get_project_versions(
     input: GetProjectVersionsInput,
@@ -6310,7 +6337,8 @@ pub struct GetAllStatusesInput {
 
 This operation can be accessed anonymously.
 
-**[Permissions](#permissions) required:** *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project."##
+**[Permissions](#permissions) required:** *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project."##,
+    summary = r##"Returns the valid statuses for a project."##
 )]
 pub async fn get_all_statuses(
     input: GetAllStatusesInput,
@@ -6375,7 +6403,8 @@ pub struct GetProjectInput {
 
 This operation can be accessed anonymously.
 
-**[Permissions](#permissions) required:** *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project."##
+**[Permissions](#permissions) required:** *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project."##,
+    summary = r##"Returns the project details for a project."##
 )]
 pub async fn get_project(input: GetProjectInput) -> Result<Project, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -6546,7 +6575,8 @@ This operation can be accessed anonymously.
 
  *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
  *  *Administer Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
- *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg)."##
+ *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg)."##,
+    summary = r##"List the Jira projects you can see."##
 )]
 pub async fn search_projects(input: SearchProjectsInput) -> Result<PageBeanProject, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -6635,7 +6665,8 @@ This operation can be accessed anonymously.
 
 Privacy controls are applied to the response based on the users' preferences. This could mean, for example, that the user's email address is hidden. See the [Profile visibility overview](https://developer.atlassian.com/cloud/jira/platform/profile-visibility/) for more details.
 
-**[Permissions](#permissions) required:** *Browse users and groups* [global permission](https://confluence.atlassian.com/x/x4dKLg). Anonymous calls or calls by users without the required permission return empty search results."##
+**[Permissions](#permissions) required:** *Browse users and groups* [global permission](https://confluence.atlassian.com/x/x4dKLg). Anonymous calls or calls by users without the required permission return empty search results."##,
+    summary = r##"Returns a list of active users that match the search string and property."##
 )]
 pub async fn find_users(input: FindUsersInput) -> Result<Vec<User>, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;
@@ -6700,7 +6731,8 @@ pub struct GetUserInput {
 
 Privacy controls are applied to the response based on the user's preferences. This could mean, for example, that the user's email address is hidden. See the [Profile visibility overview](https://developer.atlassian.com/cloud/jira/platform/profile-visibility/) for more details.
 
-**[Permissions](#permissions) required:** *Browse users and groups* [global permission](https://confluence.atlassian.com/x/x4dKLg)."##
+**[Permissions](#permissions) required:** *Browse users and groups* [global permission](https://confluence.atlassian.com/x/x4dKLg)."##,
+    summary = r##"Returns a user."##
 )]
 pub async fn get_user(input: GetUserInput) -> Result<User, AgentError> {
     let connection = kit::require_connection(&input._connection, "JIRA")?;

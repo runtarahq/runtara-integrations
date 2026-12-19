@@ -2,6 +2,7 @@
   "integrationId": "zoho_crm_oauth",
   "displayName": "Zoho CRM",
   "description": "Connect to the Zoho CRM API with OAuth 2.0 authorization",
+  "summary": "Work with leads, contacts and deals in Zoho CRM.",
   "category": "crm",
   "authType": "oauth2_authorization_code",
   "fields": [

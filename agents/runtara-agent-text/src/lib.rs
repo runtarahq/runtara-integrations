@@ -411,6 +411,7 @@ pub fn hash_text(input: SimpleTextInput) -> Result<String, String> {
 /// Decode base64 content to a string
 #[capability(
     id = "from-base64",
+    summary = "Turn encoded content back into readable text.",
     module = "text",
     display_name = "From Base64",
     description = "Decode base64 content to a string using the given encoding (or 'Auto' to detect it)"
@@ -450,6 +451,7 @@ pub fn detect_encoding(input: DetectEncodingInput) -> Result<DetectEncodingOutpu
 /// Encode text into a FileData structure with base64 content
 #[capability(
     id = "to-base64",
+    summary = "Encode text into a file format that is safe to send or store.",
     module = "text",
     display_name = "To Base64",
     description = "Encode text to base64 as a FileData structure",

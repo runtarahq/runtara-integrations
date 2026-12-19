@@ -124,3 +124,16 @@ labels:
   ApplicationSid: Application SID
   ParentCallSid: Parent Call SID
   Twiml: TwiML
+
+# One plain sentence for people where the description is written for
+# developers and its first sentence is not plain (connector_gen README).
+summaries:
+  checkVerification: "Check the code someone entered to confirm they are who they say."
+  getIncomingPhoneNumber: "Get the details of one of your Twilio phone numbers."
+  listIncomingPhoneNumbers: "List the phone numbers in your Twilio account."
+  lookupPhoneNumber: "Look up details about a phone number before you trust it."
+  updateMessage: "Remove the text of a message or cancel one not yet sent."
+  deleteMessage: "Delete a text message from your Twilio account."
+  getCall: "Get the details of a call."
+  listMessages: "List the text messages your Twilio account sent and received."
+  listVerifyServices: "List your Twilio Verify services."

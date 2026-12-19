@@ -4696,6 +4696,7 @@ pub struct CreateCustomerInput {
     id = "create-customer",
     display_name = r##"Create Customer"##,
     description = r##"Creates a customer account. Only `email` is required; a `username` and a `password` left out are made up as the store's account settings say."##,
+    summary = r##"Add a customer account to your store."##,
     side_effects = true
 )]
 pub async fn create_customer(input: CreateCustomerInput) -> Result<Customer, AgentError> {
@@ -4748,7 +4749,8 @@ pub struct GetCustomerInput {
     module = "woocommerce",
     id = "get-customer",
     display_name = r##"Get Customer"##,
-    description = r##"Reads a customer by their ID, with billing and shipping addresses."##
+    description = r##"Reads a customer by their ID, with billing and shipping addresses."##,
+    summary = r##"Get a customer's details with their billing and shipping addresses."##
 )]
 pub async fn get_customer(input: GetCustomerInput) -> Result<Customer, AgentError> {
     let connection = kit::require_connection(&input._connection, "WOOCOMMERCE")?;
@@ -4851,7 +4853,8 @@ pub struct ListCustomersInput {
     module = "woocommerce",
     id = "list-customers",
     display_name = r##"List Customers"##,
-    description = r##"Lists customers (users of the role `customer`, unless `role` says otherwise) a page at a time, by `email` or `search`."##
+    description = r##"Lists customers (users of the role `customer`, unless `role` says otherwise) a page at a time, by `email` or `search`."##,
+    summary = r##"List the customers in your WooCommerce store."##
 )]
 pub async fn list_customers(input: ListCustomersInput) -> Result<Vec<Customer>, AgentError> {
     let connection = kit::require_connection(&input._connection, "WOOCOMMERCE")?;
@@ -4940,6 +4943,7 @@ pub struct UpdateCustomerInput {
     id = "update-customer",
     display_name = r##"Update Customer"##,
     description = r##"Updates a customer with the fields given."##,
+    summary = r##"Change a customer's details in your store."##,
     side_effects = true
 )]
 pub async fn update_customer(input: UpdateCustomerInput) -> Result<Customer, AgentError> {
@@ -5116,6 +5120,7 @@ pub struct CreateOrderInput {
     id = "create-order",
     display_name = r##"Create Order"##,
     description = r##"Creates an order. Line items name a `product_id` (with the `variation_id` of a variation) and a `quantity`; WooCommerce works out the prices and totals. The order is pending unless `status` says otherwise; `set_paid` true marks it paid, and its payment method moves it on (to processing, or for cash on delivery to completed)."##,
+    summary = r##"Create an order in your store."##,
     side_effects = true
 )]
 pub async fn create_order(input: CreateOrderInput) -> Result<ShopOrder, AgentError> {
@@ -5192,6 +5197,7 @@ pub struct CreateOrderNoteInput {
     id = "create-order-note",
     display_name = r##"Create Order Note"##,
     description = r##"Adds a note to an order. With `customer_note` true the customer sees it and is emailed it."##,
+    summary = r##"Adds a note to an order."##,
     side_effects = true
 )]
 pub async fn create_order_note(input: CreateOrderNoteInput) -> Result<OrderNote, AgentError> {
@@ -5305,6 +5311,7 @@ pub struct CreateOrderRefundInput {
     id = "create-order-refund",
     display_name = r##"Create Order Refund"##,
     description = r##"Refunds an order: the `amount`, and the `line_items` it is for (each the order line item's `id`, `quantity` and `refund_total`). With `api_refund` true, WooCommerce's default, the payment gateway returns the money, and a gateway that cannot (cash on delivery, say) refuses the refund; false records a refund made elsewhere. `api_restock` (true by default) puts the items back in stock."##,
+    summary = r##"Refund all or part of an order, and put items back in stock."##,
     side_effects = true
 )]
 pub async fn create_order_refund(
@@ -5365,6 +5372,7 @@ pub struct DeleteOrderInput {
     id = "delete-order",
     display_name = r##"Delete Order"##,
     description = r##"Moves an order to the trash, or with `force` true deletes it for good. Answers the order as it was."##,
+    summary = r##"Move an order to the trash or delete it for good."##,
     side_effects = true
 )]
 pub async fn delete_order(input: DeleteOrderInput) -> Result<ShopOrder, AgentError> {
@@ -5409,7 +5417,8 @@ pub struct GetOrderInput {
     module = "woocommerce",
     id = "get-order",
     display_name = r##"Get Order"##,
-    description = r##"Reads an order by its ID: its line items, billing and shipping, shipping lines, fees, coupons, refunds and meta data."##
+    description = r##"Reads an order by its ID: its line items, billing and shipping, shipping lines, fees, coupons, refunds and meta data."##,
+    summary = r##"Get an order with its items, shipping, fees, coupons and refunds."##
 )]
 pub async fn get_order(input: GetOrderInput) -> Result<ShopOrder, AgentError> {
     let connection = kit::require_connection(&input._connection, "WOOCOMMERCE")?;
@@ -5505,7 +5514,8 @@ pub struct ListOrderNotesInput {
     module = "woocommerce",
     id = "list-order-notes",
     display_name = r##"List Order Notes"##,
-    description = r##"Lists an order's notes: those shown to the customer (`type` customer), internal ones, or any."##
+    description = r##"Lists an order's notes: those shown to the customer (`type` customer), internal ones, or any."##,
+    summary = r##"List the notes on an order, for the customer or internal."##
 )]
 pub async fn list_order_notes(input: ListOrderNotesInput) -> Result<Vec<OrderNote>, AgentError> {
     let connection = kit::require_connection(&input._connection, "WOOCOMMERCE")?;
@@ -5934,7 +5944,8 @@ pub struct ListOrdersInput {
     module = "woocommerce",
     id = "list-orders",
     display_name = r##"List Orders"##,
-    description = r##"Lists orders, newest first, a page at a time (`per_page` up to 100, `page` from 1), by `status`, `customer`, `product`, dates (`after`, `before`, `modified_after`, …) or `search`. A page of fewer than `per_page` orders is the last."##
+    description = r##"Lists orders, newest first, a page at a time (`per_page` up to 100, `page` from 1), by `status`, `customer`, `product`, dates (`after`, `before`, `modified_after`, …) or `search`. A page of fewer than `per_page` orders is the last."##,
+    summary = r##"List the orders in your store, newest first."##
 )]
 pub async fn list_orders(input: ListOrdersInput) -> Result<Vec<ShopOrder>, AgentError> {
     let connection = kit::require_connection(&input._connection, "WOOCOMMERCE")?;
@@ -6126,6 +6137,7 @@ pub struct UpdateOrderInput {
     id = "update-order",
     display_name = r##"Update Order"##,
     description = r##"Updates an order with the fields given. A new `status` (processing, on-hold, completed, cancelled, refunded, failed, …) changes it as the store's admin would, with the store's emails. A line item, shipping line, fee or coupon given without an `id` is added; with an `id`, changed."##,
+    summary = r##"Change an order, such as its status or items."##,
     side_effects = true
 )]
 pub async fn update_order(input: UpdateOrderInput) -> Result<ShopOrder, AgentError> {
@@ -6629,6 +6641,7 @@ pub struct CreateProductInput {
     id = "create-product",
     display_name = r##"Create Product"##,
     description = r##"Creates a product: `type` simple (the default), variable, grouped or external, with its `regular_price` (prices are strings, "19.99"), `sku`, stock (`manage_stock`, `stock_quantity`), `categories`, `images` and `attributes`."##,
+    summary = r##"Add a new product with its price, SKU and stock."##,
     side_effects = true
 )]
 pub async fn create_product(input: CreateProductInput) -> Result<Product, AgentError> {
@@ -7012,6 +7025,7 @@ pub struct CreateProductVariationInput {
     id = "create-product-variation",
     display_name = r##"Create Product Variation"##,
     description = r##"Adds a variation to a variable product: its `attributes` (each the product attribute's `id` or `name`, and the `option` chosen), price, SKU and stock."##,
+    summary = r##"Add a variation, such as a size or colour, to a product."##,
     side_effects = true
 )]
 pub async fn create_product_variation(
@@ -7095,6 +7109,7 @@ pub struct DeleteProductInput {
     id = "delete-product",
     display_name = r##"Delete Product"##,
     description = r##"Moves a product to the trash, or with `force` true deletes it for good. Answers the product as it was."##,
+    summary = r##"Move a product to the trash or delete it for good."##,
     side_effects = true
 )]
 pub async fn delete_product(input: DeleteProductInput) -> Result<Product, AgentError> {
@@ -7150,7 +7165,8 @@ pub struct GetProductInput {
     module = "woocommerce",
     id = "get-product",
     display_name = r##"Get Product"##,
-    description = r##"Reads a product by its ID. A variable product lists its variations' IDs (`variations`); Get Product Variation reads each."##
+    description = r##"Reads a product by its ID. A variable product lists its variations' IDs (`variations`); Get Product Variation reads each."##,
+    summary = r##"Get a product from your store with its details."##
 )]
 pub async fn get_product(input: GetProductInput) -> Result<Product, AgentError> {
     let connection = kit::require_connection(&input._connection, "WOOCOMMERCE")?;
@@ -7337,7 +7353,8 @@ pub struct ListProductCategoriesInput {
     module = "woocommerce",
     id = "list-product-categories",
     display_name = r##"List Product Categories"##,
-    description = r##"Lists product categories, a page at a time: their IDs are what a product's `categories` take."##
+    description = r##"Lists product categories, a page at a time: their IDs are what a product's `categories` take."##,
+    summary = r##"List the categories you sort your products into."##
 )]
 pub async fn list_product_categories(
     input: ListProductCategoriesInput,
@@ -8047,7 +8064,8 @@ pub struct ListProductsInput {
     module = "woocommerce",
     id = "list-products",
     display_name = r##"List Products"##,
-    description = r##"Lists products a page at a time (`per_page` up to 100, `page` from 1), by `sku`, `type`, `status`, `category`, `tag`, `stock_status`, `on_sale`, price, dates or `search`. A page of fewer than `per_page` products is the last."##
+    description = r##"Lists products a page at a time (`per_page` up to 100, `page` from 1), by `sku`, `type`, `status`, `category`, `tag`, `stock_status`, `on_sale`, price, dates or `search`. A page of fewer than `per_page` products is the last."##,
+    summary = r##"List the products in your WooCommerce store."##
 )]
 pub async fn list_products(input: ListProductsInput) -> Result<Vec<Product>, AgentError> {
     let connection = kit::require_connection(&input._connection, "WOOCOMMERCE")?;
@@ -8576,6 +8594,7 @@ pub struct UpdateProductInput {
     id = "update-product",
     display_name = r##"Update Product"##,
     description = r##"Updates a product with the fields given: prices (`regular_price`, `sale_price`), stock (`manage_stock`, `stock_quantity`, `stock_status`) or any other."##,
+    summary = r##"Change a product's prices, stock or other details."##,
     side_effects = true
 )]
 pub async fn update_product(input: UpdateProductInput) -> Result<Product, AgentError> {
@@ -8968,6 +8987,7 @@ pub struct UpdateProductVariationInput {
     id = "update-product-variation",
     display_name = r##"Update Product Variation"##,
     description = r##"Updates a variation of a variable product with the fields given: price, SKU or stock (`manage_stock`, `stock_quantity`), say."##,
+    summary = r##"Change a product variation's price, SKU or stock."##,
     side_effects = true
 )]
 pub async fn update_product_variation(

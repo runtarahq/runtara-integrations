@@ -2,6 +2,7 @@
   "integrationId": "azure_blob_storage",
   "displayName": "Azure Blob Storage",
   "description": "Connect to Azure Blob Storage using a storage account name and access key",
+  "summary": "Store and read files in your Azure Blob Storage account.",
   "category": "file_storage",
   "fields": [
     {

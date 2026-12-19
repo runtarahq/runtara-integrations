@@ -2,6 +2,7 @@
   "integrationId": "ups_client_credentials",
   "displayName": "UPS (OAuth Client Credentials)",
   "description": "Connect to the UPS APIs with the Client ID and Secret of an app on the UPS Developer Portal",
+  "summary": "Rate, ship and track parcels with UPS.",
   "category": "ecommerce",
   "authType": "oauth2_client_credentials",
   "fields": [

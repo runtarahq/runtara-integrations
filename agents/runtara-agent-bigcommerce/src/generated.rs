@@ -15328,6 +15328,7 @@ pub struct AdjustmentsPostRelativeAdjustmentInput {
 * For maximum inventory levels, see [Inventory adjustments](/developer/docs/admin/catalog-and-inventory/inventory-adjustments#inventory-adjustments). 
 * Limit of 2000 items for payload length, see [Optimizing performance](/developer/docs/admin/catalog-and-inventory/inventory-adjustments#optimizing-performance) for more information.
 "##,
+    summary = r##"Add or subtract inventory for an inventory item at a location."##,
     side_effects = true
 )]
 pub async fn adjustments_post_relative_adjustment(
@@ -15381,6 +15382,7 @@ pub struct AdjustmentsPutAbsoluteAdjustmentInput {
 * For maximum inventory levels, see [Inventory adjustments](/developer/docs/admin/catalog-and-inventory/inventory-adjustments#inventory-adjustments). 
 * Limit of 2000 items for payload length, see [Optimizing performance](/developer/docs/admin/catalog-and-inventory/inventory-adjustments#optimizing-performance) for more information.
 "##,
+    summary = r##"Override the existing inventory levels for an inventory item at a location."##,
     side_effects = true
 )]
 pub async fn adjustments_put_absolute_adjustment(
@@ -15446,6 +15448,7 @@ A customer can be created with global access or channel-specific access.
   * Omit `channel_ids` field, or provide `channel_ids: null`.
 * **Channel-specific access:**
   * Provide a `channel_ids` array containing the channels accessible by the customer. This array cannot be empty."##,
+    summary = r##"Add up to ten new customers to your store."##,
     side_effects = true
 )]
 pub async fn customers_create_customers(
@@ -15648,7 +15651,8 @@ Concatenates the first_name and last_name fields."##
 
 **Notes**
 
-Attribute names are not available on the customer object."##
+Attribute names are not available on the customer object."##,
+    summary = r##"Returns a list of Customers."##
 )]
 pub async fn customers_get_customers(
     input: CustomersGetCustomersInput,
@@ -15725,6 +15729,7 @@ pub struct CustomersUpdateCustomersInput {
 * Attributes Values can not be updated using Update a Customer. Use the [Update customer attribute values](/developer/api-reference/rest/admin/management/customers/v3/attribute-values/upsert-customers-attribute-values) endpoint.
 * channel_ids -- Updating the list of channels a customer can access may create some side effects in a multi-storefront situation. This list determines which customer account we will use to authenticate a shopper given a channel.
 * origin_channel_id -- This is an immutable value set as a reference to the channel of origin when a customer is created."##,
+    summary = r##"Change the details of customers in your store."##,
     side_effects = true
 )]
 pub async fn customers_update_customers(
@@ -15817,7 +15822,8 @@ pub struct ItemsGetInventoryItemsInput {
 
 **Limits**
 * Limit of 1000 items for payload length.
-"##
+"##,
+    summary = r##"Return a list of inventory and inventory settings for all items in all locations."##
 )]
 pub async fn items_get_inventory_items(
     input: ItemsGetInventoryItemsInput,
@@ -15929,7 +15935,8 @@ pub struct LocationsGetLocationsInput {
 **Limits**
 * Limit of 50 concurrent requests.
 * Limit of 1000 items for payload length.
-"##
+"##,
+    summary = r##"List your store's locations, such as warehouses and shops."##
 )]
 pub async fn locations_get_locations(
     input: LocationsGetLocationsInput,
@@ -15987,7 +15994,8 @@ pub struct OrderProductsGetOrderProductsInput {
     display_name = r##"List Order Products"##,
     description = r##"Lists 50 order products on an order using `order_id`. By default, items are sorted from lowest to highest according to a newly created ID, separate from the `order_id` and the `product_id`.
 
-**Note**: The response `id` is required when you [create order shipments](/developer/docs/admin/checkout-and-cart/orders#creating-order-shipments)."##
+**Note**: The response `id` is required when you [create order shipments](/developer/docs/admin/checkout-and-cart/orders#creating-order-shipments)."##,
+    summary = r##"List the products bought in an order."##
 )]
 pub async fn order_products_get_order_products(
     input: OrderProductsGetOrderProductsInput,
@@ -16138,6 +16146,7 @@ Acceptable values for `shipping_provider` include the following, and this list m
 
 Acceptable values for `tracking_carrier` include an empty string (`""`) or one of the valid [tracking-carrier values](https://www.aftership.com/docs/tracking/others/supported-couriers).
 "##,
+    summary = r##"Record a shipment for an order, with its tracking details."##,
     side_effects = true
 )]
 pub async fn order_shipments_create_order_shipments(
@@ -16316,6 +16325,7 @@ Acceptable values for `tracking_carrier` include an empty string (`""`) or one o
     id = "order-shipments-update-order-shipment",
     display_name = r##"Update Shipment"##,
     description = r##"Updates an existing shipment associated with an order."##,
+    summary = r##"Change the details of a shipment on an order."##,
     side_effects = true
 )]
 pub async fn order_shipments_update_order_shipment(
@@ -16378,7 +16388,8 @@ pub struct OrderShippingAddressesGetOrderShippingAddressesInput {
     display_name = r##"List Order Shipping Addresses"##,
     description = r##"Get all shipping addresses on an order using the `order_id`.
 
-Returned in the response is shipping_quotes object. Please use the Get Shipping Quotes Endpoint. Using the response will return a 204 for the shipping quote."##
+Returned in the response is shipping_quotes object. Please use the Get Shipping Quotes Endpoint. Using the response will return a 204 for the shipping quote."##,
+    summary = r##"List the shipping addresses on an order."##
 )]
 pub async fn order_shipping_addresses_get_order_shipping_addresses(
     input: OrderShippingAddressesGetOrderShippingAddressesInput,
@@ -16433,7 +16444,8 @@ pub struct OrderStatusGetOrderStatusesInput {
 | 11 | Awaiting Fulfillment | Customer has completed the checkout process and payment has been confirmed. |
 | 12 | Manual Verification Required | Order is on hold while some aspect needs to be manually confirmed. |
 | 13 | Disputed | Customer has initiated a dispute resolution process for the PayPal transaction that paid for the order. |
-| 14 | Partially Refunded | Seller has partially refunded the order. |"##
+| 14 | Partially Refunded | Seller has partially refunded the order. |"##,
+    summary = r##"List the statuses an order can have in your store."##
 )]
 pub async fn order_status_get_order_statuses(
     input: OrderStatusGetOrderStatusesInput,
@@ -16964,6 +16976,7 @@ If you are building an app that creates orders, it must include your app's ID in
 
 > #### Note
 > * If historical orders processed on another eCommerce platform are being migrated to BigCommerce, supply the `external_source` field with the code **M-MIG**. This code will exclude the historical orders from the store’s GMV/order count, which factors into pricing. Orders created with this code also don't deduct inventory from the store, so importing historical orders won't change your current stock levels. Editing the products on a migrated order later does change stock levels."##,
+    summary = r##"Create a new order in your BigCommerce store."##,
     side_effects = true
 )]
 pub async fn orders_create_order(input: OrdersCreateOrderInput) -> Result<OrderResp, AgentError> {
@@ -17071,7 +17084,8 @@ pub struct OrdersGetOrderInput {
 > #### Note
 > * The order object doesn't include a tax-exempt status. Tax exemption is a customer attribute, stored in the `tax_exempt_category` field of the customer record. To check whether the shopper is tax exempt, use the order's `customer_id` with the [Get Customers](/developer/api-reference/rest/admin/management/customers/v3/get-customers) endpoint. An empty `tax_exempt_category` means the customer isn't exempt.
 > * A `total_tax` of `0` doesn't indicate a tax-exempt customer. Tax can also be zero because of the shipping destination, tax settings, or the tax provider's calculation.
-> * Guest orders have a `customer_id` of `0` and no customer record. The order doesn't store the exemption category in effect at checkout, so the customer's current value may differ from what applied to the order."##
+> * Guest orders have a `customer_id` of `0` and no customer record. The order doesn't store the exemption category in effect at checkout, so the customer's current value may differ from what applied to the order."##,
+    summary = r##"Get the details of an order in your store."##
 )]
 pub async fn orders_get_order(input: OrdersGetOrderInput) -> Result<OrderResp, AgentError> {
     let connection = kit::require_connection(&input._connection, "BIGCOMMERCE")?;
@@ -17280,7 +17294,8 @@ ISO-8601: `2017-04-20T11:32:00.000-04:00`"##
 **Notes**
 
 * The default sort is by order id, from lowest to highest.
-* By default, requests sent without parameters will only return 50 orders. "##
+* By default, requests sent without parameters will only return 50 orders. "##,
+    summary = r##"Find orders in your store by status, date or customer."##
 )]
 pub async fn orders_get_orders(input: OrdersGetOrdersInput) -> Result<Vec<OrderResp>, AgentError> {
     let connection = kit::require_connection(&input._connection, "BIGCOMMERCE")?;
@@ -17807,6 +17822,7 @@ To learn more about creating or updating orders, see [Orders Overview](/develope
 
 > #### Note
 > * If historical orders processed on another eCommerce platform are being migrated to BigCommerce, supply the `external_source` field with the code **M-MIG**. This code will exclude the historical orders from the store's GMV/order count, which factors into pricing."##,
+    summary = r##"Change the details of an existing order in your store."##,
     side_effects = true
 )]
 pub async fn orders_update_order(input: OrdersUpdateOrderInput) -> Result<OrderResp, AgentError> {
@@ -17934,6 +17950,7 @@ Requires at least one of the following scopes:
 
 **Note:**
 Order refunds should be processed sequentially. Processing multiple concurrent refunds on the same order are not yet supported."##,
+    summary = r##"Refund all or part of an order."##,
     side_effects = true
 )]
 pub async fn payment_actions_create_order_refund(
@@ -18006,7 +18023,8 @@ Requires at least one of the following scopes:
 
 **Notes:**
 * Create a refund quote before performing a refund request to best avoid a `422` error. Check the refund quote's response body for the `refund_methods` array. The `amount` given in the array must match the `amount` used in the refund request body.
-* Order refunds should be processed sequentially. Processing multiple concurrent refunds on the same order is not yet supported."##
+* Order refunds should be processed sequentially. Processing multiple concurrent refunds on the same order is not yet supported."##,
+    summary = r##"Work out the refund total, tax and payment options for an order."##
 )]
 pub async fn payment_actions_create_order_refund_quotes(
     input: PaymentActionsCreateOrderRefundQuotesInput,
@@ -18067,7 +18085,8 @@ Requires at least one of the following scopes:
 * `store_v2_transactions_read_only`
 * `store_v2_transactions`
 * `store_v2_orders_read_only`
-* `store_v2_orders`"##
+* `store_v2_orders`"##,
+    summary = r##"List the refunds made for an order."##
 )]
 pub async fn payment_actions_get_order_refunds(
     input: PaymentActionsGetOrderRefundsInput,
@@ -18142,7 +18161,8 @@ pub struct ProductVariantsGetProductVariantsInput {
     module = "bigcommerce",
     id = "product-variants-get-product-variants",
     display_name = r##"List Product Variants"##,
-    description = r##"Returns a list of product variants. Optional parameters can be passed in."##
+    description = r##"Returns a list of product variants. Optional parameters can be passed in."##,
+    summary = r##"Returns a list of product variants."##
 )]
 pub async fn product_variants_get_product_variants(
     input: ProductVariantsGetProductVariantsInput,
@@ -18866,6 +18886,7 @@ The [YouTube Terms of Service](https://www.youtube.com/t/terms) and [Google Priv
 **Usage Notes**
 * You can create multiple product variants using the `variants` array.
 * This endpoint accepts a `video` array. To create a product video that accepts a `video` object, see [Create a Product Video](/developer/api-reference/rest/admin/catalog/products/videos/create-product-video) for information."##,
+    summary = r##"Add a new product to your store."##,
     side_effects = true
 )]
 pub async fn products_create_product(
@@ -19012,7 +19033,8 @@ pub struct ProductsGetProductInput {
     module = "bigcommerce",
     id = "products-get-product",
     display_name = r##"Get Product"##,
-    description = r##"Returns a single *Product*. Optional parameters can be passed in."##
+    description = r##"Returns a single *Product*. Optional parameters can be passed in."##,
+    summary = r##"Get the details of a product in your store."##
 )]
 pub async fn products_get_product(
     input: ProductsGetProductInput,
@@ -19631,7 +19653,8 @@ When you specify `options` or `modifiers`, results are limited to 10 per page. O
     module = "bigcommerce",
     id = "products-get-products",
     display_name = r##"List Products"##,
-    description = r##"Returns a list of **Products**. Optional filter parameters can be passed in."##
+    description = r##"Returns a list of **Products**. Optional filter parameters can be passed in."##,
+    summary = r##"List the products in your store, with optional filters."##
 )]
 pub async fn products_get_products(
     input: ProductsGetProductsInput,
@@ -20425,6 +20448,7 @@ The [YouTube Terms of Service](https://www.youtube.com/t/terms) and [Google Priv
 - calculated_price
 - base_variant_id
 "##,
+    summary = r##"Change the details of a product in your store."##,
     side_effects = true
 )]
 pub async fn products_update_product(
@@ -20556,7 +20580,8 @@ pub struct TransactionsGetOrderTransactionsInput {
 
 Requires at least one of the following scopes:
 * `store_v2_transactions_read_only`
-* `store_v2_transactions`"##
+* `store_v2_transactions`"##,
+    summary = r##"List the payment transactions for an order."##
 )]
 pub async fn transactions_get_order_transactions(
     input: TransactionsGetOrderTransactionsInput,
@@ -20605,6 +20630,7 @@ To create a new variant:
 * option_values
   - id (option_value ID - Example: 146)
   - option_id (Option ID - Example: 151)"##,
+    summary = r##"Update many product variants at once, such as price or stock."##,
     side_effects = true
 )]
 pub async fn variants_batch_update_variants_batch(

@@ -2,6 +2,7 @@
   "integrationId": "quickbooks_online",
   "displayName": "QuickBooks Online",
   "description": "Connect to Intuit QuickBooks Online (Accounting API v3) using OAuth2 authorization",
+  "summary": "Manage invoices, customers and accounts in QuickBooks Online.",
   "category": "erp",
   "authType": "oauth2_authorization_code",
   "fields": [

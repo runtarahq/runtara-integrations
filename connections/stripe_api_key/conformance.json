@@ -219,7 +219,10 @@
       ],
       "trimmedFields": [
         "secret_key"
-      ]
+      ],
+      "summary": "Take payments and manage invoices and subscriptions in Stripe.",
+      "testable": false,
+      "testableBeforeSave": false
     },
     "form": {
       "allowUnknownFields": false,

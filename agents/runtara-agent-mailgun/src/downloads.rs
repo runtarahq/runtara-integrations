@@ -38,6 +38,7 @@ pub struct GetMessageOutput {
 #[capability(
     module = "mailgun",
     display_name = "Get Message",
+    summary = "Get an email Mailgun has stored for you.",
     description = "Retrieve a stored Mailgun email. Returns email fields and attachment references without downloading attachments.",
     side_effects = false,
     rate_limited = true
@@ -123,6 +124,7 @@ pub struct DownloadAttachmentOutput {
 #[capability(
     module = "mailgun",
     display_name = "Download Attachment",
+    summary = "Download one Mailgun attachment using the selected connection.",
     description = "Download one Mailgun attachment using the selected connection. Returns base64 content; never stores it automatically.",
     side_effects = false,
     rate_limited = true
@@ -202,6 +204,7 @@ pub struct DownloadAttachmentToBlobOutput {
 
 #[capability(
     id = "download-attachment-to-blob",
+    summary = "Save an email attachment from Mailgun so later steps can use it.",
     module = "mailgun",
     display_name = "Download Attachment to BlobRef",
     description = "Stream a Mailgun attachment directly into Runtara BlobStore on the host without loading file bytes into WASM memory, returning an opaque BlobRef.",

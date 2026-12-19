@@ -2,6 +2,7 @@
   "integrationId": "xero_oauth",
   "displayName": "Xero",
   "description": "Connect to the Xero Accounting API with OAuth 2.0 authorization",
+  "summary": "Manage invoices, contacts and accounts in Xero.",
   "category": "erp",
   "authType": "oauth2_authorization_code",
   "fields": [

@@ -315,6 +315,7 @@ pub struct QueryOutput {
 #[capability(
     module = "quickbooks",
     display_name = "Query",
+    summary = "Find QuickBooks records, such as invoices or customers, that match a search.",
     description = "Run a QuickBooks query (SELECT … FROM Entity) and return the matching rows"
 )]
 pub async fn query(input: QueryInput) -> Result<QueryOutput, AgentError> {
@@ -388,6 +389,7 @@ fn entity_output(response: &Value, entity: &str) -> EntityOutput {
 #[capability(
     module = "quickbooks",
     display_name = "Read",
+    summary = "Get one record, such as an invoice or customer, from QuickBooks.",
     description = "Read a single QuickBooks entity by Id"
 )]
 pub async fn read(input: ReadInput) -> Result<EntityOutput, AgentError> {
@@ -429,6 +431,7 @@ pub struct CreateInput {
 #[capability(
     module = "quickbooks",
     display_name = "Create",
+    summary = "Add a new record, such as an invoice or customer, to QuickBooks.",
     description = "Create a new QuickBooks entity",
     side_effects = true
 )]
@@ -484,6 +487,7 @@ pub struct UpdateInput {
 #[capability(
     module = "quickbooks",
     display_name = "Update",
+    summary = "Change the details of a record in your QuickBooks account.",
     description = "Update a QuickBooks entity (defaults to a sparse update; requires the current SyncToken)",
     side_effects = true
 )]
@@ -538,6 +542,7 @@ pub struct DeleteOutput {
 #[capability(
     module = "quickbooks",
     display_name = "Delete",
+    summary = "Delete a transaction, such as an invoice, from QuickBooks.",
     description = "Hard-delete a QuickBooks transaction entity (name-list entities like Customer/Item can't be hard-deleted — deactivate them with a sparse update instead)",
     side_effects = true
 )]
@@ -611,6 +616,7 @@ fn params_to_map(params: &Option<Value>) -> HashMap<String, String> {
 #[capability(
     module = "quickbooks",
     display_name = "Report",
+    summary = "Run a QuickBooks report, such as profit and loss.",
     description = "Run a QuickBooks report by name with optional query params"
 )]
 pub async fn report(input: ReportInput) -> Result<ReportOutput, AgentError> {
@@ -715,6 +721,7 @@ pub struct CdcOutput {
 #[capability(
     module = "quickbooks",
     display_name = "CDC (Change Data Capture)",
+    summary = "List what changed in QuickBooks since a given time.",
     description = "Fetch all changes (updates and deletions) to the given entities since a timestamp — for incremental sync"
 )]
 pub async fn cdc(input: CdcInput) -> Result<CdcOutput, AgentError> {

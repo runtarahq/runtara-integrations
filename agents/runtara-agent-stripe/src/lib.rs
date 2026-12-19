@@ -364,6 +364,7 @@ pub struct GetCustomerOutput {
 #[capability(
     module = "stripe",
     display_name = "Get Customer",
+    summary = "Get one customer from your Stripe account.",
     description = "Retrieve a single customer by ID"
 )]
 pub async fn get_customer(input: GetCustomerInput) -> Result<GetCustomerOutput, AgentError> {
@@ -597,6 +598,7 @@ pub struct GetProductOutput {
 #[capability(
     module = "stripe",
     display_name = "Get Product",
+    summary = "Get one product from your Stripe account.",
     description = "Retrieve a single product by ID"
 )]
 pub async fn get_product(input: GetProductInput) -> Result<GetProductOutput, AgentError> {
@@ -947,6 +949,7 @@ pub struct GetPaymentIntentOutput {
 #[capability(
     module = "stripe",
     display_name = "Get Payment Intent",
+    summary = "Get the details of one payment in your Stripe account.",
     description = "Retrieve a payment intent by ID"
 )]
 pub async fn get_payment_intent(
@@ -1121,6 +1124,7 @@ pub struct GetInvoiceOutput {
 #[capability(
     module = "stripe",
     display_name = "Get Invoice",
+    summary = "Get one invoice from your Stripe account.",
     description = "Retrieve an invoice by ID"
 )]
 pub async fn get_invoice(input: GetInvoiceInput) -> Result<GetInvoiceOutput, AgentError> {
@@ -1390,6 +1394,7 @@ pub struct GetSubscriptionOutput {
 #[capability(
     module = "stripe",
     display_name = "Get Subscription",
+    summary = "Get one subscription from your Stripe account.",
     description = "Retrieve a subscription by ID"
 )]
 pub async fn get_subscription(
@@ -1630,6 +1635,7 @@ pub struct GetRefundOutput {
 #[capability(
     module = "stripe",
     display_name = "Get Refund",
+    summary = "Get the details of one refund in your Stripe account.",
     description = "Retrieve a refund by ID"
 )]
 pub async fn get_refund(input: GetRefundInput) -> Result<GetRefundOutput, AgentError> {
@@ -1668,6 +1674,7 @@ pub struct GetBalanceOutput {
 #[capability(
     module = "stripe",
     display_name = "Get Balance",
+    summary = "Get how much money is in your Stripe account.",
     description = "Retrieve the current account balance"
 )]
 pub async fn get_balance(input: GetBalanceInput) -> Result<GetBalanceOutput, AgentError> {
@@ -1767,6 +1774,7 @@ pub struct GetChargeOutput {
 #[capability(
     module = "stripe",
     display_name = "Get Charge",
+    summary = "Get the details of one charge in your Stripe account.",
     description = "Retrieve a charge by ID"
 )]
 pub async fn get_charge(input: GetChargeInput) -> Result<GetChargeOutput, AgentError> {

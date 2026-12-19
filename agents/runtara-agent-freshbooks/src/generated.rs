@@ -5314,6 +5314,7 @@ pub struct CreateClientInput {
     id = "create-client",
     display_name = r##"Create Client"##,
     description = r##"Creates a client. Answers the client as FreshBooks saved it."##,
+    summary = r##"Add a new client to your FreshBooks account."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5383,6 +5384,7 @@ pub struct GetClientInput {
     id = "get-client",
     display_name = r##"Get Client"##,
     description = r##"Gets a client by ID; a deleted client too, with `vis_state` 1."##,
+    summary = r##"Get a client's details from your FreshBooks account."##,
     rate_limited = true
 )]
 pub async fn get_client(input: GetClientInput) -> Result<ClientResponse, AgentError> {
@@ -5439,6 +5441,7 @@ pub struct ListClientsInput {
     id = "list-clients",
     display_name = r##"List Clients"##,
     description = r##"Lists the account's clients, active and archived (not deleted ones, unless `search` asks for `vis_state` 1), a page at a time."##,
+    summary = r##"List the clients in your FreshBooks account, a page at a time."##,
     rate_limited = true
 )]
 pub async fn list_clients(input: ListClientsInput) -> Result<ClientListResponse, AgentError> {
@@ -5709,6 +5712,7 @@ pub struct UpdateClientInput {
     id = "update-client",
     display_name = r##"Update Client"##,
     description = r##"Updates the fields given of a client and answers the client. Fields left empty keep their value."##,
+    summary = r##"Change a client's details."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5874,6 +5878,7 @@ pub struct CreateCreditNoteInput {
     id = "create-credit-note",
     display_name = r##"Create Credit Note"##,
     description = r##"Creates a credit note for a client, with its lines: credit the client can apply to invoices. Answers the credit note without its lines."##,
+    summary = r##"Give a client credit they can use against invoices."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -5942,6 +5947,7 @@ pub struct GetCreditNoteInput {
     id = "get-credit-note",
     display_name = r##"Get Credit Note"##,
     description = r##"Gets a credit note by ID; its lines only with `include` `lines`."##,
+    summary = r##"Get a credit note from your FreshBooks account."##,
     rate_limited = true
 )]
 pub async fn get_credit_note(input: GetCreditNoteInput) -> Result<CreditNoteResponse, AgentError> {
@@ -6004,6 +6010,7 @@ pub struct ListCreditNotesInput {
     id = "list-credit-notes",
     display_name = r##"List Credit Notes"##,
     description = r##"Lists the account's credit notes, a page at a time. Their lines are listed only with `include` `lines`."##,
+    summary = r##"Lists the account's credit notes, a page at a time."##,
     rate_limited = true
 )]
 pub async fn list_credit_notes(
@@ -6146,6 +6153,7 @@ pub struct UpdateCreditNoteInput {
     id = "update-credit-note",
     display_name = r##"Update Credit Note"##,
     description = r##"Updates the fields given of a credit note and answers the credit note. Given `lines` replace all of its lines; leave it empty to keep them."##,
+    summary = r##"Change a credit note or its lines."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -6388,6 +6396,7 @@ pub struct CreateEstimateInput {
     id = "create-estimate",
     display_name = r##"Create Estimate"##,
     description = r##"Creates a draft estimate (a quote) for a client, with its lines. Answers the estimate without its lines."##,
+    summary = r##"Create a draft estimate for a client."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -6463,6 +6472,7 @@ pub struct GetEstimateInput {
     id = "get-estimate",
     display_name = r##"Get Estimate"##,
     description = r##"Gets an estimate by ID; its lines only with `include` `lines`."##,
+    summary = r##"Get an estimate from your FreshBooks account."##,
     rate_limited = true
 )]
 pub async fn get_estimate(input: GetEstimateInput) -> Result<EstimateResponse, AgentError> {
@@ -6525,6 +6535,7 @@ pub struct ListEstimatesInput {
     id = "list-estimates",
     display_name = r##"List Estimates"##,
     description = r##"Lists the account's estimates, a page at a time. Their lines are listed only with `include` `lines`."##,
+    summary = r##"Lists the account's estimates, a page at a time."##,
     rate_limited = true
 )]
 pub async fn list_estimates(input: ListEstimatesInput) -> Result<EstimateListResponse, AgentError> {
@@ -6756,6 +6767,7 @@ pub struct UpdateEstimateInput {
     id = "update-estimate",
     display_name = r##"Update Estimate"##,
     description = r##"Updates the fields given of an estimate and answers the estimate. Given `lines` replace all of its lines; leave it empty to keep them. `action_mark_as_sent` marks a draft sent; `action_email` emails it to the client's contacts, or to `email_recipients`; `action_accept` records the client's acceptance."##,
+    summary = r##"Change an estimate or its lines."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -6961,6 +6973,7 @@ pub struct CreateExpenseInput {
     id = "create-expense",
     display_name = r##"Create Expense"##,
     description = r##"Records an expense in a category (List Expense Categories names them), for a member of the business's team (`staffid`; 1 is the owner). Answers the expense."##,
+    summary = r##"Record an expense in a category for a member of your team."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -7019,6 +7032,7 @@ pub struct GetExpenseInput {
     id = "get-expense",
     display_name = r##"Get Expense"##,
     description = r##"Gets an expense by ID."##,
+    summary = r##"Get an expense from your FreshBooks account."##,
     rate_limited = true
 )]
 pub async fn get_expense(input: GetExpenseInput) -> Result<ExpenseResponse, AgentError> {
@@ -7057,6 +7071,7 @@ pub struct GetExpenseCategoryInput {
     id = "get-expense-category",
     display_name = r##"Get Expense Category"##,
     description = r##"Gets an expense category by ID."##,
+    summary = r##"Get an expense category from your FreshBooks account."##,
     rate_limited = true
 )]
 pub async fn get_expense_category(
@@ -7103,6 +7118,7 @@ pub struct ListExpenseCategoriesInput {
     id = "list-expense-categories",
     display_name = r##"List Expense Categories"##,
     description = r##"Lists the categories an expense can be recorded in, a page at a time. FreshBooks provides them; they cannot be created through the API."##,
+    summary = r##"Lists the categories an expense can be recorded in, a page at a time."##,
     rate_limited = true
 )]
 pub async fn list_expense_categories(
@@ -7342,6 +7358,7 @@ pub struct UpdateExpenseInput {
     id = "update-expense",
     display_name = r##"Update Expense"##,
     description = r##"Updates the fields given of an expense and answers the expense."##,
+    summary = r##"Change the details of an expense."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -7671,6 +7688,7 @@ pub struct CreateInvoiceInput {
     id = "create-invoice",
     display_name = r##"Create Invoice"##,
     description = r##"Creates a draft invoice for a client, with its lines. FreshBooks computes the amounts and taxes. Answers the invoice without its lines; get it with `include` `lines` for them. `action_email` also emails it, `action_mark_as_sent` marks it sent without email."##,
+    summary = r##"Create a draft invoice for a client."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -7753,6 +7771,7 @@ pub struct GetInvoiceInput {
     id = "get-invoice",
     display_name = r##"Get Invoice"##,
     description = r##"Gets an invoice by ID; its lines only with `include` `lines`."##,
+    summary = r##"Get an invoice from your FreshBooks account."##,
     rate_limited = true
 )]
 pub async fn get_invoice(input: GetInvoiceInput) -> Result<InvoiceResponse, AgentError> {
@@ -7815,6 +7834,7 @@ pub struct ListInvoicesInput {
     id = "list-invoices",
     display_name = r##"List Invoices"##,
     description = r##"Lists the account's invoices, active and archived, a page at a time. Their lines are listed only with `include` `lines`."##,
+    summary = r##"Lists the account's invoices, active and archived, a page at a time."##,
     rate_limited = true
 )]
 pub async fn list_invoices(input: ListInvoicesInput) -> Result<InvoiceListResponse, AgentError> {
@@ -8127,6 +8147,7 @@ pub struct UpdateInvoiceInput {
     id = "update-invoice",
     display_name = r##"Update Invoice"##,
     description = r##"Updates the fields given of an invoice and answers the invoice. Given `lines` replace all of the invoice's lines; leave it empty to keep them. `action_mark_as_sent` marks a draft sent; `action_email` emails it to the client's contacts, or to `email_recipients`."##,
+    summary = r##"Change an invoice or its lines."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8253,6 +8274,7 @@ pub struct CreateItemInput {
     id = "create-item",
     display_name = r##"Create Item"##,
     description = r##"Creates an item and answers it."##,
+    summary = r##"Add something you sell to your FreshBooks items."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8298,6 +8320,7 @@ pub struct GetItemInput {
     id = "get-item",
     display_name = r##"Get Item"##,
     description = r##"Gets an item by ID."##,
+    summary = r##"Get an item you sell from your FreshBooks account."##,
     rate_limited = true
 )]
 pub async fn get_item(input: GetItemInput) -> Result<ItemResponse, AgentError> {
@@ -8444,6 +8467,7 @@ pub struct UpdateItemInput {
     id = "update-item",
     display_name = r##"Update Item"##,
     description = r##"Updates the fields given of an item and answers the item."##,
+    summary = r##"Change the details of an item you sell."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8573,6 +8597,7 @@ pub struct GetPaymentInput {
     id = "get-payment",
     display_name = r##"Get Payment"##,
     description = r##"Gets a payment by ID."##,
+    summary = r##"Get a payment from your FreshBooks account."##,
     rate_limited = true
 )]
 pub async fn get_payment(input: GetPaymentInput) -> Result<PaymentResponse, AgentError> {
@@ -8706,6 +8731,7 @@ pub struct UpdatePaymentInput {
     id = "update-payment",
     display_name = r##"Update Payment"##,
     description = r##"Updates the fields given of a payment and answers the payment."##,
+    summary = r##"Change the details of a payment."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8778,6 +8804,7 @@ pub struct CreateTaxInput {
     id = "create-tax",
     display_name = r##"Create Tax"##,
     description = r##"Creates a tax that invoice lines can name (`taxName1`, `taxAmount1`). Answers the tax."##,
+    summary = r##"Create a tax that can be applied to invoice lines."##,
     side_effects = true,
     rate_limited = true
 )]
@@ -8855,6 +8882,7 @@ pub struct GetTaxInput {
     id = "get-tax",
     display_name = r##"Get Tax"##,
     description = r##"Gets a tax by ID."##,
+    summary = r##"Get a tax from your FreshBooks account."##,
     rate_limited = true
 )]
 pub async fn get_tax(input: GetTaxInput) -> Result<TaxResponse, AgentError> {
@@ -8969,6 +8997,7 @@ pub struct UpdateTaxInput {
     id = "update-tax",
     display_name = r##"Update Tax"##,
     description = r##"Updates the fields given of a tax and answers the tax."##,
+    summary = r##"Change the name or rate of a tax."##,
     side_effects = true,
     rate_limited = true
 )]
