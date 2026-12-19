@@ -52,5 +52,9 @@
   "rateLimit": {
     "requestsPerSecond": 8,
     "burstSize": 15
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "https://api.hubapi.com/account-info/v3/details"}
+  ],
+  "probe": "test"
 }

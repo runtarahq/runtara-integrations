@@ -73,5 +73,9 @@
   "rateLimit": {
     "burstSize": 10,
     "requestsPerSecond": 5
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "{store}/wp-json/wc/v3/products"}
+  ],
+  "probe": "test"
 }

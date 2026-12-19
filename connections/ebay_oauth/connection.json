@@ -93,5 +93,9 @@
   "rateLimit": {
     "requestsPerSecond": 5,
     "burstSize": 10
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "{api_host}/sell/account/v1/privilege"}
+  ],
+  "probe": "test"
 }

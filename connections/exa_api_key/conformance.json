@@ -4,7 +4,13 @@
       "baseUrl": "https://api.exa.ai",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key"
@@ -15,6 +21,19 @@
             {
               "destination": {
                 "host": "api.exa.ai",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.exa.ai",
+                "path_prefix": "/websets/v0/websets",
                 "scheme": "https"
               },
               "inject": {
@@ -57,7 +76,13 @@
       "baseUrl": "https://api.exa.ai",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -77,6 +102,19 @@
                   "name": "x-api-key"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.exa.ai",
+                "path_prefix": "/websets/v0/websets",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
             }
           ]
         }
@@ -111,7 +149,13 @@
       "baseUrl": "https://api.eu.exa.ai",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.eu.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -131,6 +175,19 @@
                   "name": "x-api-key"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.eu.exa.ai",
+                "path_prefix": "/websets/v0/websets",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
             }
           ]
         }
@@ -165,7 +222,13 @@
       "baseUrl": "https://api.eu.exa.ai",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.eu.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -185,52 +248,11 @@
                   "name": "x-api-key"
                 }
               }
-            }
-          ]
-        }
-      },
-      "probes": [
-        {
-          "allowed": true,
-          "method": "POST",
-          "path": "/search"
-        },
-        {
-          "allowed": true,
-          "method": "POST",
-          "path": "/contents"
-        },
-        {
-          "allowed": true,
-          "method": "GET",
-          "path": "/agent/runs/agent_run_1"
-        },
-        {
-          "allowed": true,
-          "method": "GET",
-          "path": "/websets/v0/websets"
-        }
-      ],
-      "readable": [
-        "api_key"
-      ]
-    },
-    {
-      "baseUrl": "https://api.exa.ai",
-      "deferred": null,
-      "headers": [],
-      "namedEndpoints": [],
-      "oauth": null,
-      "params": {
-        "api_key": "exa-key",
-        "region": ""
-      },
-      "policies": {
-        "api_key": {
-          "rules": [
+            },
             {
               "destination": {
-                "host": "api.exa.ai",
+                "host": "api.eu.exa.ai",
+                "path_prefix": "/websets/v0/websets",
                 "scheme": "https"
               },
               "inject": {
@@ -273,7 +295,86 @@
       "baseUrl": "https://api.exa.ai",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
+      "oauth": null,
+      "params": {
+        "api_key": "exa-key",
+        "region": ""
+      },
+      "policies": {
+        "api_key": {
+          "rules": [
+            {
+              "destination": {
+                "host": "api.exa.ai",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.exa.ai",
+                "path_prefix": "/websets/v0/websets",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "probes": [
+        {
+          "allowed": true,
+          "method": "POST",
+          "path": "/search"
+        },
+        {
+          "allowed": true,
+          "method": "POST",
+          "path": "/contents"
+        },
+        {
+          "allowed": true,
+          "method": "GET",
+          "path": "/agent/runs/agent_run_1"
+        },
+        {
+          "allowed": true,
+          "method": "GET",
+          "path": "/websets/v0/websets"
+        }
+      ],
+      "readable": [
+        "api_key"
+      ]
+    },
+    {
+      "baseUrl": "https://api.exa.ai",
+      "deferred": null,
+      "headers": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -285,6 +386,19 @@
             {
               "destination": {
                 "host": "api.exa.ai",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.exa.ai",
+                "path_prefix": "/websets/v0/websets",
                 "scheme": "https"
               },
               "inject": {
@@ -327,7 +441,13 @@
       "baseUrl": "https://api.us.exa.ai",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.us.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -339,6 +459,19 @@
             {
               "destination": {
                 "host": "api.us.exa.ai",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.us.exa.ai",
+                "path_prefix": "/websets/v0/websets",
                 "scheme": "https"
               },
               "inject": {
@@ -381,7 +514,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -418,7 +556,13 @@
       "baseUrl": "https://api.exa.ai",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {},
       "policies": {
@@ -427,6 +571,19 @@
             {
               "destination": {
                 "host": "api.exa.ai",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.exa.ai",
+                "path_prefix": "/websets/v0/websets",
                 "scheme": "https"
               },
               "inject": {
@@ -467,7 +624,13 @@
       "baseUrl": "https://exa-proxy.example.com/exa",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://exa-proxy.example.com/exa/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -480,6 +643,19 @@
               "destination": {
                 "host": "exa-proxy.example.com",
                 "path_prefix": "/exa",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "exa-proxy.example.com",
+                "path_prefix": "/exa/websets/v0/websets",
                 "scheme": "https"
               },
               "inject": {
@@ -522,7 +698,13 @@
       "baseUrl": "https://api.exa.ai",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -535,6 +717,19 @@
             {
               "destination": {
                 "host": "api.exa.ai",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.exa.ai",
+                "path_prefix": "/websets/v0/websets",
                 "scheme": "https"
               },
               "inject": {
@@ -577,7 +772,13 @@
       "baseUrl": "https://api.us.exa.ai",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.us.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -590,6 +791,19 @@
             {
               "destination": {
                 "host": "api.us.exa.ai",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.us.exa.ai",
+                "path_prefix": "/websets/v0/websets",
                 "scheme": "https"
               },
               "inject": {
@@ -632,7 +846,13 @@
       "baseUrl": "https://api.exa.ai",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -644,6 +864,19 @@
             {
               "destination": {
                 "host": "api.exa.ai",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.exa.ai",
+                "path_prefix": "/websets/v0/websets",
                 "scheme": "https"
               },
               "inject": {
@@ -686,7 +919,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -723,7 +961,13 @@
       "baseUrl": "https://api.ap-southeast.exa.ai",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.ap-southeast.exa.ai/websets/v0/websets",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -735,6 +979,19 @@
             {
               "destination": {
                 "host": "api.ap-southeast.exa.ai",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "x-api-key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.ap-southeast.exa.ai",
+                "path_prefix": "/websets/v0/websets",
                 "scheme": "https"
               },
               "inject": {
@@ -777,7 +1034,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "exa-key",
@@ -895,12 +1157,12 @@
       "sealedFields": [
         "api_key"
       ],
+      "summary": "Search the web and read pages, with cited answers, using Exa.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "api_key"
-      ],
-      "summary": "Search the web and read pages, with cited answers, using Exa.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -955,7 +1217,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 10,

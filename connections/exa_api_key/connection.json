@@ -107,5 +107,9 @@
   "rateLimit": {
     "requestsPerSecond": 5,
     "burstSize": 10
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "{host}/websets/v0/websets"}
+  ],
+  "probe": "test"
 }

@@ -56,5 +56,9 @@
     "encoding": "hex",
     "wrapped": {"encoding": "base64", "after": ":"}
   },
-  "rateLimit": {"requestsPerSecond": 5, "burstSize": 10}
+  "rateLimit": {"requestsPerSecond": 5, "burstSize": 10},
+  "namedEndpoints": [
+    {"name": "test", "url": "{instance}/api/v1/App/user"}
+  ],
+  "probe": "test"
 }

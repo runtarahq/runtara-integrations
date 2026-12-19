@@ -58,5 +58,9 @@
     "timestampUnit": "milliseconds",
     "maxAgeSecs": 300
   },
-  "rateLimit": {"requestsPerSecond": 1, "burstSize": 40}
+  "rateLimit": {"requestsPerSecond": 1, "burstSize": 40},
+  "namedEndpoints": [
+    {"name": "test", "url": "{server}/rest/companies"}
+  ],
+  "probe": "test"
 }

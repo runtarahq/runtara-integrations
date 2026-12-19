@@ -9,7 +9,13 @@
           "3f2a1c4e-8b7d-4e6f-9a0b-1c2d3e4f5a6b"
         ]
       ],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.xero.com/connections",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://login.xero.com/identity/connect/authorize",
         "revocation": "",
@@ -37,6 +43,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -87,6 +106,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.xero.com",
+                "path_prefix": "/connections",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -97,6 +129,19 @@
                 {
                   "destination": {
                     "host": "api.xero.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
                     "scheme": "https"
                   },
                   "inject": {
@@ -193,6 +238,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -274,7 +332,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.xero.com/connections",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://login.xero.com/identity/connect/authorize",
         "revocation": "",
@@ -300,6 +364,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -350,6 +427,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.xero.com",
+                "path_prefix": "/connections",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -360,6 +450,19 @@
                 {
                   "destination": {
                     "host": "api.xero.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
                     "scheme": "https"
                   },
                   "inject": {
@@ -456,6 +559,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -537,7 +653,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.xero.com/connections",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://login.xero.com/identity/connect/authorize",
         "revocation": "",
@@ -564,6 +686,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -614,6 +749,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.xero.com",
+                "path_prefix": "/connections",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -624,6 +772,19 @@
                 {
                   "destination": {
                     "host": "api.xero.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
                     "scheme": "https"
                   },
                   "inject": {
@@ -712,6 +873,19 @@
                 {
                   "destination": {
                     "host": "api.xero.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
                     "scheme": "https"
                   },
                   "inject": {
@@ -806,7 +980,13 @@
           "<uuid>"
         ]
       ],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.xero.com/connections",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://login.xero.com/identity/connect/authorize",
         "revocation": "",
@@ -825,6 +1005,19 @@
                 {
                   "destination": {
                     "host": "api.xero.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
                     "scheme": "https"
                   },
                   "inject": {
@@ -883,6 +1076,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.xero.com",
+                "path_prefix": "/connections",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -893,6 +1099,19 @@
                 {
                   "destination": {
                     "host": "api.xero.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
                     "scheme": "https"
                   },
                   "inject": {
@@ -989,6 +1208,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -1075,7 +1307,13 @@
           "3f2a1c4e-8b7d-4e6f-9a0b-1c2d3e4f5a6b"
         ]
       ],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.xero.com/connections",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://login.xero.com/identity/connect/authorize",
         "revocation": "",
@@ -1093,6 +1331,19 @@
                 {
                   "destination": {
                     "host": "api.xero.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1151,6 +1402,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.xero.com",
+                "path_prefix": "/connections",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -1161,6 +1425,19 @@
                 {
                   "destination": {
                     "host": "api.xero.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1248,7 +1525,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.xero.com/connections",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://login.xero.com/identity/connect/authorize",
         "revocation": "",
@@ -1263,6 +1546,19 @@
                 {
                   "destination": {
                     "host": "api.xero.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1321,6 +1617,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "api.xero.com",
+                "path_prefix": "/connections",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -1331,6 +1640,19 @@
                 {
                   "destination": {
                     "host": "api.xero.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Bearer {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "api.xero.com",
+                    "path_prefix": "/connections",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1527,12 +1849,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Manage invoices, contacts and accounts in Xero.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Manage invoices, contacts and accounts in Xero.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -1602,7 +1924,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": {
       "authorizeParams": "",
       "defaultScopes": "offline_access accounting.invoices accounting.payments accounting.contacts accounting.settings",

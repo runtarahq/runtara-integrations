@@ -4,7 +4,13 @@
       "baseUrl": "https://api.shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.shop.example.com/admin/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "secret_key": "sk_key",
@@ -16,6 +22,19 @@
             {
               "destination": {
                 "host": "api.shop.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Basic {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.shop.example.com",
+                "path_prefix": "/admin/users/me",
                 "scheme": "https"
               },
               "inject": {
@@ -48,7 +67,13 @@
       "baseUrl": "https://api.shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.shop.example.com/admin/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "secret_key": "sk_key",
@@ -60,6 +85,19 @@
             {
               "destination": {
                 "host": "api.shop.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Basic {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.shop.example.com",
+                "path_prefix": "/admin/users/me",
                 "scheme": "https"
               },
               "inject": {
@@ -92,7 +130,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "secret_key": "sk_key",
@@ -104,6 +148,19 @@
             {
               "destination": {
                 "host": "shop.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Basic {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "shop.example.com",
+                "path_prefix": "/admin/users/me",
                 "scheme": "https"
               },
               "inject": {
@@ -136,7 +193,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "secret_key": "sk_key"
@@ -162,7 +224,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {},
       "policies": null,
@@ -250,12 +317,12 @@
       "sealedFields": [
         "secret_key"
       ],
+      "summary": "Manage your Medusa store's products, orders and customers.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "secret_key"
-      ],
-      "summary": "Manage your Medusa store's products, orders and customers.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -299,7 +366,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 20,

@@ -68,5 +68,9 @@
   "rateLimit": {
     "burstSize": 4,
     "requestsPerSecond": 2
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "{shop}/admin/api/2026-10/shop.json"}
+  ],
+  "probe": "test"
 }

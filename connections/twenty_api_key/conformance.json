@@ -4,7 +4,13 @@
       "baseUrl": "https://api.twenty.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.twenty.com/rest/companies",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "key"
@@ -15,6 +21,19 @@
             {
               "destination": {
                 "host": "api.twenty.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.twenty.com",
+                "path_prefix": "/rest/companies",
                 "scheme": "https"
               },
               "inject": {
@@ -54,7 +73,13 @@
       "baseUrl": "https://crm.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://crm.example.com/rest/companies",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "key",
@@ -67,6 +92,19 @@
             {
               "destination": {
                 "host": "crm.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "crm.example.com",
+                "path_prefix": "/rest/companies",
                 "scheme": "https"
               },
               "inject": {
@@ -107,7 +145,13 @@
       "baseUrl": "https://crm.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://crm.example.com/rest/companies",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "key",
@@ -119,6 +163,19 @@
             {
               "destination": {
                 "host": "crm.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "crm.example.com",
+                "path_prefix": "/rest/companies",
                 "scheme": "https"
               },
               "inject": {
@@ -158,7 +215,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "key",
@@ -185,7 +247,13 @@
       "baseUrl": "https://api.twenty.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.twenty.com/rest/companies",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {},
       "policies": {
@@ -194,6 +262,19 @@
             {
               "destination": {
                 "host": "api.twenty.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Bearer {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "api.twenty.com",
+                "path_prefix": "/rest/companies",
                 "scheme": "https"
               },
               "inject": {
@@ -316,13 +397,13 @@
         "api_key",
         "webhook_secret"
       ],
+      "summary": "Work with people, companies and deals in your Twenty CRM.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "api_key",
         "webhook_secret"
-      ],
-      "summary": "Work with people, companies and deals in your Twenty CRM.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -380,7 +461,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 40,

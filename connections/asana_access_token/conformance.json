@@ -4,7 +4,13 @@
       "baseUrl": "https://app.asana.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://app.asana.com/api/1.0/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "access_token": "tok"
@@ -1337,7 +1343,13 @@
       "baseUrl": "https://app.asana.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://app.asana.com/api/1.0/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "access_token": ""
@@ -2668,7 +2680,13 @@
       "baseUrl": "https://app.asana.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://app.asana.com/api/1.0/users/me",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {},
       "policies": {
@@ -4044,12 +4062,12 @@
       "sealedFields": [
         "access_token"
       ],
+      "summary": "Work with Asana tasks and projects using a personal access token.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "access_token"
-      ],
-      "summary": "Work with Asana tasks and projects using a personal access token.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -4078,7 +4096,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 5,

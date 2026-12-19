@@ -30,7 +30,13 @@
         "tokenUrl": "https://shop.example.com/admin-api/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -297,7 +303,13 @@
         "tokenUrl": "https://shop.example.com/admin-api/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -563,7 +575,13 @@
         "tokenUrl": "https://shop.example.com/admin-api/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -830,7 +848,13 @@
         "tokenUrl": "https://shop.example.com/admin-api/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -1097,7 +1121,13 @@
         "tokenUrl": "https://shop.example.com/admin-api/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -1338,7 +1368,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -1377,7 +1413,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -1442,7 +1484,13 @@
         "tokenUrl": "https://shop.example.com/admin-api/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": " cid ",
@@ -1708,7 +1756,13 @@
         "tokenUrl": "https://example.com/shop/admin-api/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://example.com/shop/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -1974,7 +2028,13 @@
         "tokenUrl": "https://example.com/shop/admin-api/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://example.com/shop/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -2240,7 +2300,13 @@
         "tokenUrl": "https://example.com/shop/admin-api/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://example.com/shop/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -2506,7 +2572,13 @@
         "tokenUrl": "http://localhost:8080/admin-api/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "http://localhost:8080/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -2544,7 +2616,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -2582,7 +2659,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -2620,7 +2702,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -2658,7 +2745,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -2696,7 +2788,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -2734,7 +2831,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -2771,7 +2873,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "",
@@ -2809,7 +2917,13 @@
       "baseUrl": "https://shop.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_secret": "s3cret",
@@ -2872,7 +2986,13 @@
         "tokenUrl": "https://shop.example.com/admin-api/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin-api/languages",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -3205,12 +3325,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Manage your PrestaShop store's products, orders and customers.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Manage your PrestaShop store's products, orders and customers.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -3273,7 +3393,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 10,

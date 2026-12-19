@@ -235,5 +235,9 @@
     "api": 1,
     "afterAuthorization": true,
     "checkCallback": true
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "{api}/crm/v8/users"}
+  ],
+  "probe": "test"
 }

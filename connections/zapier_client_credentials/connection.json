@@ -90,5 +90,9 @@
   },
   "requires": [
     "client_id"
-  ]
+  ],
+  "namedEndpoints": [
+    {"name": "test", "url": "https://api.zapier.com/tables/v2/tables"}
+  ],
+  "probe": "test"
 }

@@ -4,7 +4,13 @@
       "baseUrl": "https://www.zohoapis.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://www.zohoapis.com/crm/v8/users",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.zoho.com/oauth/v2/auth",
         "revocation": "",
@@ -46,6 +52,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "www.zohoapis.com",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -125,6 +144,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "www.zohoapis.com",
+                "path_prefix": "/crm/v8/users",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Zoho-oauthtoken {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -159,6 +191,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "www.zohoapis.com",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -263,6 +308,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "www.zohoapis.com",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -346,7 +404,13 @@
       "baseUrl": "https://sandbox.zohoapis.eu",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://sandbox.zohoapis.eu/crm/v8/users",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.zoho.eu/oauth/v2/auth",
         "revocation": "",
@@ -390,6 +454,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.eu",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox.zohoapis.eu",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -469,6 +546,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "sandbox.zohoapis.eu",
+                "path_prefix": "/crm/v8/users",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Zoho-oauthtoken {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -503,6 +593,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.eu",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox.zohoapis.eu",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -615,6 +718,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox.zohoapis.eu",
+                    "path_prefix": "/crm/v8/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -690,7 +806,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.zoho.com.cn/oauth/v2/auth",
         "revocation": "",
@@ -986,7 +1107,13 @@
       "baseUrl": "https://www.zohoapis.com.cn",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://www.zohoapis.com.cn/crm/v8/users",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.zoho.com.cn/oauth/v2/auth",
         "revocation": "",
@@ -1017,6 +1144,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.com.cn",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "www.zohoapis.com.cn",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1084,6 +1224,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "www.zohoapis.com.cn",
+                "path_prefix": "/crm/v8/users",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Zoho-oauthtoken {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -1106,6 +1259,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.com.cn",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "www.zohoapis.com.cn",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1198,6 +1364,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.com.cn",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "www.zohoapis.com.cn",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1281,7 +1460,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": {
         "authUrl": "",
         "revocation": "",
@@ -1302,7 +1486,13 @@
       "baseUrl": "https://developer.zohoapis.com.au",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://developer.zohoapis.com.au/crm/v8/users",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.zoho.com.au/oauth/v2/auth",
         "revocation": "",
@@ -1347,6 +1537,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.com.au",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "developer.zohoapis.com.au",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1426,6 +1629,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "developer.zohoapis.com.au",
+                "path_prefix": "/crm/v8/users",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Zoho-oauthtoken {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -1460,6 +1676,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.com.au",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "developer.zohoapis.com.au",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1572,6 +1801,19 @@
                       "name": "Authorization"
                     }
                   }
+                },
+                {
+                  "destination": {
+                    "host": "developer.zohoapis.com.au",
+                    "path_prefix": "/crm/v8/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
                 }
               ]
             },
@@ -1647,7 +1889,13 @@
       "baseUrl": "https://www.zohoapis.in",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://www.zohoapis.in/crm/v8/users",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.zoho.in/oauth/v2/auth",
         "revocation": "",
@@ -1689,6 +1937,32 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.in",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "www.zohoapis.in",
+                    "path_prefix": "/crm/v8/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox.zohoapis.in",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1768,6 +2042,32 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "www.zohoapis.in",
+                "path_prefix": "/crm/v8/users",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Zoho-oauthtoken {}",
+                  "name": "Authorization"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "sandbox.zohoapis.in",
+                "path_prefix": "/crm/v8/users",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Zoho-oauthtoken {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -1802,6 +2102,32 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.in",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "www.zohoapis.in",
+                    "path_prefix": "/crm/v8/users",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "sandbox.zohoapis.in",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -1883,7 +2209,13 @@
       "baseUrl": "https://www.zohoapis.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://www.zohoapis.com/crm/v8/users",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": {
         "authUrl": "https://accounts.zoho.com/oauth/v2/auth",
         "revocation": "",
@@ -1922,6 +2254,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "www.zohoapis.com",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -2001,6 +2346,19 @@
                   "name": "Authorization"
                 }
               }
+            },
+            {
+              "destination": {
+                "host": "www.zohoapis.com",
+                "path_prefix": "/crm/v8/users",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "Zoho-oauthtoken {}",
+                  "name": "Authorization"
+                }
+              }
             }
           ]
         },
@@ -2035,6 +2393,19 @@
                 {
                   "destination": {
                     "host": "sandbox.zohoapis.com",
+                    "scheme": "https"
+                  },
+                  "inject": {
+                    "header": {
+                      "format": "Zoho-oauthtoken {}",
+                      "name": "Authorization"
+                    }
+                  }
+                },
+                {
+                  "destination": {
+                    "host": "www.zohoapis.com",
+                    "path_prefix": "/crm/v8/users",
                     "scheme": "https"
                   },
                   "inject": {
@@ -2304,12 +2675,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Work with leads, contacts and deals in Zoho CRM.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Work with leads, contacts and deals in Zoho CRM.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -2450,7 +2821,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": {
       "authorizeParams": "access_type=offline&prompt=consent",
       "defaultScopes": "ZohoCRM.modules.ALL ZohoCRM.settings.modules.READ ZohoCRM.users.READ ZohoCRM.org.READ ZohoCRM.coql.READ",

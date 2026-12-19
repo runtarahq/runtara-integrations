@@ -18,7 +18,13 @@
         "tokenUrl": "https://acme.myshopify.com/admin/oauth/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.myshopify.com/admin/api/2026-10/shop.json",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -102,7 +108,13 @@
         "tokenUrl": "https://acme.myshopify.com/admin/oauth/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.myshopify.com/admin/api/2026-10/shop.json",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -184,7 +196,13 @@
         "tokenUrl": "https://acme.myshopify.com/admin/oauth/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.myshopify.com/admin/api/2026-10/shop.json",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_version": "2026-10",
@@ -267,7 +285,13 @@
         "tokenUrl": "https://shop.example.com/admin/oauth/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://shop.example.com/admin/api/2026-10/shop.json",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -348,7 +372,13 @@
         "tokenUrl": "https://evil.com/x/admin/oauth/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://evil.com/x/admin/api/2026-10/shop.json",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -417,7 +447,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -439,7 +474,13 @@
       "baseUrl": "https://acme.myshopify.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.myshopify.com/admin/api/2026-10/shop.json",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_secret": "s3cret",
@@ -474,7 +515,13 @@
         "tokenUrl": "https://acme.myshopify.com/admin/oauth/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.myshopify.com/admin/api/2026-10/shop.json",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -556,7 +603,13 @@
         "tokenUrl": "https://acme.myshopify.com/admin/oauth/access_token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://acme.myshopify.com/admin/api/2026-10/shop.json",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -865,12 +918,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Manage your Shopify store using your app's client ID and secret.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Manage your Shopify store using your app's client ID and secret.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -1037,7 +1090,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 4,

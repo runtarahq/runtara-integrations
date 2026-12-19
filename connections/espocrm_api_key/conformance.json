@@ -4,7 +4,13 @@
       "baseUrl": "https://crm.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://crm.example.com/api/v1/App/user",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "key",
@@ -16,6 +22,19 @@
             {
               "destination": {
                 "host": "crm.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "X-Api-Key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "crm.example.com",
+                "path_prefix": "/api/v1/App/user",
                 "scheme": "https"
               },
               "inject": {
@@ -55,7 +74,13 @@
       "baseUrl": "https://example.com/espocrm",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://example.com/espocrm/api/v1/App/user",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "key",
@@ -69,6 +94,19 @@
               "destination": {
                 "host": "example.com",
                 "path_prefix": "/espocrm",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "X-Api-Key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "example.com",
+                "path_prefix": "/espocrm/api/v1/App/user",
                 "scheme": "https"
               },
               "inject": {
@@ -109,7 +147,13 @@
       "baseUrl": "https://crm.example.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://crm.example.com/api/v1/App/user",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "key",
@@ -121,6 +165,19 @@
             {
               "destination": {
                 "host": "crm.example.com",
+                "scheme": "https"
+              },
+              "inject": {
+                "header": {
+                  "format": "{}",
+                  "name": "X-Api-Key"
+                }
+              }
+            },
+            {
+              "destination": {
+                "host": "crm.example.com",
+                "path_prefix": "/api/v1/App/user",
                 "scheme": "https"
               },
               "inject": {
@@ -160,7 +217,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {
         "api_key": "key"
@@ -186,7 +248,12 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "name": "test",
+          "unresolved": true
+        }
+      ],
       "oauth": null,
       "params": {},
       "policies": null,
@@ -292,13 +359,13 @@
         "api_key",
         "webhook_secret"
       ],
+      "summary": "Read and update contacts, accounts and deals in your EspoCRM.",
+      "testable": true,
+      "testableBeforeSave": true,
       "trimmedFields": [
         "api_key",
         "webhook_secret"
-      ],
-      "summary": "Read and update contacts, accounts and deals in your EspoCRM.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -355,7 +422,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 10,

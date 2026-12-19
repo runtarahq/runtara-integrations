@@ -34,7 +34,13 @@
         "tokenUrl": "https://zapier.com/oauth/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.zapier.com/tables/v2/tables",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -186,7 +192,13 @@
         "tokenUrl": "https://zapier.com/oauth/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.zapier.com/tables/v2/tables",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": " cid ",
@@ -338,7 +350,13 @@
         "tokenUrl": "https://zapier.com/oauth/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.zapier.com/tables/v2/tables",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": " cid ",
@@ -460,7 +478,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.zapier.com/tables/v2/tables",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "",
@@ -497,7 +521,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.zapier.com/tables/v2/tables",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "   ",
@@ -534,7 +564,13 @@
       "baseUrl": null,
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.zapier.com/tables/v2/tables",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_secret": "s3cret"
@@ -570,7 +606,13 @@
       "baseUrl": "https://api.zapier.com",
       "deferred": null,
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.zapier.com/tables/v2/tables",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -635,7 +677,13 @@
         "tokenUrl": "https://zapier.com/oauth/token"
       },
       "headers": [],
-      "namedEndpoints": [],
+      "namedEndpoints": [
+        {
+          "baseUrl": "https://api.zapier.com/tables/v2/tables",
+          "headers": [],
+          "name": "test"
+        }
+      ],
       "oauth": null,
       "params": {
         "client_id": "cid",
@@ -821,12 +869,12 @@
       "sealedFields": [
         "client_secret"
       ],
+      "summary": "Use Zapier Tables and stored actions from your workflows.",
+      "testable": true,
+      "testableBeforeSave": false,
       "trimmedFields": [
         "client_secret"
-      ],
-      "summary": "Use Zapier Tables and stored actions from your workflows.",
-      "testable": false,
-      "testableBeforeSave": false
+      ]
     },
     "form": {
       "allowUnknownFields": false,
@@ -868,7 +916,9 @@
         }
       ]
     },
-    "namedEndpoints": [],
+    "namedEndpoints": [
+      "test"
+    ],
     "oauth": null,
     "rateLimit": {
       "burstSize": 3,

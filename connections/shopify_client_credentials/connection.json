@@ -235,5 +235,9 @@
     "maxWaitMs": 60000,
     "requestsPerSecond": 2,
     "retryOnLimit": true
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "{shop}/admin/api/2026-10/shop.json"}
+  ],
+  "probe": "test"
 }

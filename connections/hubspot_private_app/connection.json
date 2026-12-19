@@ -54,5 +54,9 @@
     "maxWaitMs": 60000,
     "requestsPerSecond": 8,
     "retryOnLimit": true
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "https://api.hubapi.com/account-info/v3/details"}
+  ],
+  "probe": "test"
 }

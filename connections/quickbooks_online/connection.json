@@ -114,6 +114,7 @@
     "pkceRequired": true
   },
   "namedEndpoints": [
+    {"name": "test", "url": "{company_url}/companyinfo/{realm}"},
     {
       "name": "graphql",
       "url": "https://qb.api.intuit.com/graphql"
@@ -122,5 +123,6 @@
   "rateLimit": {
     "requestsPerSecond": 8,
     "burstSize": 15
-  }
+  },
+  "probe": "test"
 }

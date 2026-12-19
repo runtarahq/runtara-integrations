@@ -320,5 +320,9 @@
   "rateLimit": {
     "requestsPerSecond": 2,
     "burstSize": 5
-  }
+  },
+  "namedEndpoints": [
+    {"name": "test", "url": "https://app.asana.com/api/1.0/users/me"}
+  ],
+  "probe": "test"
 }

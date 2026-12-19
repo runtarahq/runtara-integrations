@@ -120,5 +120,9 @@
   },
   "requiresPresent": [
     "site"
-  ]
+  ],
+  "namedEndpoints": [
+    {"name": "test", "url": "{url}/rest/api/3/myself"}
+  ],
+  "probe": "test"
 }

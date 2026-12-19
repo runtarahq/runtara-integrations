@@ -38,5 +38,9 @@
   "secrets": [
     {"field": "bot_token", "send": {"inject": "bearer"}}
   ],
-  "rateLimit": {"requestsPerSecond": 10, "burstSize": 20}
+  "rateLimit": {"requestsPerSecond": 10, "burstSize": 20},
+  "namedEndpoints": [
+    {"name": "test", "url": "{server}/api/v4/users/me"}
+  ],
+  "probe": "test"
 }
